@@ -728,7 +728,7 @@
       '<div class="it-body"><div class="it-title">' + esc(i.titulo) + '</div>' +
       (i.descricao ? '<div class="it-desc">' + esc(i.descricao) + '</div>' : '') +
       '<div class="it-meta"><span class="pill st-' + s + '">' + ST[s].nome + '</span>' +
-      '<span class="pill quem-' + i.responsavel + '">' + (i.responsavel === 'ffai' ? 'Dr. Fábio' : 'Eduardo') + '</span>' +
+      '<span class="pill quem-' + i.responsavel + '">' + (/^Responsável a definir/.test(i.descricao || '') ? 'A definir' : i.responsavel === 'ffai' ? 'Dr. Fábio' : 'Eduardo') + '</span>' +
       '<span class="pill">' + prazo + '</span>' + ini +
       (aba === 'todas' && i.tipo !== 'tarefa' ? '<span class="pill tipo">' + TIPO[i.tipo] + '</span>' : '') +
       '</div>' + done + '</div></div>';
@@ -737,7 +737,7 @@
   function lista() {
     const s = SEC[aba];
     $('sec-tag').textContent = s.tag; $('sec-h2').textContent = s.h2; $('sec-p').textContent = s.p;
-    let it = dados.itens.filter(i => aba === 'todas' ? true : (aba === 'ffai' || aba === 'cliente') ? i.responsavel === aba : i.tipo === aba);
+    let it = dados.itens.filter(i => aba === 'todas' ? true : (aba === 'ffai' || aba === 'cliente') ? i.responsavel === aba && !/^Responsável a definir/.test(i.descricao || '') : i.tipo === aba);
     const c = contagem(it);
     $('filters').innerHTML = [['todos', 'Todas', it.length], ['atrasada', 'Atrasadas', c.atrasada], ['execucao', 'Em execução', c.execucao], ['aexecutar', 'A executar', c.aexecutar], ['concluida', 'Concluídas', c.concluida]]
       .map(([k, n, q]) => '<button type="button" class="fbtn' + (filtro === k ? ' active' : '') + '" data-f="' + k + '">' + n + ' · ' + q + '</button>').join('');
