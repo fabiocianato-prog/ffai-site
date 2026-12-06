@@ -136,3 +136,8 @@ html{scroll-padding-top:92px}.nav__inner{min-height:76px}.nav__toggle{display:fl
 }
 @media(max-width:359px){.container{padding-inline:16px}.nav__panel{padding-inline:16px}.hero__visual{padding:16px}.hero__meta{grid-template-columns:minmax(0,1fr);gap:16px}.hero__meta-item{display:flex;align-items:baseline;gap:14px;justify-content:space-between}.hero__meta-item span{margin-top:0;max-width:48%;text-align:right}.hero__meta-item strong{font-size:18px}.network__core span{font-size:11px;letter-spacing:.04em}.pain__card,.pillar,.pack,.turn{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal:not(.is-visible){opacity:1;transform:none}.btn:hover,.pain__card:hover,.pillar:hover,.wa:hover,.wa-float:hover{transform:none}}
+/* Em telas estreitas, os atalhos globais ocupam o cabecalho e liberam a leitura. */
+@media(min-width:860px) and (max-width:1279px){.footer{padding-bottom:166px}}
+@media(max-width:859px){.wa,.wa-float{top:16px;bottom:auto;width:44px;height:44px;z-index:51}.wa{right:80px}.wa-float{right:132px}.nav__panel{z-index:52}}
+@media(max-width:599px){.wa,.wa-float{top:12px}.wa{right:76px}.wa-float{right:128px}.footer{padding-bottom:48px}}
+
