@@ -1,5 +1,7 @@
 {
   "redirects": [
+    { "source": "/piloto", "destination": "/", "permanent": true },
+    { "source": "/piloto/", "destination": "/", "permanent": true },
     {
       "source": "/crm",
       "destination": "/",
