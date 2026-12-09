@@ -47,7 +47,7 @@
 <title>FF.AI · 4 perguntas antes de qualquer solução</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg-primary: #faf9f4;
@@ -77,7 +77,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:Manrope,sans-serif;
     background: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
@@ -104,12 +104,12 @@
     width: 34px; height: 34px; border-radius: 8px;
     background: linear-gradient(135deg, var(--cyan), #0a5f49);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'JetBrains Mono', monospace;
+    font-family:Manrope,sans-serif;
     font-weight: 700; font-size: 14px; color: #faf9f4;
   }
-  .logo-text { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .logo-text { font-family:Manrope,sans-serif; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
   .logo-text .in { color: var(--cyan); }
-  .logo-text .sub { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; color: var(--text-muted); letter-spacing: .14em; }
+  .logo-text .sub { display: block; font-family:Manrope,sans-serif; font-weight: 500; font-size: 10px; color: var(--text-muted); letter-spacing: .14em; }
   .topbar-cta {
     font-size: 13px; font-weight: 600; padding: 9px 16px;
     border-radius: 100px; background: var(--cyan); color: #faf9f4;
@@ -161,7 +161,7 @@
   }
   .tab {
     appearance: none; background: none; border: none; cursor: pointer;
-    font-family: inherit; font-size: 14px; font-weight: 600;
+    font-family:Manrope,sans-serif; font-size: 14px; font-weight: 600;
     color: var(--text-muted); padding: 13px 16px;
     border-bottom: 2px solid transparent; transition: color .2s ease;
     display: flex; align-items: center; gap: 8px;
@@ -210,7 +210,7 @@
     position: relative; overflow: hidden;
     transition: border-color .2s ease, transform .2s ease;
     cursor: pointer; text-align: left;
-    appearance: none; font-family: inherit; width: 100%;
+    appearance: none; font-family:Manrope,sans-serif; width: 100%;
   }
   .qcard:hover { border-color: var(--cyan); transform: translateY(-3px); }
   .qcard::before {
@@ -284,7 +284,7 @@
   }
   .nav-btn {
     appearance: none; background: transparent; border: 1px solid var(--border-strong);
-    color: var(--text-secondary); font-family: inherit; font-size: 0.88rem; font-weight: 600;
+    color: var(--text-secondary); font-family:Manrope,sans-serif; font-size: 0.88rem; font-weight: 600;
     padding: 10px 16px; border-radius: 8px; cursor: pointer;
     transition: all .2s ease;
   }
@@ -340,7 +340,7 @@
     background: var(--bg-elevated); border: 1px solid var(--border);
     border-radius: 14px; padding: 22px;
   }
-  .quote-block .qmark { font-size: 2rem; color: var(--cyan); line-height: 1; font-family: 'JetBrains Mono', monospace; }
+  .quote-block .qmark { font-size: 2rem; color: var(--cyan); line-height: 1; font-family:Manrope,sans-serif; }
   .quote-block p { font-size: 1.02rem; color: var(--text-secondary); font-style: italic; margin-top: 6px; }
   .quote-block p b { color: var(--text-primary); font-style: normal; }
   .quote-block .signature { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); }
@@ -420,7 +420,7 @@
     position: absolute; top: 12px; right: 12px; z-index: 2;
     display: inline-flex; align-items: center; gap: 6px;
     padding: 6px 11px; background: rgba(28, 42, 63, 0.92); color: #faf9f4;
-    border-radius: 999px; font-family: 'JetBrains Mono', monospace;
+    border-radius: 999px; font-family:Manrope,sans-serif;
     font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; pointer-events: none;
   }
   .proof-badge::before {
@@ -428,7 +428,7 @@
   }
   .proof-cap {
     margin: 14px auto 0; max-width: 322px; text-align: center;
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; color: var(--text-muted);
+    font-family:Manrope,sans-serif; font-size: 11px; line-height: 1.5; color: var(--text-muted);
   }
 
   /* Chat compare */
@@ -560,8 +560,10 @@
     gtag('config', 'G-VW8M4SP8SY');
 </script>
 <!-- /Google tag -->
+<link rel="stylesheet" href="/assets/ffai-web-v1.css">
+<script src="/assets/ffai-web-v1.js" defer></script>
 </head>
-<body>
+<body data-ff-family="panel" data-ff-page="visita">
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -788,7 +790,7 @@
         Seu navegador não suporta vídeo. <a href="/assets/ffai-presenca-video-visita.mp4" style="color:var(--cyan-bright);">Abra o arquivo aqui.</a>
       </video>
     </figure>
-    <p class="proof-cap">Vídeo gerado por IA. Imagem e voz clonadas do Dr. Fábio.<br/>Veja mais exemplos em <a href="https://ffai.ia.br/conteudo" target="_blank" rel="noopener" style="color:var(--cyan-bright);font-family:inherit;">ffai.ia.br/conteudo</a>.</p>
+    <p class="proof-cap">Vídeo gerado por IA. Imagem e voz clonadas do Dr. Fábio.<br/>Veja mais exemplos em <a href="https://ffai.ia.br/conteudo" target="_blank" rel="noopener" style="color:var(--cyan-bright);font-family:Manrope,sans-serif;">ffai.ia.br/conteudo</a>.</p>
 
     <div class="pain-nav">
       <button class="nav-btn" onclick="showTab(1)">← Pergunta 1</button>
@@ -998,3 +1000,4 @@
 </script>
 </body>
 </html>
+

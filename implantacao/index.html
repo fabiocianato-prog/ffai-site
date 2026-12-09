@@ -11,7 +11,7 @@
 <title>Implantação · FF.AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Tema FF.AI, claro, off-white quente, acento verde */
@@ -43,7 +43,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:Manrope,sans-serif;
     background: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
@@ -72,12 +72,12 @@
     width: 34px; height: 34px; border-radius: 8px;
     background: linear-gradient(135deg, var(--cyan), #0a5f49);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'JetBrains Mono', monospace;
+    font-family:Manrope,sans-serif;
     font-weight: 700; font-size: 14px; color: #faf9f4;
   }
-  .logo-text { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .logo-text { font-family:Manrope,sans-serif; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
   .logo-text .in { color: var(--cyan); }
-  .logo-text .sub { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; color: var(--text-muted); letter-spacing: .14em; }
+  .logo-text .sub { display: block; font-family:Manrope,sans-serif; font-weight: 500; font-size: 10px; color: var(--text-muted); letter-spacing: .14em; }
   .topbar-cta {
     font-size: 13px; font-weight: 600; padding: 9px 16px;
     border-radius: 100px; background: var(--cyan); color: #faf9f4;
@@ -142,7 +142,7 @@
   }
   .tab {
     appearance: none; background: none; border: none; cursor: pointer;
-    font-family: inherit; font-size: 14px; font-weight: 600;
+    font-family:Manrope,sans-serif; font-size: 14px; font-weight: 600;
     color: var(--text-muted); padding: 13px 16px;
     border-bottom: 2px solid transparent; transition: color .2s ease;
     display: flex; align-items: center; gap: 8px;
@@ -249,7 +249,7 @@
   .field label .hint { color: var(--text-muted); font-weight: 400; }
   .field input[type="number"] {
     width: 100%; background: var(--bg-elevated); border: 1px solid var(--border-strong);
-    color: var(--text-primary); font-family: inherit; font-size: 1rem; font-weight: 600;
+    color: var(--text-primary); font-family:Manrope,sans-serif; font-size: 1rem; font-weight: 600;
     padding: 11px 13px; border-radius: 9px;
   }
   .field input[type="number"]:focus { outline: none; border-color: var(--cyan); }
@@ -448,7 +448,7 @@
     color: var(--text-secondary);
   }
   .lg .sw { width: 10px; height: 10px; border-radius: 50%; }
-  .lg .n { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); }
+  .lg .n { font-family:Manrope,sans-serif; font-size: 0.78rem; color: var(--text-muted); }
   .sw.atrasada { background: var(--st-red); } .sw.execucao { background: #e2aa14; }
   .sw.aexecutar { background: var(--st-blue); } .sw.concluida { background: var(--st-green); }
 
@@ -465,7 +465,7 @@
   .fase { margin-bottom: 26px; }
   .fase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
   .fase-head h3 { font-size: 1.08rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-  .fase-head .cnt { font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+  .fase-head .cnt { font-size: 0.8rem; color: var(--text-muted); font-family:Manrope,sans-serif; }
   .itens { display: flex; flex-direction: column; gap: 10px; }
 
   .item {
@@ -511,7 +511,7 @@
 
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
   .fbtn {
-    appearance: none; font-family: inherit; cursor: pointer; font-size: 0.84rem; font-weight: 600;
+    appearance: none; font-family:Manrope,sans-serif; cursor: pointer; font-size: 0.84rem; font-weight: 600;
     padding: 7px 14px; border-radius: 100px; border: 1px solid var(--border-strong);
     background: var(--bg-surface); color: var(--text-secondary);
   }
@@ -529,12 +529,12 @@
   .dlg h3 { font-size: 1.1rem; font-weight: 800; }
   .dlg p { font-size: 0.9rem; color: var(--text-secondary); margin-top: 6px; }
   .dlg input {
-    margin-top: 14px; width: 100%; font-family: inherit; font-size: 1rem; padding: 11px 13px;
+    margin-top: 14px; width: 100%; font-family:Manrope,sans-serif; font-size: 1rem; padding: 11px 13px;
     border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-primary);
   }
   .dlg input:focus { outline: none; border-color: var(--cyan); }
   .dlg .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
-  .dlg button { font-family: inherit; font-size: 0.92rem; font-weight: 700; padding: 10px 18px; border-radius: 100px; cursor: pointer; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-secondary); }
+  .dlg button { font-family:Manrope,sans-serif; font-size: 0.92rem; font-weight: 700; padding: 10px 18px; border-radius: 100px; cursor: pointer; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-secondary); }
   .dlg button.ok { background: var(--cyan); border-color: var(--cyan); color: #faf9f4; }
 
   .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--text-primary); color: var(--bg-primary); padding: 10px 18px; border-radius: 100px; font-size: 0.88rem; font-weight: 600; opacity: 0; transition: opacity .25s ease; pointer-events: none; z-index: 300; max-width: calc(100% - 32px); text-align: center; }
@@ -547,8 +547,10 @@
     .tab { padding: 11px 10px; font-size: 13px; }
   }
 </style>
+<link rel="stylesheet" href="/assets/ffai-web-v1.css">
+<script src="/assets/ffai-web-v1.js" defer></script>
 </head>
-<body>
+<body data-ff-family="panel" data-ff-page="implantacao">
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -800,3 +802,4 @@
 </script>
 </body>
 </html>
+

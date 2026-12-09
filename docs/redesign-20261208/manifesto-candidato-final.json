@@ -1,0 +1,130 @@
+{
+  "base_commit": "acd9af9be0da8acd259afbf0d43892c84d7170b8",
+  "files": [
+    {
+      "path": "atendimento/index.html",
+      "sha256": "4512fb13b031b7a5e89498c2de673603a61e4d2e7197fdcd17fd78ff248f5f95",
+      "git_blob": "f316cf1f8b615e1573ddbb65eb1f5dabc2634eb6"
+    },
+    {
+      "path": "conteudo/index.html",
+      "sha256": "628becc1d2b81a0e33d63778d315518e17cdd8fbd2f22b390b5bf532423cc0bc",
+      "git_blob": "d3cad6abac8e39ca2f7ac2186612b7a7dc1a6698"
+    },
+    {
+      "path": "diagnostico/index.html",
+      "sha256": "e87c3b7d34d48d75462e64a02748c3def6765db1acf1ebf78cd2ab2063bdbe51",
+      "git_blob": "81e76936d59475333574c613255d19a6b73c8a0c"
+    },
+    {
+      "path": "consultoria-comercial-para-clinicas/index.html",
+      "sha256": "332cd1b0d2731f7910635b065449f70711b891671a326f6fc88d19ae909e5b60",
+      "git_blob": "18a549a5061f64282a61b8289e884fc2652571dd"
+    },
+    {
+      "path": "obrigado/index.html",
+      "sha256": "473f958c288d7650719555f9343c132848a02b28636be4d03d1c324d77f577a4",
+      "git_blob": "857102bae06f2acbd8b565267d8b10512404fdf4"
+    },
+    {
+      "path": "demonstracao/index.html",
+      "sha256": "96fafbea5a09a107bc6507a8918649ccf546ecc7afc1854c1935f6982c476e94",
+      "git_blob": "5d4a0f3dab7216e600f8d89884e54c4282c0d5cf"
+    },
+    {
+      "path": "ecossistema/index.html",
+      "sha256": "03db1d1b83e3683803271f40615842a5bfb33e34ca20905e77919003436b3e6a",
+      "git_blob": "0c94782ae036152d71e11a426961f430d6a2dc0e"
+    },
+    {
+      "path": "apresentacao/index.html",
+      "sha256": "ff05e73cf87229fe990d216ea8885682f6e1792ff598d3692f6c8ac5495f46f3",
+      "git_blob": "c439428c15228093f354dd9f62ada861eb16f397"
+    },
+    {
+      "path": "visita/index.html",
+      "sha256": "f39acbd2872292f112d59851cd608932d83c114d00961efa23e4191e896f1545",
+      "git_blob": "45020d5b04df18979549c15b557acf7d87604853"
+    },
+    {
+      "path": "implantacao/index.html",
+      "sha256": "efe2401f1f0e04fb7f7d6d263458c066266a148448f81f76415b51c416f2db6c",
+      "git_blob": "180f73f641e0fc423d81375b9baab49d36ee76ba"
+    },
+    {
+      "path": "plano/index.html",
+      "sha256": "09d86bb51f419de530b58e88b5ff87f01f5f861585563b424b60f891309b1c3c",
+      "git_blob": "7c04601e7115f89edfdae9a089b4a23913faf46c"
+    },
+    {
+      "path": "crm-para-clinicas/index.html",
+      "sha256": "37c4d352b8c32fee8095aab828267ccd9c47b2e18b1906622620b97ea9f92e37",
+      "git_blob": "a6b4b8a63ae2e2ac1cda1551c866bc2e26a1de44"
+    },
+    {
+      "path": "crm-para-clinica-medica/index.html",
+      "sha256": "48c6f4b200c271ee0c0ea6f438f96a8ff1d28863bb99be0a709f61599c6bc696",
+      "git_blob": "f1e85e00d778c05ad678da9ebb4513472b86c703"
+    },
+    {
+      "path": "crm-para-clinica-odontologica/index.html",
+      "sha256": "0ba4fa0f4caf8ded6fe2f86a60026cac02181dd8f6e26313d9310e06ae5bfa2a",
+      "git_blob": "cc563e27071031e009273c26bcfc1c47a7f813d9"
+    },
+    {
+      "path": "ia-para-whatsapp-de-clinica/index.html",
+      "sha256": "5480c106455a501b13438de5be1fa7dd4183a86b0580820d030f2de1a49f4bf3",
+      "git_blob": "d27475b997e1b5364873bbeff67702913f087e53"
+    },
+    {
+      "path": "implantacao-de-ia-em-clinicas/index.html",
+      "sha256": "9bd0054f572ddd0fbee05fcec147e41947061afb1825b2c3bf5922e8c71276be",
+      "git_blob": "10dc7fa5b087aff56f2f7dd3f5345f5dcdd15226"
+    },
+    {
+      "path": "comparativo-crm-ia-para-clinicas/index.html",
+      "sha256": "171257b471c93e7fdddfb3fed7b84130d1f4519e49e612453a71edfa243d16d8",
+      "git_blob": "0a12301bd1506d74b8a0acab43fa065b0e71570d"
+    },
+    {
+      "path": "governanca/index.html",
+      "sha256": "c123776103fa9935a74869cf349e0b7e36aa8d928a39ec809daae84c06bf7a5b",
+      "git_blob": "027cdf41e594208132fdc32dfffe3ddfed562225"
+    },
+    {
+      "path": "termos/index.html",
+      "sha256": "8d504f7df992adf5d37cc24a919763e1816ddd94257dd782467b6ea52f0378dc",
+      "git_blob": "fd99a722ffdfda075a9e00b7203c62ede11b8de4"
+    },
+    {
+      "path": "privacidade/index.html",
+      "sha256": "ff08695e0dc0642cbdfa0df35444481d2b8f2ea5cf32634ea7bdbe578120a0b5",
+      "git_blob": "7f259b0731c78328f802a7401f451d52362eed29"
+    },
+    {
+      "path": "diagnostico-termos/index.html",
+      "sha256": "a54fc4925e514a570a187d01f53a50b3c1b8eba9bf4a6a82032386012f247275",
+      "git_blob": "848889ceeecc4c94bd2ae3cb0608ce7e6a89eed3"
+    },
+    {
+      "path": "folder/index.html",
+      "sha256": "9a31db9b4cdd35693bf8d791d4d64afb1f808f678b934544f6c7b9bac83b2f03",
+      "git_blob": "1daadebf480ae1d7eb5db5be25d836323282555b"
+    },
+    {
+      "path": "assets/ffai-web-v1.css",
+      "sha256": "af4254f2b1f0d44c6d0f19e5359c45427a18cb387829997a81fb218a9b4a191e",
+      "git_blob": "cbdd577ccb91974738e2a0ff7d1053290da5836a"
+    },
+    {
+      "path": "assets/ffai-web-v1.js",
+      "sha256": "990af3cd537f09d1eec95a5439a6e28bede6c5975fb3fba535e0de4a1625789a",
+      "git_blob": "b2f25888c2bd781d78b3f53415fc3a814b38d610"
+    },
+    {
+      "path": "assets/ffai-folder-v1.css",
+      "sha256": "eb5890b8681daa1d2fc9d551ff8a5a16c5ff849b0bf7244f5c9612a087fa9e04",
+      "git_blob": "836ad46617ba0a0a56a694ed24c99fa90e1e6a33"
+    }
+  ]
+}
