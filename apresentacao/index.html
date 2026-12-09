@@ -48,7 +48,7 @@
 <title>FF.AI · Apresentação Comercial · Inteligência Artificial para Clínicas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg-primary: #faf9f4;
@@ -78,7 +78,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:Manrope,sans-serif;
     background: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
@@ -105,12 +105,12 @@
     width: 34px; height: 34px; border-radius: 8px;
     background: linear-gradient(135deg, var(--cyan), #0a5f49);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'JetBrains Mono', monospace;
+    font-family:Manrope,sans-serif;
     font-weight: 700; font-size: 14px; color: #faf9f4;
   }
-  .logo-text { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .logo-text { font-family:Manrope,sans-serif; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
   .logo-text .in { color: var(--cyan); }
-  .logo-text .sub { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; color: var(--text-muted); letter-spacing: .14em; }
+  .logo-text .sub { display: block; font-family:Manrope,sans-serif; font-weight: 500; font-size: 10px; color: var(--text-muted); letter-spacing: .14em; }
   .topbar-cta {
     font-size: 13px; font-weight: 600; padding: 9px 16px;
     border-radius: 100px; background: var(--cyan); color: #faf9f4;
@@ -173,7 +173,7 @@
   }
   .tab {
     appearance: none; background: none; border: none; cursor: pointer;
-    font-family: inherit; font-size: 14px; font-weight: 600;
+    font-family:Manrope,sans-serif; font-size: 14px; font-weight: 600;
     color: var(--text-muted); padding: 13px 16px;
     border-bottom: 2px solid transparent; transition: color .2s ease;
     display: flex; align-items: center; gap: 8px;
@@ -279,7 +279,7 @@
   }
   .subtab {
     appearance: none; background: transparent; border: none; cursor: pointer;
-    font-family: inherit; font-size: 13px; font-weight: 700;
+    font-family:Manrope,sans-serif; font-size: 13px; font-weight: 700;
     color: var(--text-muted); padding: 10px 16px; border-radius: 8px;
     transition: all .2s ease; flex: 1; min-width: 110px; text-align: center;
   }
@@ -297,7 +297,7 @@
   .field label .hint { color: var(--text-muted); font-weight: 400; }
   .field input[type="number"] {
     width: 100%; background: var(--bg-elevated); border: 1px solid var(--border-strong);
-    color: var(--text-primary); font-family: inherit; font-size: 1rem; font-weight: 600;
+    color: var(--text-primary); font-family:Manrope,sans-serif; font-size: 1rem; font-weight: 600;
     padding: 11px 13px; border-radius: 9px;
   }
   .field input[type="number"]:focus { outline: none; border-color: var(--cyan); }
@@ -577,8 +577,10 @@
     gtag('config', 'G-VW8M4SP8SY');
 </script>
 <!-- /Google tag -->
+<link rel="stylesheet" href="/assets/ffai-web-v1.css">
+<script src="/assets/ffai-web-v1.js" defer></script>
 </head>
-<body>
+<body data-ff-family="panel" data-ff-page="apresentacao">
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -1266,3 +1268,4 @@
 </script>
 </body>
 </html>
+

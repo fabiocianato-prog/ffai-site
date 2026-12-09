@@ -1,0 +1,119 @@
+{
+  "base_commit": "acd9af9be0da8acd259afbf0d43892c84d7170b8",
+  "apply_check": true,
+  "applied_in_isolated_directory": true,
+  "files": [
+    {
+      "path": "consultoria-comercial-para-clinicas/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "obrigado/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "demonstracao/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "ecossistema/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "apresentacao/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "visita/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "implantacao/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "plano/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "crm-para-clinicas/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "crm-para-clinica-medica/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "crm-para-clinica-odontologica/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "ia-para-whatsapp-de-clinica/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "implantacao-de-ia-em-clinicas/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "comparativo-crm-ia-para-clinicas/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "governanca/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "termos/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "privacidade/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "diagnostico-termos/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "folder/index.html",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "assets/ffai-web-v1.css",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "assets/ffai-web-v1.js",
+      "byte_match": false,
+      "lf_normalized_match": true
+    },
+    {
+      "path": "assets/ffai-folder-v1.css",
+      "byte_match": true,
+      "lf_normalized_match": true
+    }
+  ],
+  "passed": true,
+  "note": "Git for Windows aplicou core.autocrlf; conteudo identico nas 22 alteracoes apos normalizar CRLF para LF."
+}
