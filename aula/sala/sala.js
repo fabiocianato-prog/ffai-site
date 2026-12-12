@@ -461,7 +461,7 @@
     if (E.minhas[m.id]) li.setAttribute('data-minha', '1');
     var cab = document.createElement('div'); cab.className = 'msg-cab';
     var nome = document.createElement('span'); nome.className = 'msg-nome'; nome.textContent = nomeExibido(m); cab.appendChild(nome);
-    if (m.autor_tipo === 'assistente_ia') { var b = document.createElement('span'); b.className = 'web-badge-ia'; b.textContent = 'IA'; b.title = 'Assistente virtual da FF.AI'; cab.appendChild(b); }
+    if (m.autor_tipo === 'assistente_ia') { var b = document.createElement('span'); b.className = 'web-badge-ia'; b.textContent = 'IA'; b.title = 'Assistente virtual da FF AI'; cab.appendChild(b); }
     if (m.autor_tipo === 'equipe') { var q = document.createElement('span'); q.className = 'selo-equipe'; q.textContent = 'Equipe'; cab.appendChild(q); }
     var h = document.createElement('span'); h.textContent = hora(m.criado_em); cab.appendChild(h);
     if (m.visibilidade === 'privada') { var pv = document.createElement('span'); pv.className = 'msg-priv'; pv.textContent = '· só você e a equipe veem'; cab.appendChild(pv); }
