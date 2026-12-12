@@ -1,0 +1,82 @@
+/* Sala e replay da aula FF.AI. Tokens: /aula/assets/web-tokens.css (dono: subsessão C),
+   carregado antes deste arquivo no HTML. Nenhuma cor própria fora dos tokens, salvo tons de apoio. */
+
+* { box-sizing: border-box }
+html, body { margin: 0 }
+body.sala { font-family: var(--web-font); background: var(--web-navy-900); color: var(--web-mist); min-height: 100vh; font-size: 15px; line-height: 1.5 }
+a { color: var(--web-gold-light) }
+
+.sala-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--web-gutter); border-bottom: 1px solid rgba(255,255,255,.08) }
+.sala-topo .web-logo { color: #fff }
+.sala-estado { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); padding: 6px 12px; border-radius: var(--web-radius-pill); white-space: nowrap }
+.sala-estado .web-live-dot { display: none }
+.sala-estado[data-vivo="1"] .web-live-dot { display: inline-block }
+.sala-aviso { margin: 0; padding: 10px var(--web-gutter); font-size: 13px; color: var(--web-mist); background: rgba(201,162,74,.08); border-bottom: 1px solid rgba(201,162,74,.18) }
+.sala-aviso strong { color: var(--web-gold-light); font-weight: 700 }
+
+.sala-grade { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding: 20px var(--web-gutter) 32px; max-width: 1500px; margin: 0 auto }
+.sala[data-modo="replay"] .sala-grade { grid-template-columns: minmax(0, 1fr) 320px }
+@media (max-width: 980px) { .sala-grade, .sala[data-modo="replay"] .sala-grade { grid-template-columns: 1fr } }
+
+.palco { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8) }
+.palco video, .palco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000 }
+.palco-camada { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; background: radial-gradient(ellipse at 50% 30%, #22324c 0%, var(--web-navy-900) 70%); z-index: 2 }
+.palco-camada[hidden] { display: none }
+.palco-camada h1, .palco-camada h2 { color: #fff; margin: 0 0 8px; font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -.02em; line-height: 1.15 }
+.palco-camada p { margin: 6px 0; max-width: 560px }
+.contagem { font-variant-numeric: tabular-nums; font-size: clamp(34px, 6vw, 64px); font-weight: 800; color: #fff; letter-spacing: -.02em; margin: 14px 0 6px }
+.contagem small { display: block; font-size: 13px; font-weight: 600; color: var(--web-mist); letter-spacing: .04em }
+.btn-assistir { margin-top: 14px }
+
+.controles { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: linear-gradient(transparent, rgba(0,0,0,.75)); z-index: 3; opacity: 0; transition: opacity .2s }
+.controles[hidden] { display: none }
+.palco:hover .controles, .palco:focus-within .controles, .controles[data-fixo="1"] { opacity: 1 }
+.controles button { font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: var(--web-radius-pill); padding: 7px 14px; cursor: pointer; min-height: 36px }
+.controles button:hover { background: rgba(255,255,255,.22) }
+.controles .espaco { flex: 1 }
+.btn-ponto { background: var(--web-gold) !important; color: var(--web-gold-ink) !important; border-color: transparent !important }
+.btn-ponto[hidden] { display: none }
+
+.oferta { margin-top: 18px; padding: 20px; border-radius: 18px; background: var(--web-cream); color: var(--web-ink); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; animation: webFade .5s var(--web-ease, ease) both }
+.oferta[hidden] { display: none }
+.oferta p { margin: 0; max-width: 520px }
+.oferta strong { color: var(--web-navy-800) }
+.oferta .web-btn--gold { animation: webOuro 2.4s infinite }
+@media (prefers-reduced-motion: reduce) { .oferta .web-btn--gold { animation: none } }
+
+.sob-palco { margin-top: 14px; font-size: 13px; color: var(--web-mist) }
+
+/* chat */
+.chat { display: flex; flex-direction: column; background: var(--web-cream); color: var(--web-ink); border-radius: 18px; overflow: hidden; height: min(78vh, 760px); min-height: 420px }
+@media (max-width: 980px) { .chat { height: 70vh } }
+.chat-topo { padding: 14px 16px; border-bottom: 1px solid var(--web-line); }
+.chat-topo h2 { margin: 0; font-size: 16px; color: var(--web-navy-800) }
+.chat-topo p { margin: 2px 0 0; font-size: 12.5px; color: var(--web-slate-500) }
+.chat-lista { list-style: none; margin: 0; padding: 12px 14px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px }
+.msg { background: var(--web-paper); border: 1px solid var(--web-line); border-radius: 14px; padding: 9px 12px; max-width: 100%; word-wrap: break-word; animation: webFade .25s ease both }
+.msg-cab { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--web-slate-500); margin-bottom: 2px; flex-wrap: wrap }
+.msg-nome { font-weight: 800; color: var(--web-navy-800) }
+.msg-texto { margin: 0; white-space: pre-wrap; font-size: 14.5px }
+.msg[data-autor="assistente_ia"] { background: #F2F8F5; border-color: rgba(46,125,91,.25) }
+.msg[data-autor="equipe"] { background: #FFF9EC; border-color: rgba(201,162,74,.4) }
+.msg[data-minha="1"] { border-color: var(--web-navy-800) }
+.msg[data-vis="privada"] { border-style: dashed }
+.selo-equipe { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 999px; background: rgba(201,162,74,.18); color: #7a5d16 }
+.msg-priv { font-size: 11px; font-weight: 700; color: var(--web-slate-500) }
+.chat-vazio { margin: auto; text-align: center; font-size: 13px; color: var(--web-slate-500); max-width: 260px }
+.chat-form { border-top: 1px solid var(--web-line); padding: 12px; display: grid; gap: 8px; background: var(--web-paper) }
+.chat-form textarea { font: inherit; font-size: 14.5px; resize: none; height: 64px; padding: 10px 12px; border-radius: var(--web-radius-field); border: 1px solid var(--web-line-strong); width: 100% }
+.chat-form textarea:focus { outline: none; border-color: var(--web-gold); box-shadow: 0 0 0 3px rgba(201,162,74,.2) }
+.chat-linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--web-slate-500) }
+.chat-linha label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer }
+.chat-linha .web-btn { padding: 10px 18px; min-height: 40px; font-size: 14px }
+.chat-erro { min-height: 18px; font-size: 12.5px; color: var(--web-error); margin: 0 }
+.chat-fechado { padding: 14px; text-align: center; font-size: 13px; color: var(--web-slate-500); border-top: 1px solid var(--web-line); background: var(--web-paper) }
+.chat-fechado[hidden], .chat-form[hidden] { display: none }
+
+.lateral-replay { background: var(--web-cream); color: var(--web-ink); border-radius: 18px; padding: 20px; align-self: start }
+.lateral-replay h2 { margin: 0 0 8px; font-size: 17px; color: var(--web-navy-800) }
+.lateral-replay p { margin: 8px 0; font-size: 14px }
+
+.rodape-sala { padding: 18px var(--web-gutter) 28px; font-size: 12px; color: var(--web-slate-500); text-align: center }
+.rodape-sala a { color: var(--web-mist) }

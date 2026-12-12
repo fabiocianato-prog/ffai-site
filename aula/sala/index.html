@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transmissão ao vivo · Do WhatsApp à agenda · FF.AI</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin" />
+  <meta name="theme-color" content="#131E30" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/assets/ffai-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/aula/assets/web-tokens.css" />
+  <link rel="stylesheet" href="/aula/sala/sala.css" />
+</head>
+<body class="sala" data-modo="ao_vivo">
+  <header class="sala-topo">
+    <a class="web-logo" href="/aula" aria-label="FF.AI">
+      <span class="web-logo__mark" aria-hidden="true"><b>F</b><i></i></span>
+      <span>FF.<span class="web-logo__ai">AI</span></span>
+    </a>
+    <span class="sala-estado" id="estado" data-vivo="0"><span class="web-live-dot" aria-hidden="true"></span><span>Sala</span></span>
+  </header>
+  <p class="sala-aviso" id="aviso">Transmissão ao vivo · chat ao vivo com a equipe</p>
+
+  <main class="sala-grade">
+    <section aria-label="Transmissão">
+      <div class="palco" id="palco">
+        <div id="video"></div>
+        <div class="palco-camada" id="camada"><div><h1>Abrindo a sala…</h1></div></div>
+        <div class="controles" id="controles" hidden>
+          <button type="button" id="btn-tocar">Pausar</button>
+          <button type="button" id="btn-som">Som ligado</button>
+          <button type="button" class="btn-ponto" id="btn-ponto" hidden>Voltar ao ponto da transmissão</button>
+          <span class="espaco"></span>
+          <button type="button" id="btn-tela">Tela cheia</button>
+        </div>
+      </div>
+
+      <div class="oferta" id="oferta" hidden>
+        <p><strong>Quer ver como isso fica na sua clínica?</strong><br />Marque uma ligação com a consultora da FF.AI. Você escolhe o horário.</p>
+        <a class="web-btn web-btn--gold" id="btn-oferta" href="/aula/ligacao" target="_blank" rel="noopener">Quero a ligação com a consultora</a>
+      </div>
+
+      <p class="sob-palco">A transmissão segue o horário marcado: quem chega depois entra no ponto em que ela está. Se pausar, o botão "Voltar ao ponto da transmissão" leva você de volta.</p>
+    </section>
+
+    <aside class="chat" aria-label="Chat do webinário">
+      <div class="chat-topo">
+        <h2>Chat do webinário</h2>
+        <p>Responde a equipe da FF.AI e o Assistente FF.AI, que é uma IA e aparece com o selo IA.</p>
+      </div>
+      <ul class="chat-lista" id="chat-lista" role="log" aria-live="polite">
+        <li class="chat-vazio" id="chat-vazio">Ainda não há mensagens. Pode mandar a sua pergunta.</li>
+      </ul>
+      <form class="chat-form" id="chat-form" hidden>
+        <label class="web-sr" for="chat-texto">Sua mensagem</label>
+        <textarea id="chat-texto" maxlength="500" placeholder="Escreva sua pergunta"></textarea>
+        <div class="chat-linha">
+          <label><input type="checkbox" id="chat-privada" /> Só para a equipe</label>
+          <button class="web-btn web-btn--dark" id="chat-enviar" type="submit">Enviar</button>
+        </div>
+        <p class="chat-erro" id="chat-erro" role="status"></p>
+      </form>
+      <div class="chat-fechado" id="chat-fechado">O chat abre quando a sala abrir.</div>
+    </aside>
+  </main>
+
+  <footer class="rodape-sala">FF.AI · <a href="/privacidade">Política de privacidade</a></footer>
+  <script src="/aula/sala/sala.js"></script>
+</body>
+</html>

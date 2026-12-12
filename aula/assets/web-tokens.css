@@ -1,0 +1,118 @@
+/*
+  FF.AI · Webinário · tokens visuais compartilhados (dono: subsessão C)
+  Extraídos em 04/12/2026 da "pele da home" de ffai.ia.br, a mesma da /diagnostico
+  (index.html e diagnostico/index.html, commit b50330e). A /atendimento usa o
+  desenho antigo (Inter, verde #0D7F62) e NÃO é a referência: a regra registrada
+  é que página nova do ffai.ia.br nasce na pele da home.
+
+  Uso: <link rel="stylesheet" href="/aula/assets/web-tokens.css">
+  Caminho SEMPRE absoluto (a Vercel serve /aula sem barra final e caminho
+  relativo quebra em subpasta).
+  Fonte: Manrope 400 a 800 pelo Google Fonts (mesmo link da home).
+  Mudança neste arquivo: avisar a subsessão A (a sala usa o mesmo arquivo).
+*/
+:root {
+  /* Cores de base */
+  --web-navy-900: #131E30;   /* fundo escuro do herói, rodapé escuro */
+  --web-navy-800: #1C2A3F;   /* tinta principal, botão escuro, títulos */
+  --web-ink: #1A2030;        /* texto corrido */
+  --web-slate-700: #3E4757;  /* texto secundário forte */
+  --web-slate-600: #4A5364;
+  --web-slate-500: #5B6577;  /* texto auxiliar, legenda */
+  --web-slate-400: #9AA3B2;
+  --web-slate-300: #B4BBC7;
+  --web-mist: #C9CFDA;       /* texto claro sobre fundo escuro */
+  --web-mist-2: #DCE4F0;
+  --web-cream: #F5F1E8;      /* fundo claro da marca */
+  --web-cream-2: #FFF9EC;
+  --web-paper: #FFFFFF;      /* cartão e campo */
+  --web-sand: #C4BCAA;
+
+  /* Dourado (destaque, foco, botão de ação) */
+  --web-gold: #C9A24A;
+  --web-gold-light: #E3C77A;
+  --web-gold-pale: #F3DFA2;
+  --web-gold-dark: #B8923A;  /* link e hover sobre claro */
+  --web-gold-deep: #A8842E;
+  --web-gold-ink: #1A1508;   /* texto sobre botão dourado */
+  --web-gold-grad: linear-gradient(135deg, #F3DFA2 0%, #C9A24A 45%, #E3C77A 70%, #A8842E 100%);
+  --web-gold-soft: rgba(201, 162, 74, .12);
+  --web-gold-ring: 0 0 0 3px rgba(201, 162, 74, .2);
+
+  /* Verde (logotipo, sinal de "ao vivo", sucesso) */
+  --web-green: #2E7D5B;
+  --web-green-logo: linear-gradient(160deg, #12936E 0%, #0B6B50 55%, #084E3B 100%);
+  --web-green-ai: #59BB8A;   /* "AI" do logotipo sobre escuro */
+  --web-green-dot: #7EE0B0;
+  --web-green-soft: #DDEDE5;
+
+  /* Estados */
+  --web-error: #A33A2B;
+  --web-warn: #A86B1F;
+  --web-accent-copper: #B0703F;
+
+  /* Linhas */
+  --web-line: rgba(28, 42, 63, .12);
+  --web-line-strong: rgba(28, 42, 63, .2);
+
+  /* Tipografia */
+  --web-font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --web-h1: clamp(34px, 3.8vw, 54px);
+  --web-h1-hero: clamp(36px, 4.2vw, 60px);
+  --web-h2: clamp(28px, 2.8vw, 38px);
+  --web-h2-section: clamp(32px, 3.6vw, 50px);
+  --web-h-tracking: -.025em;
+  --web-h-leading: 1.04;
+  --web-body: 16px;
+  --web-body-leading: 1.6;
+  --web-eyebrow-size: 12px;
+  --web-eyebrow-tracking: .14em;
+
+  /* Forma */
+  --web-radius-field: 12px;  /* campo e opção */
+  --web-radius-card: 22px;   /* cartão (padrão da home) */
+  --web-radius-card-lg: 24px;
+  --web-radius-pill: 999px;  /* botão e etiqueta */
+  --web-radius-logo: 8px;
+
+  /* Sombras */
+  --web-shadow-card: 0 40px 80px -30px rgba(0, 0, 0, .6);
+  --web-shadow-card-light: 0 24px 60px -30px rgba(28, 42, 63, .35);
+  --web-shadow-btn: 0 20px 40px -20px rgba(28, 42, 63, .6);
+
+  /* Layout */
+  --web-max: 1200px;
+  --web-max-text: 720px;
+  --web-gutter: clamp(16px, 4vw, 36px);
+  --web-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes webFade { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes webPulseLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(46, 125, 91, .35) } 50% { box-shadow: 0 0 0 8px rgba(46, 125, 91, 0) } }
+@keyframes webOuro { 0%, 100% { box-shadow: 0 0 0 0 rgba(227, 199, 122, .55), 0 10px 26px -12px rgba(201, 162, 74, .9); transform: scale(1) } 50% { box-shadow: 0 0 0 11px rgba(227, 199, 122, 0), 0 14px 34px -10px rgba(243, 223, 162, .95); transform: scale(1.03) } }
+@media (prefers-reduced-motion: reduce) { .web-anim { animation: none !important } }
+
+/* Componentes mínimos compartilhados (prefixo web-) */
+.web-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none }
+.web-logo__mark { width: 32px; height: 32px; border-radius: var(--web-radius-logo); background: var(--web-green-logo); display: inline-grid; place-items: center; position: relative; flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18) }
+.web-logo__mark b { font-family: var(--web-font); font-weight: 800; font-size: 19px; line-height: 1; color: #fff; margin-left: -3px; margin-top: -2px }
+.web-logo__mark i { position: absolute; right: 6px; bottom: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--web-green-dot) }
+.web-logo__ai { color: var(--web-green-ai) }
+.web-eyebrow { display: flex; align-items: center; gap: 12px; font-size: var(--web-eyebrow-size); letter-spacing: var(--web-eyebrow-tracking); text-transform: uppercase; color: var(--web-gold-light); font-weight: 600 }
+.web-eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--web-gold) }
+.web-btn { font: inherit; font-weight: 700; font-size: 16px; padding: 18px 28px; border-radius: var(--web-radius-pill); border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; text-decoration: none; transition: filter .2s, background .2s, color .2s }
+.web-btn--dark { background: var(--web-navy-800); color: #fff; box-shadow: var(--web-shadow-btn) }
+.web-btn--dark:hover { background: var(--web-gold); color: var(--web-navy-900) }
+.web-btn--gold { background: var(--web-gold-grad); color: var(--web-gold-ink); border: 1px solid rgba(255, 244, 210, .7) }
+.web-btn--gold:hover { filter: brightness(1.06) }
+.web-btn--ghost { background: transparent; color: var(--web-navy-800); border: 1px solid var(--web-line-strong) }
+.web-btn:focus-visible, .web-field:focus-visible, .web-opt:focus-visible { outline: none; box-shadow: var(--web-gold-ring); border-color: var(--web-gold) }
+.web-btn[disabled] { opacity: .6; cursor: not-allowed }
+.web-card { background: var(--web-cream); border-radius: var(--web-radius-card-lg); padding: clamp(24px, 4vw, 40px) clamp(18px, 3.5vw, 36px); box-shadow: var(--web-shadow-card) }
+.web-field { font: inherit; font-weight: 400; font-size: 16px; padding: 14px 16px; border: 1px solid var(--web-line-strong); border-radius: var(--web-radius-field); background: var(--web-paper); color: var(--web-ink); width: 100%; min-height: 48px }
+.web-opt { text-align: left; font: inherit; font-size: 15px; line-height: 1.45; padding: 13px 16px; border-radius: var(--web-radius-field); border: 1px solid var(--web-line-strong); background: var(--web-paper); color: var(--web-ink); cursor: pointer; min-height: 48px }
+.web-opt:hover { border-color: var(--web-gold) }
+.web-opt[aria-checked="true"], .web-opt[aria-pressed="true"] { border-color: var(--web-gold); background: var(--web-gold-soft) }
+.web-badge-ia { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: var(--web-radius-pill); background: var(--web-green-soft); color: var(--web-green) }
+.web-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--web-green); animation: webPulseLive 2s infinite }
+.web-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0 }
