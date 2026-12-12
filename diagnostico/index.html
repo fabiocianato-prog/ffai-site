@@ -128,25 +128,26 @@ html,body{margin:0}
     oaiq("init", { pixelId: "51DHobzho84rN1gYDmQAHv" });
   </script>
   <!-- /OpenAI Ads Measurement Pixel -->
+<link rel="stylesheet" href="/assets/ffai-diagnostico-v1.css" />
 </head>
 <body>
 <div id="dc-root">
 <div style="display:flex;flex-direction:column;min-height:100vh;font-family:'Manrope',sans-serif">
 
-<div data-screen-label="Diagnóstico" style="position:relative;min-height:100vh;background:#131E30;overflow:hidden">
-<img alt="" src="/assets/v2/img/07-marketing-odontologia.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%"/>
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,30,48,.82) 0%,rgba(19,30,48,.7) 50%,rgba(19,30,48,.9) 100%)"></div>
-<div style="position:relative;max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,36px);display:flex;justify-content:space-between;align-items:center;gap:12px">
+<div class="diag-page" data-screen-label="Diagnóstico" style="position:relative;min-height:100vh;background:#131E30;overflow:hidden">
+<img class="diag-backdrop" alt="" src="/assets/v2/img/07-marketing-odontologia.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%"/>
+<div class="diag-veil" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,30,48,.82) 0%,rgba(19,30,48,.7) 50%,rgba(19,30,48,.9) 100%)"></div>
+<div class="diag-header" style="position:relative;max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,36px);display:flex;justify-content:space-between;align-items:center;gap:12px">
 <a href="/" style="display:flex;align-items:center;gap:10px;color:#F5F1E8;font-weight:700;font-size:20px"><span style="width:32px;height:32px;border-radius:8px;background:linear-gradient(160deg,#12936E 0%,#0B6B50 55%,#084E3B 100%);display:inline-grid;place-items:center;position:relative;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)"><span style="font-family:'Manrope',sans-serif;font-weight:800;font-size:19px;line-height:1;color:#fff;margin-left:-3px;margin-top:-2px">F</span><span style="position:absolute;right:6px;bottom:7px;width:5px;height:5px;border-radius:50%;background:#7EE0B0"></span></span><span style="white-space:nowrap">FF.<span style="color:#59BB8A">AI</span> <span style="font-weight:500">CRM</span></span></a>
 <a href="/" style="color:#C9CFDA;font-size:13px">← Voltar ao site</a>
 </div>
-<div style="position:relative;max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,36px) 96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:48px;align-items:start">
-<div style="display:flex;flex-direction:column;gap:16px;color:#F5F1E8;padding-top:24px;position:sticky;top:32px">
+<div class="diag-layout" style="position:relative;max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,36px) 96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:48px;align-items:start">
+<div class="diag-intro" style="display:flex;flex-direction:column;gap:16px;color:#F5F1E8;padding-top:24px;position:sticky;top:32px">
 <div style="display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E3C77A;font-weight:600"><span style="width:28px;height:1px;background:#C9A24A"></span>Diagnóstico gratuito · consultórios e clínicas</div>
 <h1 style="margin:0;font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.025em;font-size:clamp(36px,3.8vw,54px);line-height:1.04;text-wrap:pretty">Onde a sua clínica está perdendo paciente?</h1>
 <p style="margin:0;font-size:16px;line-height:1.6;color:#C9CFDA">Oito perguntas, menos de um minuto. No fim, o diagnóstico chega no seu WhatsApp.</p>
 </div>
-<div style="background:#F5F1E8;border-radius:24px;padding:clamp(24px,4vw,40px) clamp(18px,3.5vw,36px);display:flex;flex-direction:column;gap:24px;width:100%;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)">
+<div class="diag-form" style="background:#F5F1E8;border-radius:24px;padding:clamp(24px,4vw,40px) clamp(18px,3.5vw,36px);display:flex;flex-direction:column;gap:24px;width:100%;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)">
 <div style="display:flex;flex-direction:column;gap:8px">
 <div style="display:flex;justify-content:space-between;font-size:12px;color:#5B6577;font-weight:600"><span>Seu diagnóstico</span><span><span id="form-pct">0%</span></span></div>
 <div style="height:3px;background:rgba(28,42,63,.12);border-radius:2px;overflow:hidden"><div style="height:100%;background:#C9A24A;width:0%;transition:width .4s ease"></div></div>
@@ -196,7 +197,7 @@ html,body{margin:0}
 <button class="dc19" id="form-enviar" style="font:inherit;font-weight:700;font-size:16px;padding:18px 28px;border-radius:999px;border:none;background:#1C2A3F;color:#fff;cursor:pointer;box-shadow:0 20px 40px -20px rgba(28,42,63,.6)" type="button"><span id="form-btn-label">Quero meu diagnóstico →</span></button>
 <span class="dc-toggle" data-toggle="hasErr" hidden=""><p role="alert" style="margin:0;font-size:14px;color:#A33A2B;text-align:center;font-weight:600"><span id="form-erro"></span></p></span>
 <p style="margin:0;font-size:12px;color:#5B6577;text-align:center">Seus dados são usados só pra preparar e entregar seu diagnóstico.</p>
-<div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(28,42,63,.12);font-size:12px;line-height:1.7;color:#5B6577;display:flex;flex-direction:column;gap:2px">
+<div class="diag-footer" style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(28,42,63,.12);font-size:12px;line-height:1.7;color:#5B6577;display:flex;flex-direction:column;gap:2px">
 <img alt="FF.AI CRM" src="/assets/v2/img/ffai-logo.png" style="height:28px;width:auto;align-self:flex-start;margin-bottom:6px"/><span style="font-weight:700;color:#1C2A3F">FF.AI · o ecossistema de IA da sua clínica</span>
 <span>FF.AI Comercial, Marketing e IA para Clínicas LTDA · CNPJ 68.429.840/0001-08</span>
 <span>Goiânia/GO · Brasil · contato@ffai.ia.br · WhatsApp +55 11 93089-6237</span>
@@ -205,7 +206,7 @@ html,body{margin:0}
 </div>
 </div>
 </div>
-<a aria-label="Falar com a nossa equipe" class="ff-anim dc20" data-crm="diagnostico" href="/diagnostico?origem=site" style="position:fixed;right:18px;bottom:var(--fab-bottom);z-index:49;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#F3DFA2 0%,#C9A24A 45%,#E3C77A 70%,#A8842E 100%);border:1px solid rgba(255,244,210,.7);display:grid;place-items:center;animation:ffOuro 2.4s ease-in-out infinite"><svg fill="none" height="26" stroke="#1A1508" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="26"><rect height="17" rx="2" width="14" x="5" y="4"></rect><path d="M9 4.5V3h6v1.5"></path><path d="M9 13l2 2 4-4"></path></svg></a>
+<a aria-label="Falar com a nossa equipe" class="ff-anim dc20 diag-fab" data-crm="diagnostico" href="/diagnostico?origem=site" style="position:fixed;right:18px;bottom:var(--fab-bottom);z-index:49;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#F3DFA2 0%,#C9A24A 45%,#E3C77A 70%,#A8842E 100%);border:1px solid rgba(255,244,210,.7);display:grid;place-items:center;animation:ffOuro 2.4s ease-in-out infinite"><svg fill="none" height="26" stroke="#1A1508" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="26"><rect height="17" rx="2" width="14" x="5" y="4"></rect><path d="M9 4.5V3h6v1.5"></path><path d="M9 13l2 2 4-4"></path></svg></a>
 </div>
 </div>
 
@@ -346,7 +347,7 @@ html,body{margin:0}
     fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function(r){
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json().catch(function(){ return { ok: true }; });
+        return r.json();
       })
       .then(function(j){
         if (j && j.ok === false) {
@@ -354,6 +355,7 @@ html,body{margin:0}
           erro(({ whatsapp: 'Confere o número do WhatsApp: DDD + 9 dígitos.', nome: 'Confere o seu nome: nome e sobrenome, sem números.', rate_limit: 'Muitas tentativas seguidas. Tenta de novo em alguns minutos.' })[j.error] || 'Não consegui enviar agora. Tenta de novo em alguns segundos.');
           return;
         }
+        if (!j || j.ok !== true || j.lp !== 'ffai-diagnostico' || j.form !== 'completo' || (j.lead !== 'created' && j.lead !== 'existing') || j.dry_run === true) throw new Error('Confirmação de gravação ausente');
         enviouCompleto = true;
         var partes = payload.nome.split(' ').filter(function(p){ return !/^(dr|dra|drª|dr\.|dra\.)$/i.test(p); });
         var primeiro = partes[0] || payload.nome.split(' ')[0];
@@ -382,3 +384,4 @@ html,body{margin:0}
   </script>
 </body>
 </html>
+

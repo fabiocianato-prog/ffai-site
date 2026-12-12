@@ -27,331 +27,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <style>
-    :root {
-      --ink: #1C2A3F;
-      --ink-2: #2C3E5C;
-      --green: #0D7F62;
-      --green-dim: #0a6650;
-      --green-soft: rgba(13, 127, 98, 0.08);
-      --off: #FAFAF7;
-      --warm: #F1EDE4;
-      --steel: #4A5568;
-      --line: #E2E8F0;
-      --line-warm: #E4DECF;
-      --soft: #F4F5F2;
-      --max-width: 1120px;
-      --radius: 14px;
-      --radius-sm: 8px;
-      --transition: 200ms ease;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 17px;
-      line-height: 1.55;
-      color: var(--ink);
-      background: var(--off);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    a { color: var(--green); text-decoration: none; transition: color var(--transition); }
-    a:hover { color: var(--green-dim); }
-    img, svg { display: block; max-width: 100%; }
-
-    .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
-    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; letter-spacing: -0.01em; }
-
-    .js .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 700ms cubic-bezier(0.22,1,0.36,1), transform 700ms cubic-bezier(0.22,1,0.36,1);
-    }
-    .js .reveal.is-visible { opacity: 1; transform: none; }
-    .js .reveal.d1 { transition-delay: 90ms; }
-    .js .reveal.d2 { transition-delay: 180ms; }
-    .js .reveal.d3 { transition-delay: 270ms; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .js .reveal { opacity: 1; transform: none; transition: none; }
-      * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
-    }
-
-    /* Nav */
-    .nav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(250, 250, 247, 0.85);
-      backdrop-filter: saturate(180%) blur(8px);
-      -webkit-backdrop-filter: saturate(180%) blur(8px);
-      border-bottom: 1px solid transparent;
-      transition: border-color var(--transition);
-    }
-    .nav.scrolled { border-bottom-color: var(--line); }
-    .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-    .nav__logo {
-      display: inline-flex; align-items: center; gap: 1px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: var(--ink);
-    }
-    .nav__logo .dot { color: var(--green); }
-    .nav__logo:hover { color: var(--ink); }
-    .nav__links { display: none; gap: 26px; align-items: center; margin-left: auto; }
-    .nav__links a { color: var(--ink); font-weight: 500; font-size: 15px; }
-    .nav__links a:hover { color: var(--green); }
-    @media (min-width: 820px) { .nav__links { display: flex; } }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px; border-radius: 999px;
-      font-weight: 600; font-size: 15px;
-      transition: transform var(--transition), background var(--transition), color var(--transition), border-color var(--transition);
-      border: 1px solid transparent; cursor: pointer; white-space: nowrap;
-    }
-    .btn--primary { background: var(--green); color: var(--off); }
-    .btn--primary:hover { background: var(--green-dim); color: var(--off); transform: translateY(-1px); }
-    .btn--ghost { color: var(--ink); border-color: var(--line); background: transparent; }
-    .btn--ghost:hover { border-color: var(--ink); color: var(--ink); }
-    .btn--light { color: var(--off); border-color: rgba(255,255,255,0.25); background: transparent; }
-    .btn--light:hover { border-color: var(--off); color: var(--off); }
-    .btn--lg { padding: 16px 28px; font-size: 16px; }
-    .btn--sm { padding: 9px 16px; font-size: 14px; }
-
-    /* Breadcrumb */
-    .crumb {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 500;
-      color: var(--steel); margin-bottom: 22px;
-    }
-    .crumb a { color: var(--steel); }
-    .crumb a:hover { color: var(--green); }
-    .crumb span { color: var(--ink); font-weight: 700; }
-
-    /* Hero */
-    .hero {
-      padding: 56px 0 84px;
-      background:
-        radial-gradient(circle at 18% 0%, rgba(13,127,98,0.07), transparent 52%),
-        radial-gradient(circle at 88% 92%, rgba(28,42,63,0.06), transparent 50%),
-        var(--off);
-      position: relative; overflow: hidden;
-    }
-    .hero::before {
-      content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(circle, rgba(28,42,63,0.10) 1px, transparent 1.5px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 78% 70% at 60% 38%, black 28%, transparent 74%);
-      -webkit-mask-image: radial-gradient(ellipse 78% 70% at 60% 38%, black 28%, transparent 74%);
-      pointer-events: none; opacity: 0.5;
-    }
-    .hero__container {
-      position: relative; z-index: 1;
-      display: grid; grid-template-columns: 1fr; gap: 44px; align-items: center;
-    }
-    @media (min-width: 960px) {
-      .hero__container { grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr); gap: 56px; }
-    }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: var(--green-soft); color: var(--green);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-    .hero h1 {
-      font-size: clamp(32px, 4.8vw, 50px);
-      line-height: 1.12; letter-spacing: -0.022em;
-      margin: 0 0 20px; font-weight: 700; color: var(--ink); max-width: 17ch;
-    }
-    .hero h1 em { font-style: normal; color: var(--green); }
-    .hero__sub { font-size: clamp(16.5px,2vw,20px); color: var(--steel); max-width: 52ch; margin: 0 0 30px; }
-    .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .hero__meta {
-      display: flex; gap: 24px; flex-wrap: wrap;
-      margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line);
-    }
-    .hero__meta-item { display: flex; flex-direction: column; }
-    .hero__meta-item strong { font-family: "JetBrains Mono", monospace; font-size: 26px; color: var(--ink); line-height: 1; }
-    .hero__meta-item span { font-size: 12.5px; color: var(--steel); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
-
-    .hero__visual { position: relative; width: 100%; max-width: 500px; margin: 0 auto; }
-    .hero__visual svg { width: 100%; height: auto; filter: drop-shadow(0 12px 32px rgba(28,42,63,0.10)); }
-    .node-anim { transform-origin: center; animation: nodepulse 3s ease-in-out infinite; }
-    .node-anim.delay-1 { animation-delay: 0.6s; }
-    .node-anim.delay-2 { animation-delay: 1.2s; }
-    .node-anim.delay-3 { animation-delay: 1.8s; }
-    .node-anim.delay-4 { animation-delay: 2.4s; }
-    @keyframes nodepulse { 0%,100%{opacity:0.55;} 50%{opacity:1;} }
-
-    /* Sections */
-    section { padding: 84px 0; }
-    section[id] { scroll-margin-top: 80px; }
-    section + section { border-top: 1px solid var(--line); }
-    .eyebrow {
-      display: inline-block; font-family: "JetBrains Mono", monospace;
-      font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--green); margin-bottom: 14px;
-    }
-    .s-title {
-      font-size: clamp(27px,3.5vw,39px); line-height: 1.16; letter-spacing: -0.018em;
-      margin: 0 0 16px; font-weight: 700; max-width: 20ch;
-    }
-    .s-lead { font-size: 18px; color: var(--steel); max-width: 58ch; margin: 0; }
-    .s-head { margin-bottom: 52px; }
-
-    /* Ferida: a dependência da secretária */
-    .pain { background: linear-gradient(180deg, var(--off) 0%, var(--soft) 100%); }
-    .pain__grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    @media (min-width: 620px) { .pain__grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 980px) { .pain__grid { grid-template-columns: repeat(3, 1fr); } }
-    .pain__card {
-      padding: 28px 26px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: var(--off); transition: border-color var(--transition), transform var(--transition);
-    }
-    .pain__card:hover { border-color: var(--green); transform: translateY(-3px); }
-    .pain__illu {
-      width: 62px; height: 62px; margin-bottom: 18px;
-      border-radius: 16px; background: var(--green-soft); color: var(--green);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .pain__card h3 { font-size: 18px; line-height: 1.32; margin: 0 0 9px; font-weight: 600; }
-    .pain__card p { color: var(--steel); font-size: 14.5px; line-height: 1.58; margin: 0; }
-    .turn {
-      margin-top: 22px; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
-      padding: 30px; border: 1px solid var(--green); border-radius: var(--radius);
-      background: var(--green-soft);
-    }
-    @media (min-width: 760px) { .turn { grid-template-columns: 60px 1fr; gap: 24px; padding: 32px 38px; } }
-    .turn__icon {
-      width: 60px; height: 60px; border-radius: 16px; background: var(--green); color: var(--off);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .turn p { margin: 0; font-size: clamp(16px, 1.9vw, 18.5px); line-height: 1.52; color: var(--ink); }
-    .turn p strong { color: var(--green-dim); font-weight: 700; }
-
-    /* Pillars */
-    .pillars__grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-    @media (min-width: 760px) { .pillars__grid { grid-template-columns: repeat(2, 1fr); } }
-    .pillar {
-      padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--off);
-      transition: border-color var(--transition), transform var(--transition);
-    }
-    .pillar:hover { border-color: var(--green); transform: translateY(-2px); }
-    .pillar__icon {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: var(--green-soft); color: var(--green);
-      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
-    }
-    .pillar h3 { font-size: 21px; line-height: 1.25; margin: 0 0 10px; font-weight: 600; }
-    .pillar p { color: var(--steel); margin: 0; font-size: 15px; }
-
-    /* Como funciona: passos */
-    .steps { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 760px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
-    .step {
-      padding: 26px 24px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: var(--off); position: relative;
-    }
-    .step__n {
-      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
-      color: var(--off); background: var(--green);
-      width: 28px; height: 28px; border-radius: 7px;
-      display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
-    }
-    .step h3 { font-size: 17px; line-height: 1.3; margin: 0 0 8px; font-weight: 600; }
-    .step p { font-size: 14px; color: var(--steel); margin: 0; }
-
-    /* Packs */
-    .packs { background: var(--ink); color: var(--off); }
-    .packs .eyebrow { color: #3FCF8E; }
-    .packs .s-title { color: var(--off); }
-    .packs .s-lead { color: rgba(250,250,247,0.7); }
-    .packs__grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    @media (min-width: 880px) { .packs__grid { grid-template-columns: repeat(3, 1fr); } }
-    .pack {
-      padding: 34px 28px; border: 1px solid rgba(255,255,255,0.12);
-      border-radius: var(--radius); background: rgba(255,255,255,0.03);
-      display: flex; flex-direction: column;
-    }
-    .pack--featured { border-color: var(--green); background: rgba(13,127,98,0.1); }
-    .pack__name {
-      font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: #3FCF8E;
-      letter-spacing: 0.06em; margin-bottom: 12px; text-transform: uppercase;
-    }
-    .pack h3 { font-size: 23px; line-height: 1.2; margin: 0 0 8px; color: var(--off); font-weight: 700; }
-    .pack__time { font-size: 13.5px; color: rgba(250,250,247,0.6); margin-bottom: 22px; }
-    .pack ul { list-style: none; padding: 0; margin: 0 0 26px; flex: 1; }
-    .pack li {
-      position: relative; padding: 8px 0 8px 24px; font-size: 14px;
-      color: rgba(250,250,247,0.85); line-height: 1.45;
-    }
-    .pack li::before { content: ""; position: absolute; left: 0; top: 14px; width: 14px; height: 1.5px; background: var(--green); }
-    .pack li strong { color: var(--off); }
-    .pack__tag {
-      display: inline-block; padding: 4px 10px; background: var(--green); color: var(--off);
-      font-size: 11px; font-weight: 700; border-radius: 4px; letter-spacing: 0.05em;
-      text-transform: uppercase; margin-bottom: 16px; align-self: flex-start;
-    }
-
-    /* Faixa prova */
-    .proof { background: var(--soft); }
-    .proof__grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 720px) { .proof__grid { grid-template-columns: repeat(4, 1fr); } }
-    .proof__metric { text-align: left; }
-    .proof__metric strong {
-      display: block; font-family: "JetBrains Mono", monospace; font-size: 34px;
-      color: var(--green); line-height: 1; margin-bottom: 8px;
-    }
-    .proof__metric span { font-size: 13px; color: var(--steel); }
-    .proof__note {
-      margin-top: 30px; font-size: 14.5px; color: var(--steel);
-      padding-top: 22px; border-top: 1px solid var(--line);
-    }
-
-    /* CTA final */
-    .cta-final { background: var(--ink); color: var(--off); text-align: center; }
-    .cta-final .eyebrow { color: #3FCF8E; }
-    .cta-final h2 {
-      font-size: clamp(27px,4vw,42px); line-height: 1.16; margin: 0 auto 16px;
-      color: var(--off); max-width: 20ch; letter-spacing: -0.018em;
-    }
-    .cta-final p { color: rgba(250,250,247,0.74); font-size: 17.5px; margin: 0 auto 32px; max-width: 52ch; }
-    .cta-final__ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-
-    /* Footer */
-    .footer {
-      background: var(--ink); color: rgba(250,250,247,0.7);
-      border-top: 1px solid rgba(255,255,255,0.08); padding: 38px 0; font-size: 14px;
-    }
-    .footer__inner { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-    @media (min-width: 720px) { .footer__inner { flex-direction: row; justify-content: space-between; align-items: center; } }
-    .footer__logo img { height: 22px; }
-    .footer__meta { display: flex; flex-direction: column; gap: 4px; }
-    @media (min-width: 720px) { .footer__meta { text-align: right; } }
-    .footer a { color: var(--off); }
-    .footer__links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
-    .footer__links a { color: rgba(250,250,247,0.7); font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; }
-    .footer__links a:hover { color: var(--off); }
-
-    /* WhatsApp float */
-    .wa-float {
-      position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px;
-      border-radius: 50%; background: #25d366; color: white;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.18); z-index: 60; transition: transform var(--transition);
-    }
-    .wa-float:hover { transform: scale(1.06); color: white; }
-      /* ---- Botao flutuante para o diagnostico ---- */
-    .wa { position: fixed; right: 18px; bottom: 18px; z-index: 70; width: 58px; height: 58px; border-radius: 50%; background: #0F7A40; color: #fff; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px -10px rgba(28,42,63,0.55); transition: background 180ms ease, transform 180ms ease; }
-    .wa:hover { background: #0B6234; color: #fff; transform: translateY(-2px); }
-
-</style>
+  <link rel="stylesheet" href="/assets/ffai-atendimento-v1.css" />
 
   <!-- Google tag (gtag.js): FF.AI Google Ads AW-18172890851 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18172890851"></script>
@@ -423,13 +101,16 @@
   <!-- NAVBAR -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="/" class="nav__logo" aria-label="FF.AI, página inicial"><span>FF</span><span class="dot">.</span><span>AI</span></a>
+      <a href="/" class="nav__logo" aria-label="FF.AI, página inicial"><svg class="ffai-mark" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><defs><linearGradient id="at-mark" x2="0.35" y2="1"><stop stop-color="#12936E"/><stop offset=".55" stop-color="#0B6B50"/><stop offset="1" stop-color="#084E3B"/></linearGradient></defs><rect width="34" height="34" rx="9" fill="url(#at-mark)"/><path d="M10 8h14v4H14v5h8v4h-8v6h-4z" fill="#fff"/><circle cx="25" cy="25" r="2.5" fill="#7EE0B0"/></svg><span>FF</span><span class="dot">.</span><span>AI</span></a>
+      <button type="button" class="nav__toggle" aria-label="Menu" aria-expanded="false" aria-controls="at-nav-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="nav__panel" id="at-nav-menu">
       <nav class="nav__links">
         <a href="/#solucoes">O ecossistema</a>
         <a href="/conteudo">FF.AI Presença</a>
         <a href="#pacotes">Como contratar</a>
       </nav>
       <a href="/diagnostico" class="btn btn--primary btn--sm">Agendar diagnóstico gratuito</a>
+      </div>
     </div>
   </header>
 
@@ -455,81 +136,14 @@
       </div>
 
       <div class="hero__visual reveal d2" aria-hidden="true">
-        <svg viewBox="0 0 520 480" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="orbGreen" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#0D7F62" stop-opacity="1"/>
-              <stop offset="60%" stop-color="#0D7F62" stop-opacity="0.6"/>
-              <stop offset="100%" stop-color="#0D7F62" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="orbInk" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#1C2A3F" stop-opacity="1"/>
-              <stop offset="60%" stop-color="#1C2A3F" stop-opacity="0.55"/>
-              <stop offset="100%" stop-color="#1C2A3F" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#1C2A3F" stop-opacity="0.0"/>
-              <stop offset="50%" stop-color="#1C2A3F" stop-opacity="0.6"/>
-              <stop offset="100%" stop-color="#0D7F62" stop-opacity="0.9"/>
-            </linearGradient>
-          </defs>
-          <g opacity="0.18">
-            <line x1="0" y1="80" x2="520" y2="80" stroke="#1C2A3F" stroke-width="0.5"/>
-            <line x1="0" y1="180" x2="520" y2="180" stroke="#1C2A3F" stroke-width="0.5"/>
-            <line x1="0" y1="280" x2="520" y2="280" stroke="#1C2A3F" stroke-width="0.5"/>
-            <line x1="0" y1="380" x2="520" y2="380" stroke="#1C2A3F" stroke-width="0.5"/>
-            <line x1="100" y1="0" x2="100" y2="480" stroke="#1C2A3F" stroke-width="0.5"/>
-            <line x1="260" y1="0" x2="260" y2="480" stroke="#1C2A3F" stroke-width="0.5"/>
-            <line x1="420" y1="0" x2="420" y2="480" stroke="#1C2A3F" stroke-width="0.5"/>
-          </g>
-          <g stroke-width="1.5" fill="none" opacity="0.85">
-            <path d="M260,240 L100,80" stroke="url(#lineGrad)"/>
-            <path d="M260,240 L420,80" stroke="url(#lineGrad)"/>
-            <path d="M260,240 L100,400" stroke="url(#lineGrad)"/>
-            <path d="M260,240 L420,400" stroke="url(#lineGrad)"/>
-            <path d="M260,240 L260,40" stroke="url(#lineGrad)"/>
-            <path d="M260,240 L260,440" stroke="url(#lineGrad)"/>
-          </g>
-          <g>
-            <circle cx="260" cy="240" r="74" fill="url(#orbInk)"/>
-            <circle cx="260" cy="240" r="44" fill="#1C2A3F"/>
-            <circle cx="260" cy="240" r="44" fill="none" stroke="#0D7F62" stroke-width="1.5" opacity="0.5"/>
-            <text x="260" y="234" text-anchor="middle" fill="#FAFAF7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1">CLÍNICA</text>
-            <text x="260" y="252" text-anchor="middle" fill="#0D7F62" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" letter-spacing="2">CRM · PRONTUÁRIO</text>
-          </g>
-          <g class="node-anim">
-            <circle cx="100" cy="80" r="42" fill="url(#orbGreen)"/>
-            <circle cx="100" cy="80" r="26" fill="#FAFAF7" stroke="#0D7F62" stroke-width="1.5"/>
-            <text x="100" y="76" text-anchor="middle" fill="#1C2A3F" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">SDR</text>
-            <text x="100" y="90" text-anchor="middle" fill="#4A5568" font-family="Inter, sans-serif" font-size="8">triagem</text>
-          </g>
-          <g class="node-anim delay-1">
-            <circle cx="420" cy="80" r="42" fill="url(#orbGreen)"/>
-            <circle cx="420" cy="80" r="26" fill="#FAFAF7" stroke="#0D7F62" stroke-width="1.5"/>
-            <text x="420" y="76" text-anchor="middle" fill="#1C2A3F" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">CONFIRM</text>
-            <text x="420" y="90" text-anchor="middle" fill="#4A5568" font-family="Inter, sans-serif" font-size="8">agenda</text>
-          </g>
-          <g class="node-anim delay-2">
-            <circle cx="100" cy="400" r="42" fill="url(#orbGreen)"/>
-            <circle cx="100" cy="400" r="26" fill="#FAFAF7" stroke="#0D7F62" stroke-width="1.5"/>
-            <text x="100" y="396" text-anchor="middle" fill="#1C2A3F" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">REATIV</text>
-            <text x="100" y="410" text-anchor="middle" fill="#4A5568" font-family="Inter, sans-serif" font-size="8">paciente antigo</text>
-          </g>
-          <g class="node-anim delay-3">
-            <circle cx="420" cy="400" r="42" fill="url(#orbGreen)"/>
-            <circle cx="420" cy="400" r="26" fill="#FAFAF7" stroke="#0D7F62" stroke-width="1.5"/>
-            <text x="420" y="396" text-anchor="middle" fill="#1C2A3F" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">NPS</text>
-            <text x="420" y="410" text-anchor="middle" fill="#4A5568" font-family="Inter, sans-serif" font-size="8">pós-venda</text>
-          </g>
-          <g class="node-anim delay-4" opacity="0.85">
-            <circle cx="260" cy="40" r="14" fill="#1C2A3F"/>
-            <text x="260" y="44" text-anchor="middle" fill="#FAFAF7" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">WPP</text>
-          </g>
-          <g class="node-anim delay-4" opacity="0.85">
-            <circle cx="260" cy="440" r="14" fill="#1C2A3F"/>
-            <text x="260" y="444" text-anchor="middle" fill="#FAFAF7" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">IG</text>
-          </g>
-        </svg>
+        <div class="network">
+          <div class="network__core"><strong>CLÍNICA</strong> <span>CRM · PRONTUÁRIO</span></div>
+          <div class="network__node"><strong>SDR</strong> <span>triagem</span></div>
+          <div class="network__node"><strong>CONFIRM</strong> <span>agenda</span></div>
+          <div class="network__node"><strong>REATIV</strong> <span>paciente antigo</span></div>
+          <div class="network__node"><strong>NPS</strong> <span>pós-venda</span></div>
+          <span class="network__channel">WPP</span> <span class="network__channel">IG</span>
+        </div>
       </div>
     </div>
   </section>
@@ -704,7 +318,6 @@
           <a href="/diagnostico" class="btn btn--light">Solicitar diagnóstico</a>
         </article>
         <article class="pack pack--featured reveal d1">
-          <span class="pack__tag">Clínicas Fundadoras · 5 vagas/mês</span>
           <div class="pack__name">Etapa 2</div>
           <h3>Implantação</h3>
           <div class="pack__time">4 semanas · híbrido SP + GO</div>
@@ -776,7 +389,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__logo">
-        <img src="/assets/ffai-wordmark-dark.svg" alt="FF.AI" />
+        <svg viewBox="0 0 154 44" width="154" height="44" role="img" aria-label="FF.AI" class="footer__wordmark"><svg class="ffai-mark" x="0" y="5" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><defs><linearGradient id="at-footer-mark" x2="0.35" y2="1"><stop stop-color="#12936E"/><stop offset=".55" stop-color="#0B6B50"/><stop offset="1" stop-color="#084E3B"/></linearGradient></defs><rect width="34" height="34" rx="9" fill="url(#at-footer-mark)"/><path d="M10 8h14v4H14v5h8v4h-8v6h-4z" fill="#fff"/><circle cx="25" cy="25" r="2.5" fill="#7EE0B0"/></svg><text x="44" y="29" fill="#F5F1E8" font-family="Manrope, sans-serif" font-size="24" font-weight="700" letter-spacing="-.24">FF.<tspan fill="#59BB8A">AI</tspan></text></svg>
       </div>
       <div class="footer__meta">
         <div>FF.AI · o ecossistema de IA da sua clínica</div>
@@ -796,29 +409,31 @@
   </a>
 
   <script>
-    const nav = document.getElementById('nav');
-    const onScroll = () => {
-      if (window.scrollY > 8) nav.classList.add('scrolled');
-      else nav.classList.remove('scrolled');
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const revealEls = document.querySelectorAll('.reveal');
-    if (reduce || !('IntersectionObserver' in window)) {
-      revealEls.forEach(el => el.classList.add('is-visible'));
-    } else {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-      revealEls.forEach(el => io.observe(el));
-    }
+    (function () {
+      var nav = document.getElementById('nav');
+      var toggle = nav.querySelector('.nav__toggle');
+      var panel = document.getElementById('at-nav-menu');
+      function closeMenu(){ nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded','false'); }
+      toggle.addEventListener('click',function(){ var open=nav.classList.toggle('is-open'); toggle.setAttribute('aria-expanded',String(open)); });
+      panel.addEventListener('click',function(e){ if(e.target.closest('a'))closeMenu(); });
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape' && nav.classList.contains('is-open')){closeMenu();toggle.focus();} });
+      document.addEventListener('click',function(e){ if(!nav.contains(e.target))closeMenu(); });
+      var desktop = window.matchMedia('(min-width:860px)');
+      if(desktop.addEventListener)desktop.addEventListener('change',function(e){ if(e.matches)closeMenu(); });
+      var els=Array.from(document.querySelectorAll('.reveal'));
+      function showAll(){els.forEach(function(el){el.classList.add('is-visible');});}
+      var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+      if(reduce.matches || !('IntersectionObserver' in window)){showAll();return;}
+      try {
+        var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target);}});},{threshold:0,rootMargin:'0px 0px -10% 0px'});
+        els.forEach(function(el){io.observe(el);});
+        var working=false;
+        var probe=new IntersectionObserver(function(){working=true;probe.disconnect();});
+        probe.observe(document.body);
+        setTimeout(function(){if(!working){showAll();io.disconnect();probe.disconnect();}},1500);
+        if(reduce.addEventListener)reduce.addEventListener('change',function(e){if(e.matches){showAll();io.disconnect();}});
+      } catch(e){showAll();}
+    })();
   </script>
 
   <!-- FF.AI conversion: WhatsApp_Click (SECONDARY, R$ 200 BRL) -->

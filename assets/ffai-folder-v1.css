@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+html,body{margin:0;background:#131E30!important;color:#1C2A3F;font-family:Manrope,sans-serif!important}body{display:block!important}doc-page,doc-page *{font-family:Manrope,sans-serif!important}doc-page{font-family:Manrope,sans-serif!important;min-width:0!important;max-width:100%;zoom:1!important}doc-page .page{border-radius:20px;box-shadow:0 18px 50px rgba(7,9,13,.25);font-family:Manrope,sans-serif!important}doc-page h1,doc-page h2{font-weight:800!important;letter-spacing:-.035em!important}doc-page a{min-height:44px;overflow-wrap:anywhere}doc-page a[style*="background:"]{border-radius:999px!important;background:linear-gradient(135deg,#F3DFA2 0%,#C9A24A 45%,#E3C77A 70%,#A8842E 100%)!important;color:#131E30!important;white-space:normal!important;text-align:center;justify-content:center}doc-page a[style*="background:"] span{color:inherit!important}doc-page .page[style*="color: #1C2A3F"] [style*="color: #C9A24A"]{color:#7A6025!important}doc-page [style*="border-radius: 3px"],doc-page [style*="border-radius: 4px"]{border-radius:16px!important}
+@media screen and (max-width:842px){doc-page{padding:0!important;width:100%!important}doc-page .page{width:100%!important;max-width:100%;min-height:0!important;height:auto!important;aspect-ratio:auto!important;container-type:normal!important;overflow:visible!important;border-radius:0!important;margin:0!important;padding:64px 20px!important;box-shadow:none!important}doc-page .page#p1{min-height:850px!important;overflow:hidden!important;gap:48px}doc-page .page#p1 h1{font-size:40px!important;line-height:1.04!important}doc-page .page h2{font-size:32px!important;line-height:1.1!important}doc-page .page h3{font-size:22px!important}doc-page .page p{font-size:16px!important;line-height:1.65!important;text-align:left!important}doc-page .page div,doc-page .page span{max-width:100%;overflow-wrap:break-word}doc-page .page div[style*="display: grid"]{grid-template-columns:1fr!important;gap:24px!important}doc-page .page div[style*="margin: 0 -60px"],doc-page .page div[style*="margin: 0 -56px"]{margin-inline:-20px!important;padding-inline:20px!important;max-width:none!important}doc-page .page div[style*="width: 300px"],doc-page .page div[style*="width: 280px"]{width:100%!important}doc-page img{max-width:100%}doc-page .page a{min-height:44px;max-width:100%;white-space:normal!important}a[aria-label="Falar no WhatsApp"]{position:relative!important;inset:auto!important;display:flex!important;margin:20px!important}}
+doc-page .ff-folder-gold{color:#7A6025!important}doc-page #p1 .ff-folder-gold{color:#E3C77A!important}doc-page .ff-folder-goldfill{color:#131E30!important}
+@media screen and (max-width:842px){doc-page .page .ff-folder-footer{margin-inline:-20px!important;padding-inline:20px!important;max-width:none!important}}
+@media print{html,body{background:#FFF!important}doc-page{padding:0!important;zoom:1!important}doc-page .page{border-radius:0!important;box-shadow:none!important}doc-page #p4{padding-top:36px!important;padding-bottom:36px!important}doc-page #p7{padding-top:24px!important;padding-bottom:24px!important}a[aria-label="Falar no WhatsApp"]{display:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Leitura a 320px: quebra dos grupos de marca, sem afetar a impressao. */
+@media screen and (max-width:842px){doc-page .page div:has(>image-slot#logo-troian),doc-page .page div:has(>img[alt="FF.AI"]):has(>span){flex-wrap:wrap!important}doc-page image-slot#logo-troian{max-width:100%!important}}
+
+@media print{doc-page #p6{padding-top:24px!important;padding-bottom:24px!important}}
+
+@media print{doc-page #p6>div[style*="padding: 22px 26px"]{padding:12px 18px!important;margin-bottom:10px!important}doc-page #p6>div[style*="padding: 18px 22px"]{padding:12px 18px!important;margin-bottom:10px!important}}
+
+/* A largura da A4 tambem aciona o CSS antigo de celular. Restabelecer os
+   componentes de impressao sem alterar a leitura na tela. */
+@media print{
+  doc-page #p1>img[alt="Dr. Fábio Faleiro"]{display:block!important}
+  doc-page #p6 div[style*="grid-template-columns: 1fr 1fr 1fr"]{grid-template-columns:1fr 1fr 1fr!important}
+  doc-page #p6>div[style*="grid-template-columns: 1fr 1fr;"]{grid-template-columns:1fr 1fr!important}
+}

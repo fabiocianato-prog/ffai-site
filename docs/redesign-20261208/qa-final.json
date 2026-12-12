@@ -1,0 +1,2372 @@
+{
+  "generated_at_brt": "2026-12-08T22:12:56.361646-03:00",
+  "status": "local_review_complete_pr_update_blocked",
+  "scope": "Conferência local visual e funcional isolada das 22 páginas, com preservação de conteúdo. Não autoriza publicação.",
+  "merge_policy": {
+    "base": "browser-continuacao-final.json",
+    "page_replacements": {
+      "browser-funcional-reteste.json": [
+        "implantacao",
+        "plano",
+        "obrigado"
+      ],
+      "browser-impressao-final.json": [
+        "folder",
+        "apresentacao"
+      ]
+    },
+    "folder_print_override": {
+      "file": "browser-impressao-folder-final.json",
+      "screen_metrics_retained_from": "browser-impressao-final.json",
+      "empty_viewports_intentional": true,
+      "previous_runner_timeout_superseded": true
+    }
+  },
+  "summary": {
+    "pages": 22,
+    "viewport_widths": [
+      320,
+      375,
+      768,
+      1024,
+      1440
+    ],
+    "viewports_passed": 110,
+    "viewports_total": 110,
+    "tab_states_passed": 20,
+    "menus_open_close_passed": 11,
+    "campaign_clicks_preserved": 16,
+    "panel_filters_passed": 2,
+    "panel_dialogs_passed": 2,
+    "panel_marking_passed_with_mock": 2,
+    "missing_panel_key_states_passed": 2,
+    "screen_broken_images": 0,
+    "print_measured_cuts": 0,
+    "folder_visible_print_blocks": 8,
+    "folder_preserved_hidden_print_blocks": 1,
+    "folder_print_images_loaded": 8,
+    "folder_pdf_pages": 8,
+    "apresentacao_print_panels": 6,
+    "apresentacao_pdf_pages": 11,
+    "expected_capture_files_present": 88,
+    "external_writes_reported": 0,
+    "mock_writes_across_source_runs": 4,
+    "javascript_pageerrors": 0,
+    "unexpected_network_errors": 0,
+    "optional_missing_resource_occurrences_across_source_runs": 13,
+    "unresolved_runner_errors": 0
+  },
+  "sources": [
+    {
+      "file": "browser-continuacao-final.json",
+      "sha256": "e8d211ea4be3b08f155b6334ace73a4b1974c2484117482e47d1413be363bb33",
+      "modified_at_utc": "2026-12-09T00:52:26.482128+00:00"
+    },
+    {
+      "file": "browser-funcional-reteste.json",
+      "sha256": "8b6148461ec9772582eaab030f305128ebe67ca9067918769b40f7d161d4faad",
+      "modified_at_utc": "2026-12-09T00:56:46.656509+00:00"
+    },
+    {
+      "file": "browser-impressao-final.json",
+      "sha256": "5c63ae542ca1a4418bbe23f45d182589626b493c339f2f6508bc733d3a5d12c1",
+      "modified_at_utc": "2026-12-09T01:08:28.308364+00:00"
+    },
+    {
+      "file": "browser-impressao-folder-final.json",
+      "sha256": "53720ccdd19fac58a283238f6ce8298f73ba86792a2836fd7d739b1f193e3790",
+      "modified_at_utc": "2026-12-09T01:10:44.911635+00:00"
+    }
+  ],
+  "pages": {
+    "atendimento": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "menu": {
+        "open": true,
+        "closed": true,
+        "overflow": 375
+      },
+      "campaign": {
+        "href": "/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "conteudo": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "menu": {
+        "open": true,
+        "closed": true,
+        "overflow": 375
+      },
+      "campaign": {
+        "href": "/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "diagnostico": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": []
+    },
+    "consultoria-comercial-para-clinicas": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "menu": {
+        "open": true,
+        "closed": true,
+        "overflow": 375
+      },
+      "campaign": {
+        "href": "/diagnostico?origem=consultoria-comercial-para-clinicas&interesse=360&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?origem=consultoria-comercial-para-clinicas&interesse=360&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "obrigado": {
+      "sources": {
+        "screen": "browser-funcional-reteste.json",
+        "interactions": "browser-funcional-reteste.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "campaign": {
+        "href": "/diagnostico?origem=site&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?origem=site&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "demonstracao": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "campaign": {
+        "href": "/diagnostico?origem=demonstracao&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?origem=demonstracao&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "ecossistema": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "menu": {
+        "open": true,
+        "closed": true,
+        "overflow": 375
+      },
+      "campaign": {
+        "href": "/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "apresentacao": {
+      "sources": {
+        "screen": "browser-impressao-final.json",
+        "interactions": "browser-impressao-final.json",
+        "print": "browser-impressao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [
+        {
+          "tab": 0,
+          "pass": true
+        },
+        {
+          "tab": 1,
+          "pass": true
+        },
+        {
+          "tab": 2,
+          "pass": true
+        },
+        {
+          "tab": 3,
+          "pass": true
+        },
+        {
+          "tab": 4,
+          "pass": true
+        },
+        {
+          "tab": 5,
+          "pass": true
+        }
+      ],
+      "print": [
+        {
+          "id": "p0",
+          "height": 1274,
+          "scroll": 1274,
+          "display": "block",
+          "cut": []
+        },
+        {
+          "id": "p1",
+          "height": 768,
+          "scroll": 768,
+          "display": "block",
+          "cut": []
+        },
+        {
+          "id": "p2",
+          "height": 2128,
+          "scroll": 2128,
+          "display": "block",
+          "cut": []
+        },
+        {
+          "id": "p3",
+          "height": 686,
+          "scroll": 686,
+          "display": "block",
+          "cut": []
+        },
+        {
+          "id": "p4",
+          "height": 1127,
+          "scroll": 1127,
+          "display": "block",
+          "cut": []
+        },
+        {
+          "id": "p5",
+          "height": 684,
+          "scroll": 684,
+          "display": "block",
+          "cut": []
+        }
+      ],
+      "printImages": []
+    },
+    "visita": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [
+        {
+          "tab": 0,
+          "pass": true
+        },
+        {
+          "tab": 1,
+          "pass": true
+        },
+        {
+          "tab": 2,
+          "pass": true
+        },
+        {
+          "tab": 3,
+          "pass": true
+        },
+        {
+          "tab": 4,
+          "pass": true
+        },
+        {
+          "tab": 5,
+          "pass": true
+        }
+      ]
+    },
+    "implantacao": {
+      "sources": {
+        "screen": "browser-funcional-reteste.json",
+        "interactions": "browser-funcional-reteste.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [
+        {
+          "tab": 0,
+          "pass": true
+        },
+        {
+          "tab": 1,
+          "pass": true
+        },
+        {
+          "tab": 2,
+          "pass": true
+        },
+        {
+          "tab": 3,
+          "pass": true
+        },
+        {
+          "tab": 4,
+          "pass": true
+        }
+      ],
+      "filters": {
+        "completeCount": 1
+      },
+      "dialog": true,
+      "marked": true,
+      "missing": true
+    },
+    "plano": {
+      "sources": {
+        "screen": "browser-funcional-reteste.json",
+        "interactions": "browser-funcional-reteste.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [
+        {
+          "tab": 0,
+          "pass": true
+        },
+        {
+          "tab": 1,
+          "pass": true
+        },
+        {
+          "tab": 2,
+          "pass": true
+        }
+      ],
+      "filters": {
+        "completeCount": 1
+      },
+      "dialog": true,
+      "marked": true,
+      "missing": true
+    },
+    "crm-para-clinicas": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "menu": {
+        "open": true,
+        "closed": true,
+        "overflow": 375
+      },
+      "campaign": {
+        "href": "/diagnostico?origem=crm-para-clinicas&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?origem=crm-para-clinicas&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "crm-para-clinica-medica": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "menu": {
+        "open": true,
+        "closed": true,
+        "overflow": 375
+      },
+      "campaign": {
+        "href": "/diagnostico?origem=crm-para-clinica-medica&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?origem=crm-para-clinica-medica&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "crm-para-clinica-odontologica": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "menu": {
+        "open": true,
+        "closed": true,
+        "overflow": 375
+      },
+      "campaign": {
+        "href": "/diagnostico?origem=crm-para-clinica-odontologica&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?origem=crm-para-clinica-odontologica&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "ia-para-whatsapp-de-clinica": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "menu": {
+        "open": true,
+        "closed": true,
+        "overflow": 375
+      },
+      "campaign": {
+        "href": "/diagnostico?origem=ia-para-whatsapp-de-clinica&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?origem=ia-para-whatsapp-de-clinica&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "implantacao-de-ia-em-clinicas": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "menu": {
+        "open": true,
+        "closed": true,
+        "overflow": 375
+      },
+      "campaign": {
+        "href": "/diagnostico?origem=implantacao-de-ia-em-clinicas&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?origem=implantacao-de-ia-em-clinicas&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "comparativo-crm-ia-para-clinicas": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "menu": {
+        "open": true,
+        "closed": true,
+        "overflow": 375
+      },
+      "campaign": {
+        "href": "/diagnostico?origem=comparativo-crm-ia-para-clinicas&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?origem=comparativo-crm-ia-para-clinicas&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "governanca": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "menu": {
+        "open": true,
+        "closed": true,
+        "overflow": 375
+      },
+      "campaign": {
+        "href": "/diagnostico?origem=governanca&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?origem=governanca&utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "termos": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "campaign": {
+        "href": "/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "privacidade": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "campaign": {
+        "href": "/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "diagnostico-termos": {
+      "sources": {
+        "screen": "browser-continuacao-final.json",
+        "interactions": "browser-continuacao-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "campaign": {
+        "href": "/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "url": "https://ffai.ia.br/diagnostico?utm_source=teste&utm_campaign=visual&gclid=teste-gclid",
+        "preserved": true
+      }
+    },
+    "folder": {
+      "sources": {
+        "screen": "browser-impressao-final.json",
+        "interactions": "browser-impressao-final.json",
+        "print": "browser-impressao-folder-final.json",
+        "completion": "browser-impressao-folder-final.json"
+      },
+      "viewports": [
+        {
+          "width": 320,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 375,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 768,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1024,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        },
+        {
+          "width": 1440,
+          "pass": true,
+          "overflow_count": 0,
+          "broken_images_count": 0,
+          "solid_background_contrast_failures": 0,
+          "running_animations": 0,
+          "font_loaded": true
+        }
+      ],
+      "states": [],
+      "print": [
+        {
+          "id": "p1",
+          "height": 1123,
+          "scroll": 1123,
+          "display": "flex",
+          "cut": []
+        },
+        {
+          "id": "p2",
+          "height": 1123,
+          "scroll": 1123,
+          "display": "flex",
+          "cut": []
+        },
+        {
+          "id": "p3",
+          "height": 1123,
+          "scroll": 1123,
+          "display": "flex",
+          "cut": []
+        },
+        {
+          "id": "p4",
+          "height": 1123,
+          "scroll": 1123,
+          "display": "flex",
+          "cut": []
+        },
+        {
+          "id": "p5",
+          "height": 1123,
+          "scroll": 1123,
+          "display": "flex",
+          "cut": []
+        },
+        {
+          "id": "p5b",
+          "height": 0,
+          "scroll": 0,
+          "display": "none",
+          "cut": []
+        },
+        {
+          "id": "p6",
+          "height": 1123,
+          "scroll": 1123,
+          "display": "flex",
+          "cut": []
+        },
+        {
+          "id": "p7",
+          "height": 1123,
+          "scroll": 1123,
+          "display": "flex",
+          "cut": []
+        },
+        {
+          "id": "p8",
+          "height": 1123,
+          "scroll": 1123,
+          "display": "flex",
+          "cut": []
+        }
+      ],
+      "printImages": [
+        {
+          "alt": "Dr. Fábio Faleiro",
+          "loaded": true
+        },
+        {
+          "alt": "Clínica Dr. Fábio Faleiro",
+          "loaded": true
+        },
+        {
+          "alt": "Akoya Clínica",
+          "loaded": true
+        },
+        {
+          "alt": "FF.AI",
+          "loaded": true
+        },
+        {
+          "alt": "FF.AI",
+          "loaded": true
+        },
+        {
+          "alt": "FF.AI",
+          "loaded": true
+        },
+        {
+          "alt": "Método SCRUB IN",
+          "loaded": true
+        },
+        {
+          "alt": "Treinamento Cirurgião Nota A",
+          "loaded": true
+        }
+      ]
+    }
+  },
+  "error_classification": {
+    "optional_preexisting_missing": {
+      "resource": "/.image-slots.state.json",
+      "occurrences": 13,
+      "classification": "Recurso opcional preexistente do Folder; não classificado como pageerror.",
+      "evidence": [
+        {
+          "source": "browser-continuacao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-continuacao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-continuacao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-continuacao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-continuacao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-continuacao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-impressao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-impressao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-impressao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-impressao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-impressao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-impressao-final.json",
+          "missing": "/.image-slots.state.json"
+        },
+        {
+          "source": "browser-impressao-folder-final.json",
+          "missing": "/.image-slots.state.json"
+        }
+      ]
+    },
+    "javascript_pageerrors": [],
+    "unexpected_network_errors": [],
+    "superseded_runner_errors": [
+      {
+        "page": "plano",
+        "source": "browser-continuacao-final.json",
+        "reason": "Timeout de preenchimento do diálogo; substituído pelo reteste funcional concluído.",
+        "superseded_by": "browser-funcional-reteste.json"
+      },
+      {
+        "page": "folder",
+        "source": "browser-impressao-final.json",
+        "reason": "Timeout em waitForLoadState durante impressão; métricas de tela estavam verdes, impressão refeita em passagem dedicada.",
+        "superseded_by": "browser-impressao-folder-final.json"
+      }
+    ]
+  },
+  "preservation": {
+    "original_report_file": "auditoria-preservacao.json",
+    "original_report_sha256": "cddb25fa56b5c6c0a4b2aab082fbc056a2d69c6dd454358c36741679af09c01d",
+    "original_report": {
+      "timestamp_brt": "2026-12-08T21:52:33.899162-03:00",
+      "scope": "Auditoria de preservação estática e reprodução durável; sem publicação ou alteração de site/*, validate.cjs e capturas.",
+      "references": [
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-atendimento-20261206\\baseline\\atendimento.html",
+          "preserved": "referencias-20261206/ffai-atendimento-20261206/baseline/atendimento.html",
+          "sha256": "0c563afde33468a35e61e2ab2f173b39086e72f62844572d73a9d87f2be5d66d",
+          "bytes": 47444
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-atendimento-20261206\\baseline\\home.html",
+          "preserved": "referencias-20261206/ffai-atendimento-20261206/baseline/home.html",
+          "sha256": "0a33ceb3b3843a8767af4e9d03821edd0df1860379244d849668f6dd0548ee94",
+          "bytes": 131422
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-atendimento-20261206\\baseline\\sources.json",
+          "preserved": "referencias-20261206/ffai-atendimento-20261206/baseline/sources.json",
+          "sha256": "03440a686b1f8c544bf00ca362951d4dea8ca3f44fc63632ab6e8ec21a78cd21",
+          "bytes": 328
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-atendimento-20261206\\site\\assets\\ffai-atendimento-v1.css",
+          "preserved": "referencias-20261206/ffai-atendimento-20261206/site/assets/ffai-atendimento-v1.css",
+          "sha256": "b3a0e5540d73f441e6a58f0866402bd34d793ba0b814605b4f447ee0620f2b23",
+          "bytes": 16966
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-atendimento-20261206\\site\\atendimento\\index.html",
+          "preserved": "referencias-20261206/ffai-atendimento-20261206/site/atendimento/index.html",
+          "sha256": "4512fb13b031b7a5e89498c2de673603a61e4d2e7197fdcd17fd78ff248f5f95",
+          "bytes": 28981
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-atendimento-20261206\\validate_static.py",
+          "preserved": "referencias-20261206/ffai-atendimento-20261206/validate_static.py",
+          "sha256": "7cdc43bc1ed10bb39cf9ecb930ae11db5e31d1a5da526785a934c8f6d2112521",
+          "bytes": 4913
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-atendimento-20261206\\validation-static.json",
+          "preserved": "referencias-20261206/ffai-atendimento-20261206/validation-static.json",
+          "sha256": "9634ae98e5773336a4cb1c1152e963d2bda5667b2ed502a7d427dd09959372ca",
+          "bytes": 1235
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\baseline\\conteudo.html",
+          "preserved": "referencias-20261206/ffai-web-proximas-20261206/baseline/conteudo.html",
+          "sha256": "0c6f48af05dd31e8774afaa1beec8cfa06a1f3712b75bdd6a0f1271a10ce5393",
+          "bytes": 42575
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\baseline\\diagnostico.html",
+          "preserved": "referencias-20261206/ffai-web-proximas-20261206/baseline/diagnostico.html",
+          "sha256": "8178f7044f7ab8273f2132330177dd4b3df528432a081131191b8ef982b41b36",
+          "bytes": 33357
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\site\\assets\\ffai-conteudo-v1.css",
+          "preserved": "referencias-20261206/ffai-web-proximas-20261206/site/assets/ffai-conteudo-v1.css",
+          "sha256": "9a03f07cbef9e33c54689721f32d1512c5754148f66438477c5529c635ad8135",
+          "bytes": 22249
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\site\\assets\\ffai-diagnostico-v1.css",
+          "preserved": "referencias-20261206/ffai-web-proximas-20261206/site/assets/ffai-diagnostico-v1.css",
+          "sha256": "be98636e234c4f8675066e140407d4da927d76b69a8491a151b228662ab6ef37",
+          "bytes": 6713
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\site\\conteudo\\index.html",
+          "preserved": "referencias-20261206/ffai-web-proximas-20261206/site/conteudo/index.html",
+          "sha256": "628becc1d2b81a0e33d63778d315518e17cdd8fbd2f22b390b5bf532423cc0bc",
+          "bytes": 27829
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\site\\diagnostico\\index.html",
+          "preserved": "referencias-20261206/ffai-web-proximas-20261206/site/diagnostico/index.html",
+          "sha256": "e87c3b7d34d48d75462e64a02748c3def6765db1acf1ebf78cd2ab2063bdbe51",
+          "bytes": 34149
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\validate_static.py",
+          "preserved": "referencias-20261206/ffai-web-proximas-20261206/validate_static.py",
+          "sha256": "babe9aeead2849ca9f69ca49606d63860a53b45c94b494d078690578c02592c9",
+          "bytes": 3956
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\validation-static.json",
+          "preserved": "referencias-20261206/ffai-web-proximas-20261206/validation-static.json",
+          "sha256": "76c394f5f84e88bc2edd9186d6a0ec2f107db7778e5834fd6460291a15850c3a",
+          "bytes": 2086
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-atendimento-20261206\\Manrope.ttf",
+          "preserved": "fixtures/Manrope.ttf",
+          "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+          "bytes": 164700
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\vendor\\build\\css\\intlTelInput.css",
+          "preserved": "fixtures/vendor/build/css/intlTelInput.css",
+          "sha256": "1012699a828b4ba53fd5b821bf996e85849a457bb86027b04a14fcb2b39adc2a",
+          "bytes": 20525
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\vendor\\build\\img\\flags.webp",
+          "preserved": "fixtures/vendor/build/img/flags.webp",
+          "sha256": "336016fc72e9067a83569f1f9b7decd64335c3ac4eb408c79f9dc915fc6696a8",
+          "bytes": 56280
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\vendor\\build\\img\\flags@2x.webp",
+          "preserved": "fixtures/vendor/build/img/flags@2x.webp",
+          "sha256": "0417913c1664c58dfe68a90c9d8bf94d293199b78c6f2507e154483dfad68351",
+          "bytes": 137406
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\vendor\\build\\img\\globe.webp",
+          "preserved": "fixtures/vendor/build/img/globe.webp",
+          "sha256": "837a1f6fcf96f4633be7322196f421692f08da9cbd4edae8bce291dffec97f4e",
+          "bytes": 514
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\vendor\\build\\img\\globe@2x.webp",
+          "preserved": "fixtures/vendor/build/img/globe@2x.webp",
+          "sha256": "23f37b6247b720ea12fb4082e970fca34214586f0f74f6eb1e67fa9698169596",
+          "bytes": 1380
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\vendor\\build\\js\\intlTelInput.min.js",
+          "preserved": "fixtures/vendor/build/js/intlTelInput.min.js",
+          "sha256": "aff99c1407640da2f161df9ab88e17cc285d0131ccaf70317754b13321fbfbef",
+          "bytes": 30297
+        },
+        {
+          "original": "C:\\Users\\fabio\\AppData\\Local\\Temp\\ffai-web-proximas-20261206\\vendor\\build\\js\\utils.js",
+          "preserved": "fixtures/vendor/build/js/utils.js",
+          "sha256": "c94521285a7bacbdc5f098195ea909746605af8d537b4ed3240445620b6ee8c9",
+          "bytes": 259222
+        }
+      ],
+      "original_reference": {
+        "guide": "../Guia-Estilo-Web-FFAI.md",
+        "branch_documented": "codex/ffai-atendimento-visual-20261206",
+        "commit_documented": "acd9af9be0da8acd259afbf0d43892c84d7170b8",
+        "baseline_19": "baseline/",
+        "previous_3": "referencias-20261206/",
+        "remote_revalidation": "Não realizada nesta auditoria; leitura Git local negada por permissão."
+      },
+      "observed_checks": {
+        "atendimento_original": {
+          "passed": 21,
+          "total": 21
+        },
+        "conteudo_original": {
+          "passed": 11,
+          "total": 11
+        },
+        "diagnostico_original": {
+          "passed": 12,
+          "total": 12
+        },
+        "previous_candidates_equal": true,
+        "remaining_19_preservation": true,
+        "original_script_order_preserved": true,
+        "folder_embedded_manifest_equal": true
+      },
+      "authorized_differences": [
+        "Retirada do selo autorizado de Atendimento; marca gráfica e menu adaptados em Atendimento/Conteúdo.",
+        "Diagnóstico mantém somente as duas mudanças de validação de confirmação já declaradas no candidato anterior.",
+        "Nas 19 novas páginas: menu do Ecossistema, JS de navegação/campanha e adaptação responsiva do Folder."
+      ],
+      "changes": [
+        "validate-static.py: referências anteriores resolvidas dentro de referencias-20261206.",
+        "build.py: fontes das três páginas anteriores resolvidas dentro de referencias-20261206.",
+        "init.py: caminhos locais duráveis; bootstrap histórico, não executado e não usado na validação."
+      ],
+      "limits": [
+        "Validação estática não comprova renderização, impressão ou persistência real do Diagnóstico.",
+        "Publicação do Diagnóstico segue retida por pendências conhecidas do servidor e decisão sobre envio parcial.",
+        "Não foram executados build.py, build-folder.py ou init.py.",
+        "Fontes e vendor preservados em fixtures; validate.cjs não foi alterado por este agente.",
+        "Dependência de runtime Python/Node/Chrome e demais imagens do site exige o ambiente de execução correspondente."
+      ],
+      "static_retest": {
+        "pages_passed": 22,
+        "pages_total": 22,
+        "reference_hashes_verified": 23,
+        "original_baseline_checks": {
+          "atendimento": {
+            "checks": {
+              "copy_verbatim_except_authorized_badge": true,
+              "badge_present_in_baseline": true,
+              "badge_removed": true,
+              "other_founder_benefits_preserved": true,
+              "all_original_links_same_order": true,
+              "seo_metadata_unchanged": true,
+              "page_title_unchanged": true,
+              "heading_text_and_hierarchy_unchanged": true,
+              "tracking_and_structured_data_scripts_byte_identical": true,
+              "same_number_of_scripts": true,
+              "brand_accessible_name_preserved": true,
+              "unique_ids": true,
+              "all_local_anchor_targets_exist": true,
+              "diagnostic_still_primary_destination": true,
+              "whatsapp_destination_preserved": true,
+              "no_inter_or_monospace_font": true,
+              "manrope_loaded": true,
+              "reduced_motion_rule": true,
+              "menu_controls_exist": true,
+              "css_braces_balanced": true,
+              "no_long_dash_in_new_css": true
+            },
+            "passed": 21,
+            "total": 21,
+            "text_tokens_before_after_authorized_removal": 1230,
+            "text_tokens_candidate": 1230,
+            "links": 18,
+            "protected_script_blocks": 8,
+            "original_sha256": "0c563afde33468a35e61e2ab2f173b39086e72f62844572d73a9d87f2be5d66d",
+            "candidate_sha256": "4512fb13b031b7a5e89498c2de673603a61e4d2e7197fdcd17fd78ff248f5f95"
+          },
+          "conteudo": {
+            "checks": {
+              "copy_exact": true,
+              "heading_text_hierarchy_exact": true,
+              "links_exact": true,
+              "seo_metadata_exact": true,
+              "title_exact": true,
+              "protected_scripts_exact": true,
+              "script_count_exact": true,
+              "video_attributes_exact": true,
+              "field_attributes_exact": true,
+              "accessible_images_exact": true,
+              "ids_unique": true
+            },
+            "passed": 11,
+            "total": 11,
+            "links": 19,
+            "scripts": 9,
+            "fields": 0,
+            "media": [
+              [
+                "video",
+                [
+                  [
+                    "controls",
+                    null
+                  ],
+                  [
+                    "playsinline",
+                    null
+                  ],
+                  [
+                    "poster",
+                    "/assets/ffai-presenca-poster.jpg"
+                  ],
+                  [
+                    "preload",
+                    "metadata"
+                  ]
+                ]
+              ],
+              [
+                "source",
+                [
+                  [
+                    "src",
+                    "/assets/ffai-presenca-video.mp4"
+                  ],
+                  [
+                    "type",
+                    "video/mp4"
+                  ]
+                ]
+              ]
+            ],
+            "old_sha256": "0c6f48af05dd31e8774afaa1beec8cfa06a1f3712b75bdd6a0f1271a10ce5393",
+            "new_sha256": "596ba3eb879efcf7cbfc0ec670579b6ae5904499cef8877b636e18cd508377f4"
+          },
+          "diagnostico": {
+            "checks": {
+              "copy_exact": true,
+              "heading_text_hierarchy_exact": true,
+              "links_exact": true,
+              "seo_metadata_exact": true,
+              "title_exact": true,
+              "protected_scripts_exact": true,
+              "script_count_exact": true,
+              "video_attributes_exact": true,
+              "field_attributes_exact": true,
+              "accessible_images_exact": true,
+              "ids_unique": true,
+              "only_two_declared_submit_changes": true
+            },
+            "passed": 12,
+            "total": 12,
+            "links": 8,
+            "scripts": 8,
+            "fields": 30,
+            "media": [],
+            "old_sha256": "8178f7044f7ab8273f2132330177dd4b3df528432a081131191b8ef982b41b36",
+            "new_sha256": "3f39fbfd5bc89b055dc51f65a8f6484df1e10bc00a904b0016e8d0957df8b291"
+          }
+        },
+        "scripts_compiled": [
+          "validate-static.py",
+          "build.py",
+          "init.py"
+        ],
+        "build_executed": false,
+        "init_executed": false
+      }
+    },
+    "reference_hash_integrity": [
+      {
+        "file": "referencias-20261206/ffai-atendimento-20261206/baseline/atendimento.html",
+        "sha256": "0c563afde33468a35e61e2ab2f173b39086e72f62844572d73a9d87f2be5d66d",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-atendimento-20261206/baseline/home.html",
+        "sha256": "0a33ceb3b3843a8767af4e9d03821edd0df1860379244d849668f6dd0548ee94",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-atendimento-20261206/baseline/sources.json",
+        "sha256": "03440a686b1f8c544bf00ca362951d4dea8ca3f44fc63632ab6e8ec21a78cd21",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-atendimento-20261206/site/assets/ffai-atendimento-v1.css",
+        "sha256": "b3a0e5540d73f441e6a58f0866402bd34d793ba0b814605b4f447ee0620f2b23",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-atendimento-20261206/site/atendimento/index.html",
+        "sha256": "4512fb13b031b7a5e89498c2de673603a61e4d2e7197fdcd17fd78ff248f5f95",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-atendimento-20261206/validate_static.py",
+        "sha256": "7cdc43bc1ed10bb39cf9ecb930ae11db5e31d1a5da526785a934c8f6d2112521",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-atendimento-20261206/validation-static.json",
+        "sha256": "9634ae98e5773336a4cb1c1152e963d2bda5667b2ed502a7d427dd09959372ca",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-web-proximas-20261206/baseline/conteudo.html",
+        "sha256": "0c6f48af05dd31e8774afaa1beec8cfa06a1f3712b75bdd6a0f1271a10ce5393",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-web-proximas-20261206/baseline/diagnostico.html",
+        "sha256": "8178f7044f7ab8273f2132330177dd4b3df528432a081131191b8ef982b41b36",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-web-proximas-20261206/site/assets/ffai-conteudo-v1.css",
+        "sha256": "9a03f07cbef9e33c54689721f32d1512c5754148f66438477c5529c635ad8135",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-web-proximas-20261206/site/assets/ffai-diagnostico-v1.css",
+        "sha256": "be98636e234c4f8675066e140407d4da927d76b69a8491a151b228662ab6ef37",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-web-proximas-20261206/site/conteudo/index.html",
+        "sha256": "628becc1d2b81a0e33d63778d315518e17cdd8fbd2f22b390b5bf532423cc0bc",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-web-proximas-20261206/site/diagnostico/index.html",
+        "sha256": "e87c3b7d34d48d75462e64a02748c3def6765db1acf1ebf78cd2ab2063bdbe51",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-web-proximas-20261206/validate_static.py",
+        "sha256": "babe9aeead2849ca9f69ca49606d63860a53b45c94b494d078690578c02592c9",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "referencias-20261206/ffai-web-proximas-20261206/validation-static.json",
+        "sha256": "76c394f5f84e88bc2edd9186d6a0ec2f107db7778e5834fd6460291a15850c3a",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "fixtures/Manrope.ttf",
+        "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "fixtures/vendor/build/css/intlTelInput.css",
+        "sha256": "1012699a828b4ba53fd5b821bf996e85849a457bb86027b04a14fcb2b39adc2a",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "fixtures/vendor/build/img/flags.webp",
+        "sha256": "336016fc72e9067a83569f1f9b7decd64335c3ac4eb408c79f9dc915fc6696a8",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "fixtures/vendor/build/img/flags@2x.webp",
+        "sha256": "0417913c1664c58dfe68a90c9d8bf94d293199b78c6f2507e154483dfad68351",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "fixtures/vendor/build/img/globe.webp",
+        "sha256": "837a1f6fcf96f4633be7322196f421692f08da9cbd4edae8bce291dffec97f4e",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "fixtures/vendor/build/img/globe@2x.webp",
+        "sha256": "23f37b6247b720ea12fb4082e970fca34214586f0f74f6eb1e67fa9698169596",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "fixtures/vendor/build/js/intlTelInput.min.js",
+        "sha256": "aff99c1407640da2f161df9ab88e17cc285d0131ccaf70317754b13321fbfbef",
+        "matches_saved_hash": true
+      },
+      {
+        "file": "fixtures/vendor/build/js/utils.js",
+        "sha256": "c94521285a7bacbdc5f098195ea909746605af8d537b4ed3240445620b6ee8c9",
+        "matches_saved_hash": true
+      }
+    ],
+    "previous_html_and_css_integrity": [
+      {
+        "file": "atendimento/index.html",
+        "unchanged_from_preserved_candidate": true
+      },
+      {
+        "file": "assets/ffai-atendimento-v1.css",
+        "unchanged_from_preserved_candidate": true
+      },
+      {
+        "file": "conteudo/index.html",
+        "unchanged_from_preserved_candidate": true
+      },
+      {
+        "file": "assets/ffai-conteudo-v1.css",
+        "unchanged_from_preserved_candidate": true
+      },
+      {
+        "file": "diagnostico/index.html",
+        "unchanged_from_preserved_candidate": true
+      },
+      {
+        "file": "assets/ffai-diagnostico-v1.css",
+        "unchanged_from_preserved_candidate": true
+      }
+    ],
+    "pr_base_report_file": "auditoria-base-pr.json",
+    "pr_base_report_sha256": "c9d02865452861a5e2b070e40a6131d984b035b6cd7ebdbf54b643350f8e982e",
+    "pr_base_summary": {
+      "exact_matches": 6,
+      "matches_after_ignoring_one_extra_local_final_lf": 19,
+      "corresponding_files": 25,
+      "total": 25,
+      "frozen_baselines_corresponding": 19,
+      "previous_candidates_corresponding": 3,
+      "previous_candidate_css_corresponding": 3,
+      "substantive_mismatches": 0
+    },
+    "static_validation_file": "static-validation.json",
+    "static_validation_sha256": "eeddbedd43a564e737c493a31507473174b72ecec4c74fb0b7816b98b1a45a67",
+    "static_pages_passed": 22
+  },
+  "current_candidate_manifest": [
+    {
+      "path": "site/atendimento/index.html",
+      "bytes": 28981,
+      "sha256": "4512fb13b031b7a5e89498c2de673603a61e4d2e7197fdcd17fd78ff248f5f95"
+    },
+    {
+      "path": "site/conteudo/index.html",
+      "bytes": 27829,
+      "sha256": "628becc1d2b81a0e33d63778d315518e17cdd8fbd2f22b390b5bf532423cc0bc"
+    },
+    {
+      "path": "site/diagnostico/index.html",
+      "bytes": 34149,
+      "sha256": "e87c3b7d34d48d75462e64a02748c3def6765db1acf1ebf78cd2ab2063bdbe51"
+    },
+    {
+      "path": "site/consultoria-comercial-para-clinicas/index.html",
+      "bytes": 62106,
+      "sha256": "332cd1b0d2731f7910635b065449f70711b891671a326f6fc88d19ae909e5b60"
+    },
+    {
+      "path": "site/obrigado/index.html",
+      "bytes": 13925,
+      "sha256": "473f958c288d7650719555f9343c132848a02b28636be4d03d1c324d77f577a4"
+    },
+    {
+      "path": "site/demonstracao/index.html",
+      "bytes": 30217,
+      "sha256": "96fafbea5a09a107bc6507a8918649ccf546ecc7afc1854c1935f6982c476e94"
+    },
+    {
+      "path": "site/ecossistema/index.html",
+      "bytes": 48039,
+      "sha256": "03db1d1b83e3683803271f40615842a5bfb33e34ca20905e77919003436b3e6a"
+    },
+    {
+      "path": "site/apresentacao/index.html",
+      "bytes": 67449,
+      "sha256": "ff05e73cf87229fe990d216ea8885682f6e1792ff598d3692f6c8ac5495f46f3"
+    },
+    {
+      "path": "site/visita/index.html",
+      "bytes": 49557,
+      "sha256": "f39acbd2872292f112d59851cd608932d83c114d00961efa23e4191e896f1545"
+    },
+    {
+      "path": "site/implantacao/index.html",
+      "bytes": 41436,
+      "sha256": "efe2401f1f0e04fb7f7d6d263458c066266a148448f81f76415b51c416f2db6c"
+    },
+    {
+      "path": "site/plano/index.html",
+      "bytes": 41246,
+      "sha256": "09d86bb51f419de530b58e88b5ff87f01f5f861585563b424b60f891309b1c3c"
+    },
+    {
+      "path": "site/crm-para-clinicas/index.html",
+      "bytes": 97754,
+      "sha256": "37c4d352b8c32fee8095aab828267ccd9c47b2e18b1906622620b97ea9f92e37"
+    },
+    {
+      "path": "site/crm-para-clinica-medica/index.html",
+      "bytes": 89775,
+      "sha256": "48c6f4b200c271ee0c0ea6f438f96a8ff1d28863bb99be0a709f61599c6bc696"
+    },
+    {
+      "path": "site/crm-para-clinica-odontologica/index.html",
+      "bytes": 90386,
+      "sha256": "0ba4fa0f4caf8ded6fe2f86a60026cac02181dd8f6e26313d9310e06ae5bfa2a"
+    },
+    {
+      "path": "site/ia-para-whatsapp-de-clinica/index.html",
+      "bytes": 99162,
+      "sha256": "5480c106455a501b13438de5be1fa7dd4183a86b0580820d030f2de1a49f4bf3"
+    },
+    {
+      "path": "site/implantacao-de-ia-em-clinicas/index.html",
+      "bytes": 96315,
+      "sha256": "9bd0054f572ddd0fbee05fcec147e41947061afb1825b2c3bf5922e8c71276be"
+    },
+    {
+      "path": "site/comparativo-crm-ia-para-clinicas/index.html",
+      "bytes": 97305,
+      "sha256": "171257b471c93e7fdddfb3fed7b84130d1f4519e49e612453a71edfa243d16d8"
+    },
+    {
+      "path": "site/governanca/index.html",
+      "bytes": 86978,
+      "sha256": "c123776103fa9935a74869cf349e0b7e36aa8d928a39ec809daae84c06bf7a5b"
+    },
+    {
+      "path": "site/termos/index.html",
+      "bytes": 10399,
+      "sha256": "8d504f7df992adf5d37cc24a919763e1816ddd94257dd782467b6ea52f0378dc"
+    },
+    {
+      "path": "site/privacidade/index.html",
+      "bytes": 14586,
+      "sha256": "ff08695e0dc0642cbdfa0df35444481d2b8f2ea5cf32634ea7bdbe578120a0b5"
+    },
+    {
+      "path": "site/diagnostico-termos/index.html",
+      "bytes": 9808,
+      "sha256": "a54fc4925e514a570a187d01f53a50b3c1b8eba9bf4a6a82032386012f247275"
+    },
+    {
+      "path": "site/folder/index.html",
+      "bytes": 8419708,
+      "sha256": "9a31db9b4cdd35693bf8d791d4d64afb1f808f678b934544f6c7b9bac83b2f03"
+    },
+    {
+      "path": "site/assets/ffai-atendimento-v1.css",
+      "bytes": 16966,
+      "sha256": "b3a0e5540d73f441e6a58f0866402bd34d793ba0b814605b4f447ee0620f2b23"
+    },
+    {
+      "path": "site/assets/ffai-conteudo-v1.css",
+      "bytes": 22249,
+      "sha256": "9a03f07cbef9e33c54689721f32d1512c5754148f66438477c5529c635ad8135"
+    },
+    {
+      "path": "site/assets/ffai-diagnostico-v1.css",
+      "bytes": 6713,
+      "sha256": "be98636e234c4f8675066e140407d4da927d76b69a8491a151b228662ab6ef37"
+    },
+    {
+      "path": "site/assets/ffai-folder-v1.css",
+      "bytes": 4424,
+      "sha256": "eb5890b8681daa1d2fc9d551ff8a5a16c5ff849b0bf7244f5c9612a087fa9e04"
+    },
+    {
+      "path": "site/assets/ffai-web-v1.css",
+      "bytes": 28421,
+      "sha256": "af4254f2b1f0d44c6d0f19e5359c45427a18cb387829997a81fb218a9b4a191e"
+    },
+    {
+      "path": "site/assets/ffai-web-v1.js",
+      "bytes": 1334,
+      "sha256": "990af3cd537f09d1eec95a5439a6e28bede6c5975fb3fba535e0de4a1625789a"
+    }
+  ],
+  "network_isolation": {
+    "offline_assets_and_font_fixtures": true,
+    "panel_read_and_write_responses": "Mocks locais de projeto, filtro, diálogo e marcação.",
+    "business_write_requests": "Nenhuma gravação externa nos relatórios; marcações interceptadas como mock.",
+    "does_not_prove": "Disponibilidade real de CDNs, integrações, autenticação, persistência do banco, entrega de WhatsApp ou medição em produção."
+  },
+  "publication": {
+    "production_published": false,
+    "github_pr": "https://github.com/fabiocianato-prog/ffai-site/pull/1",
+    "existing_pr_commit": "acd9af9be0da8acd259afbf0d43892c84d7170b8",
+    "existing_pr_pages": 3,
+    "local_package_pages": 22,
+    "pr_updated": false,
+    "commit_or_ref_updated": false,
+    "blocker": "Revisão automática recusou create_blob por considerar ausente autorização explícita para transferência externa.",
+    "prior_unreferenced_blob": "Um blob do Folder foi criado antes do bloqueio; não está vinculado a commit/ref/PR.",
+    "next_delivery": "Pacote local; transferência ao PR pendente."
+  },
+  "limits": [
+    "Resultados consolidados de testes já executados; esta etapa não reexecutou build nem testes de navegador.",
+    "As capturas e os testes usam Chrome isolado, arquivos locais e respostas simuladas; não são ensaio de produção.",
+    "Contraste automático cobre as superfícies sólidas calculáveis e os estados registrados; não certifica WCAG integral nem todos os fundos de imagem/degradê.",
+    "Os hashes atuais vinculam este resumo ao estado dos arquivos ao consolidar; os relatórios originais não registravam hashes de entrada por execução.",
+    "Diagnóstico continua retido por decisão de negócio sobre envio parcial e defeitos conhecidos de persistência do backend.",
+    "A aprovação visual e os resultados locais não autorizam deploy, merge nem liberação do Diagnóstico."
+  ]
+}

@@ -1,0 +1,71 @@
+/* Diagnostico: extensao de formulario do contrato visual FF.AI. */
+:root{--diag-ink:#1C2A3F;--diag-deep:#131E30;--diag-cream:#F5F1E8;--diag-gold:#C9A24A;--diag-gold-light:#E3C77A}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:Manrope,Arial,sans-serif!important;background:var(--diag-cream)!important;line-height:1.65;color:var(--diag-ink)!important}
+img,svg{max-width:100%}
+button,input,select{font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1C2A3F!important;outline-offset:3px}
+[hidden]{display:none!important}
+.diag-page{background:#F5F1E8!important;overflow:visible!important}
+.diag-backdrop,.diag-veil{display:none!important}
+.diag-header{position:sticky!important;top:0;z-index:50;max-width:none!important;width:100%;padding:16px max(24px,calc((100% - 1152px)/2))!important;min-height:78px;background:rgba(19,30,48,.96);border-bottom:1px solid rgba(201,162,74,.25);backdrop-filter:blur(10px)}
+.diag-header>a{min-height:44px;display:inline-flex!important;align-items:center;font-size:13px!important}
+.diag-header>a:first-child{font-size:21px!important;flex-shrink:0}
+.diag-header>a:focus-visible{outline-color:#E3C77A!important}
+.diag-layout{max-width:1200px!important;padding:64px 24px 96px!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:48px!important}
+.diag-intro{position:sticky!important;top:110px!important;isolation:isolate;min-width:0;padding:40px 32px!important;min-height:560px;border-radius:20px;background:#131E30;overflow:hidden;justify-content:flex-start;border:1px solid rgba(201,162,74,.3);box-shadow:0 22px 50px -34px rgba(28,42,63,.42)}
+.diag-intro::before{content:"";position:absolute;inset:0;z-index:-2;background:url("/assets/v2/img/07-marketing-odontologia.webp") center/cover no-repeat}
+.diag-intro::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,30,48,.94) 0%,rgba(19,30,48,.84) 50%,rgba(19,30,48,.5) 100%)}
+.diag-intro>div:first-child{font-size:12px!important;line-height:1.6;letter-spacing:.14em!important}
+.diag-intro>div:first-child>span{flex-shrink:0}
+.diag-intro h1{font-size:clamp(36px,3.8vw,54px)!important;line-height:1.04!important;letter-spacing:-.025em!important;overflow-wrap:break-word}
+.diag-intro p{font-size:16px!important;line-height:1.65!important;color:#D8DCE3!important}
+.diag-form{background:#fff!important;min-width:0;border:1px solid rgba(28,42,63,.14);border-radius:20px!important;padding:36px 32px!important;gap:26px!important;box-shadow:0 22px 50px -34px rgba(28,42,63,.42)!important}
+.diag-form h2{font-size:26px!important;font-weight:800!important;line-height:1.15;letter-spacing:-.025em}
+.diag-form input:not([type="checkbox"]),.diag-form select{width:100%;min-width:0;min-height:48px;background:#fff!important;border:1px solid #7B8492!important;border-radius:12px!important;font-size:15px!important}
+.diag-form button{min-height:48px;max-width:100%;overflow-wrap:break-word}
+.diag-form [data-opt]{line-height:1.55!important;transition:background .18s ease,border-color .18s ease}
+.diag-form [data-opt="porteOpts"]{display:block!important}
+.diag-form [data-opt="porteOpts"] strong{margin-right:5px}
+.diag-form [data-opt]:hover{border-color:#A8842E!important}
+.diag-form [data-opt][aria-pressed="true"]{box-shadow:inset 0 0 0 1px #A8842E}
+.diag-form [data-opt="quandoOpts"]{border-radius:999px!important;font-size:13px!important;white-space:normal;text-align:left}
+.diag-form label:has([type="checkbox"]){align-items:center!important;min-height:44px}
+.diag-form input[type="checkbox"]{width:24px!important;height:24px!important;min-width:24px;margin:0 8px 0 0!important;accent-color:#1C2A3F!important}
+.diag-form label:has([type="checkbox"]) a{color:#1C2A3F!important;text-decoration-thickness:1px;text-underline-offset:3px}
+#form-enviar{background:linear-gradient(135deg,#F3DFA2 0%,#C9A24A 45%,#E3C77A 70%,#A8842E 100%)!important;color:#131E30!important;min-height:56px;font-size:16px!important;line-height:1.4;border:1px solid rgba(168,132,46,.55)!important;box-shadow:0 10px 26px -12px rgba(201,162,74,.55)!important}
+#form-enviar:hover{filter:brightness(1.03)}
+.diag-form .iti{max-width:100%}.diag-form .iti__country-container{max-width:100%}.diag-form .iti__selected-country{min-width:44px;min-height:44px}
+.diag-form .iti__country-list{max-width:min(360px,calc(100vw - 48px))}.diag-form .iti__dropdown-content{max-width:calc(100vw - 40px)}
+.diag-form .iti__search-input{min-height:44px}
+.diag-footer{background:#0F1826;margin:8px -32px -36px!important;border-top:1px solid rgba(201,162,74,.3)!important;padding:32px!important;border-radius:0 0 19px 19px;color:#C9CFDA!important;line-height:1.7}
+.diag-footer>span{color:#C9CFDA!important}.diag-footer>span:first-of-type{color:#F5F1E8!important}
+.diag-footer img{max-width:154px;object-fit:contain;box-sizing:content-box;background:#F5F1E8;border-radius:8px;padding:8px 10px}
+.diag-footer a{min-height:44px;display:inline-flex;align-items:center;color:#C9CFDA!important;text-decoration:underline;text-underline-offset:4px}
+.diag-footer a:focus-visible{outline-color:#E3C77A!important}
+.diag-footer>div{flex-wrap:wrap}
+.diag-fab{animation:none!important;box-shadow:0 10px 26px -10px rgba(28,42,63,.55)!important}
+@media(max-width:1279px){.diag-fab{right:auto!important;left:24px!important}}
+@media(max-width:859px){
+.diag-header{padding:12px 20px!important;min-height:68px}
+.diag-layout{padding:32px 20px 64px!important;grid-template-columns:minmax(0,1fr)!important;gap:28px!important;max-width:680px!important}
+.diag-intro{position:relative!important;top:auto!important;min-height:0;padding:32px 28px!important;gap:20px!important}
+.diag-intro::after{background:rgba(19,30,48,.9)}
+.diag-intro h1{font-size:40px!important}
+.diag-form{padding:28px 24px!important}
+.diag-footer{margin:6px -24px -28px!important;padding:28px 24px!important}
+.diag-fab{position:static!important;width:44px!important;height:44px!important;margin:0 20px 28px auto}
+}
+@media(max-width:359px){
+.diag-header{padding-inline:16px!important;gap:8px!important}
+.diag-header>a:first-child{font-size:19px!important}
+.diag-header>a:last-child{font-size:12px!important}
+.diag-layout{padding-inline:16px!important}
+.diag-intro{padding:28px 20px!important}
+.diag-intro h1{font-size:36px!important}
+.diag-form{padding:26px 18px!important}
+.diag-form h2{font-size:24px!important}
+.diag-footer{margin:6px -18px -26px!important;padding:26px 18px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
