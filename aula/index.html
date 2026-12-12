@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Webinário Do WhatsApp à agenda · FF.AI</title>
+<meta name="description" content="Webinário de cerca de 35 minutos para dono, sócio e gestor de clínica médica ou odontológica: os cinco pontos onde a clínica perde paciente entre a primeira mensagem e a agenda, e a conta com os seus números." />
+<meta name="theme-color" content="#131E30" />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://ffai.ia.br/aula" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/assets/ffai-favicon.svg" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<meta property="og:title" content="Do WhatsApp à agenda · webinário da FF.AI" />
+<meta property="og:description" content="Os cinco pontos onde a clínica perde paciente, a conta com os seus números e o comercial que roda na clínica do Dr. Fábio Faleiro." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ffai.ia.br/aula" />
+<meta property="og:image" content="https://ffai.ia.br/assets/og-diagnostico.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aula/assets/web-tokens.css" />
+<link rel="stylesheet" href="/aula/assets/web-paginas.css" />
+<script src="/aula/assets/web-comum.js"></script>
+</head>
+<body>
+<a class="w-skip" href="#inscricao">Ir para a inscrição</a>
+
+<div class="w-faixa" role="note">
+  <span class="web-live-dot" aria-hidden="true"></span>
+  <strong data-web="faixa_data">quinta-feira, 20h</strong>, horário de Brasília
+</div>
+
+<header class="w-heroi">
+  <div class="w-wrap">
+    <div class="w-topo">
+      <a class="web-logo" href="/" aria-label="FF.AI, página inicial"><span class="web-logo__mark" aria-hidden="true"><b>F</b><i></i></span><span>FF.<span class="web-logo__ai">AI</span></span></a>
+      <span class="w-topo__nota">Webinário Do WhatsApp à agenda</span>
+    </div>
+    <div class="w-heroi__grid">
+      <div class="w-heroi__copy">
+        <div class="web-eyebrow">Para dono, sócio e gestor de clínica</div>
+        <h1>Entre a primeira mensagem e a agenda, a sua clínica perde paciente. Veja onde.</h1>
+        <p class="w-heroi__sub">Em cerca de 35 minutos, o <strong>Dr. Fábio Faleiro</strong> mostra os cinco pontos de perda, faz a conta com os seus números e abre na tela o comercial que roda na clínica dele.</p>
+        <ul class="w-selos" aria-label="Como é o webinário">
+          <li data-modo="gratis" hidden>Gratuita</li>
+          <li data-modo="pago" hidden>Ingresso de <span data-web="ingresso_valor"></span></li>
+          <li>Clínicas médicas e odontológicas</li>
+          <li>Transmissão ao vivo nesta <span data-web="selo_quando">quinta às 20h</span> · chat ao vivo com a equipe</li>
+        </ul>
+        <div class="w-autor">
+          <img src="/assets/fabio-avatar.jpg" alt="" width="52" height="52" />
+          <span><strong>Dr. Fábio Faleiro</strong>Cirurgião do aparelho digestivo e fundador da FF.AI</span>
+        </div>
+      </div>
+
+      <div class="web-card" id="inscricao">
+        <form class="w-form" id="w-form" novalidate aria-describedby="w-form-sub">
+          <div class="w-prog" aria-hidden="true">
+            <div class="w-prog__rot"><span id="w-prog-rot">Passo 1 de 2</span><span id="w-prog-pct">50%</span></div>
+            <div class="w-prog__barra"><i id="w-prog-barra"></i></div>
+          </div>
+
+          <!-- PASSO 1 -->
+          <div id="w-passo1" class="w-form" role="group" aria-labelledby="w-t1">
+            <h2 class="w-form__titulo" id="w-t1">Reserve seu lugar no webinário</h2>
+            <p class="w-form__sub" id="w-form-sub">O link da sala chega no seu WhatsApp e no seu e-mail.</p>
+            <label class="w-campo">Primeiro nome
+              <input class="web-field" id="f-nome" name="nome" autocomplete="given-name" maxlength="60" required />
+            </label>
+            <label class="w-campo">WhatsApp com DDD
+              <input class="web-field" id="f-zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(62) 99999-9999" maxlength="20" required />
+            </label>
+            <label class="w-campo">E-mail
+              <input class="web-field" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required />
+            </label>
+            <label class="w-check"><input type="checkbox" id="f-aceite" /><span>Li a <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a> e aceito receber os avisos do webinário por WhatsApp e e-mail.</span></label>
+            <div class="w-hp" aria-hidden="true"><label>Site <input id="f-site" tabindex="-1" autocomplete="off" /></label></div>
+            <p class="w-erro" id="w-erro1" role="alert" hidden></p>
+            <button class="web-btn web-btn--dark" type="submit" id="w-btn1">Continuar</button>
+            <p class="w-letra" data-modo="gratis" hidden>Leva menos de um minuto. O webinário é gratuito.</p>
+            <p class="w-letra" data-modo="pago" hidden>Leva menos de um minuto. O pagamento do ingresso vem logo depois das perguntas.</p>
+          </div>
+
+          <!-- volta pelo link da régua (/aula?t=) com a aula daquela inscrição já passada: próxima data com os mesmos dados -->
+          <div id="w-passou" class="w-form" role="group" aria-labelledby="w-tp" hidden>
+            <h2 class="w-form__titulo" id="w-tp" tabindex="-1">O webinário de <span data-web="passou_data"></span> já passou.</h2>
+            <p class="w-form__sub">A nova data é <span data-web="final_data">quinta-feira, às 20h</span>. Os seus dados continuam aqui: é só confirmar.</p>
+            <p class="w-erro" id="w-errop" role="alert" hidden></p>
+            <button class="web-btn web-btn--dark" type="button" id="w-btnp">Quero a próxima data</button>
+          </div>
+
+          <!-- PASSO 2 -->
+          <div id="w-passo2" class="w-form" role="group" aria-labelledby="w-t2" hidden>
+            <h2 class="w-form__titulo" id="w-t2" tabindex="-1">Para o webinário usar os seus números</h2>
+            <p class="w-form__sub">Sete perguntas rápidas sobre a clínica. Todo mundo assiste do mesmo jeito.</p>
+
+            <fieldset class="w-grupo"><legend>Qual é o seu papel na clínica?</legend>
+              <div class="w-opcoes w-opcoes--1" data-campo="cargo">
+                <label><input type="radio" name="cargo" value="dono_socio" /><span class="web-opt">Dono ou sócio</span></label>
+                <label><input type="radio" name="cargo" value="gestor" /><span class="web-opt">Gestor ou gerente</span></label>
+                <label><input type="radio" name="cargo" value="profissional_nao_dono" /><span class="web-opt">Profissional de saúde da equipe</span></label>
+                <label><input type="radio" name="cargo" value="recepcao_secretaria" /><span class="web-opt">Recepção ou secretaria</span></label>
+                <label><input type="radio" name="cargo" value="outro" /><span class="web-opt">Outro</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="w-grupo"><legend>Área</legend>
+              <div class="w-opcoes" data-campo="area">
+                <label><input type="radio" name="area" value="medicina" /><span class="web-opt">Medicina</span></label>
+                <label><input type="radio" name="area" value="odontologia" /><span class="web-opt">Odontologia</span></label>
+                <label style="grid-column:1/-1"><input type="radio" name="area" value="outra_saude" /><span class="web-opt">Outra área da saúde</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="w-grupo"><legend>Quantos profissionais atendem?</legend>
+              <div class="w-opcoes" data-campo="profissionais">
+                <label><input type="radio" name="profissionais" value="1" /><span class="web-opt">Só eu</span></label>
+                <label><input type="radio" name="profissionais" value="2_5" /><span class="web-opt">2 a 5</span></label>
+                <label><input type="radio" name="profissionais" value="6_20" /><span class="web-opt">6 a 20</span></label>
+                <label><input type="radio" name="profissionais" value="21_mais" /><span class="web-opt">21 ou mais</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="w-grupo"><legend>Quantos contatos novos por mês, mais ou menos?</legend>
+              <div class="w-opcoes" data-campo="contatos_mes">
+                <label><input type="radio" name="contatos_mes" value="ate_50" /><span class="web-opt">Até 50</span></label>
+                <label><input type="radio" name="contatos_mes" value="50_150" /><span class="web-opt">51 a 150</span></label>
+                <label><input type="radio" name="contatos_mes" value="150_400" /><span class="web-opt">151 a 400</span></label>
+                <label><input type="radio" name="contatos_mes" value="400_mais" /><span class="web-opt">Mais de 400</span></label>
+                <label style="grid-column:1/-1"><input type="radio" name="contatos_mes" value="nao_sei" /><span class="web-opt">Não sei</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="w-grupo"><legend>Como a clínica atende?</legend>
+              <div class="w-opcoes w-opcoes--1" data-campo="atendimento">
+                <label><input type="radio" name="atendimento" value="particular" /><span class="web-opt">Só particular</span></label>
+                <label><input type="radio" name="atendimento" value="misto" /><span class="web-opt">Particular e convênio</span></label>
+                <label><input type="radio" name="atendimento" value="so_convenio" /><span class="web-opt">Só convênio</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="w-grupo"><legend>Faixa de faturamento mensal</legend>
+              <div class="w-opcoes" data-campo="faturamento">
+                <label><input type="radio" name="faturamento" value="ate_50k" /><span class="web-opt">Até 50 mil</span></label>
+                <label><input type="radio" name="faturamento" value="50_100k" /><span class="web-opt">50 a 100 mil</span></label>
+                <label><input type="radio" name="faturamento" value="100_300k" /><span class="web-opt">100 a 300 mil</span></label>
+                <label><input type="radio" name="faturamento" value="300k_mais" /><span class="web-opt">Acima de 300 mil</span></label>
+                <label style="grid-column:1/-1"><input type="radio" name="faturamento" value="prefiro_nao_dizer" /><span class="web-opt">Prefiro não dizer</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="w-grupo"><legend>O que mais incomoda hoje?</legend>
+              <div class="w-opcoes w-opcoes--1" data-campo="dor_principal">
+                <label><input type="radio" name="dor_principal" value="dependencia_pessoa" /><span class="web-opt">Depender de uma pessoa que sabe tudo de cabeça</span></label>
+                <label><input type="radio" name="dor_principal" value="lead_esfria" /><span class="web-opt">Contato que espera a resposta e esfria</span></label>
+                <label><input type="radio" name="dor_principal" value="falta_gestao" /><span class="web-opt">Não saber quantos procuram e quantos marcam</span></label>
+                <label><input type="radio" name="dor_principal" value="agenda_faltas" /><span class="web-opt">Paciente que falta sem avisar</span></label>
+                <label><input type="radio" name="dor_principal" value="falta_conversao" /><span class="web-opt">Pergunta o preço e não marca</span></label>
+                <label><input type="radio" name="dor_principal" value="outros" /><span class="web-opt">Outro</span></label>
+              </div>
+            </fieldset>
+
+            <p class="w-erro" id="w-erro2" role="alert" hidden></p>
+            <button class="web-btn web-btn--dark" type="submit" id="w-btn2">Confirmar inscrição</button>
+            <button class="w-voltar" type="button" id="w-voltar">Voltar e corrigir meus dados</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="w-sec" aria-labelledby="s-ver">
+    <div class="w-wrap">
+      <div class="w-olho">O que você vai ver</div>
+      <h2 id="s-ver">Um webinário sobre atendimento, agenda e venda. Tecnologia aparece só no fim.</h2>
+      <ol class="w-lista">
+        <li data-n="1">Os cinco pontos onde o paciente desaparece sem deixar registro.</li>
+        <li data-n="2">A conta da perda, feita com os números da sua clínica. Deixe papel e caneta por perto.</li>
+        <li data-n="3">As quatro peças de um comercial que continua funcionando quando alguém falta.</li>
+        <li data-n="4">Uma conversa de teste do começo ao fim, com o funil andando na tela.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="w-sec w-sec--branca" aria-labelledby="s-quem">
+    <div class="w-wrap">
+      <div class="w-olho">Quem conduz</div>
+      <div class="w-pessoa">
+        <img src="/assets/v2/img/16-fabio-sorrindo.webp" alt="Dr. Fábio Faleiro" width="806" height="1024" loading="lazy" decoding="async" />
+        <div>
+          <h2 id="s-quem">Dr. Fábio Faleiro</h2>
+          <p class="w-sec__lead">Cirurgião do aparelho digestivo e fundador da FF.AI. Antes de levar o sistema a outras clínicas, arrumou o comercial da própria.</p>
+          <p style="margin-top:12px;color:var(--web-slate-600)">A FF.AI implanta comercial com inteligência artificial em clínicas médicas e odontológicas, e o mesmo sistema opera na clínica dele.</p>
+          <p class="w-registro" style="margin-top:12px">CRM-SP 236248 / RQE 121835-1 · CRM-GO 15014 / RQE 16301</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-sec" aria-labelledby="s-para">
+    <div class="w-wrap">
+      <div class="w-olho">Para quem é</div>
+      <h2 id="s-para">O webinário é para quem decide como a clínica atende.</h2>
+      <div class="w-dois">
+        <div class="w-caixa w-caixa--sim">
+          <h3>É para você se</h3>
+          <ul>
+            <li>Você é dono, sócio ou gestor de uma clínica médica ou odontológica.</li>
+            <li>A clínica recebe contato pelo WhatsApp e atende particular, no todo ou em parte.</li>
+            <li>Você topa olhar os seus números e mudar o que eles mostrarem.</li>
+          </ul>
+        </div>
+        <div class="w-caixa w-caixa--nao">
+          <h3>Não é para você se</h3>
+          <ul>
+            <li>A clínica atende só convênio e não pretende mudar.</li>
+            <li>Você procura um robô pronto de prateleira.</li>
+            <li>Você quer terceirizar a relação com o paciente.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-sec w-sec--branca" aria-labelledby="s-prova">
+    <div class="w-wrap">
+      <div class="w-olho">O que já roda</div>
+      <h2 id="s-prova">O sistema que o webinário abre na tela já opera em clínicas de verdade.</h2>
+      <div class="w-numeros">
+        <div class="w-numero"><b>1,3%</b><span>dos leads frios viravam consulta na clínica do Dr. Fábio antes da FF.AI</span></div>
+        <div class="w-numero"><b>14%</b><span>viram consulta hoje, com o processo automático da FF.AI</span></div>
+        <div class="w-numero"><b>62 mil+</b><span>mensagens trocadas com pacientes nos primeiros 90 dias da plataforma</span></div>
+        <div class="w-numero"><b>250+</b><span>consultas marcadas no mesmo período</span></div>
+      </div>
+      <p class="w-nota">Os números são da operação da plataforma e da clínica do Dr. Fábio e não indicam o que outra clínica vai obter.</p>
+      <div class="w-depos">
+        <div class="w-depo">
+          <video controls playsinline preload="none" poster="/crm/videos/dep-rogerio.jpg" aria-label="Depoimento do Dr. Rogério Troian"><source src="/crm/videos/dep-rogerio.mp4" type="video/mp4" /></video>
+          <p><strong>Dr. Rogério Troian</strong> · endocrinologia e nutrologia</p>
+        </div>
+        <div class="w-depo">
+          <video controls playsinline preload="none" poster="/crm/videos/dep-lidyane.jpg" aria-label="Depoimento da Dra. Lidyane Gomide"><source src="/crm/videos/dep-lidyane.mp4" type="video/mp4" /></video>
+          <p><strong>Dra. Lidyane Gomide</strong> · Akoya Clínica</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-sec" aria-labelledby="s-faq">
+    <div class="w-wrap">
+      <div class="w-olho">Perguntas</div>
+      <h2 id="s-faq">Antes de se inscrever</h2>
+      <div class="w-faq">
+        <details><summary>Como funciona o chat?</summary><p>O chat fica aberto durante a transmissão, para todo mundo ao mesmo tempo. Um assistente virtual da FF.AI, identificado como IA, responde as dúvidas, e uma pessoa da equipe entra quando a pergunta pede.</p></details>
+        <details><summary>Quanto custa?</summary><p data-modo="gratis" hidden>O webinário é gratuito. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p><p data-modo="pago" hidden>O ingresso é de <span data-web="ingresso_valor"></span>, pago uma vez, na página segura da InfinitePay. Ele inclui a transmissão e o replay por <span data-web="replay_horas">48</span> horas. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p></details>
+        <details><summary>Quanto tempo dura?</summary><p>Cerca de 35 minutos, mais as perguntas no chat. A sala abre 10 minutos antes.</p></details>
+        <details><summary>E se eu não puder no horário?</summary><p data-modo="pago" hidden>O ingresso inclui o replay da transmissão: quem não consegue assistir no horário recebe o link, aberto por <span data-web="replay_horas">48</span> horas depois da transmissão.</p><p data-modo="gratis" hidden>Quem se inscreve e não consegue assistir recebe o link do replay da transmissão, que fica aberto por <span data-web="replay_horas">48</span> horas depois da transmissão. Depois disso, vale a próxima data.</p></details>
+        <details><summary>Preciso entender de tecnologia?</summary><p>Não. O webinário é sobre atendimento, agenda e venda.</p></details>
+        <details><summary>Serve para odontologia?</summary><p>Sim. Os pontos de perda são os mesmos.</p></details>
+        <details><summary>O que vocês fazem com os meus dados?</summary><p>Usamos para mandar o link da sala e os avisos do webinário. Você pode parar os avisos quando quiser. Detalhes na <a href="/privacidade">Política de Privacidade</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-final">
+    <div class="w-wrap">
+      <h2>Transmissão ao vivo <span data-web="final_data">nesta quinta-feira, às 20h</span>.</h2>
+      <p>Traga três números: contatos novos por mês, contatos sem resposta no mesmo dia e o valor médio de um paciente novo.</p>
+      <a class="web-btn web-btn--gold" href="#inscricao" id="w-cta-final"><span data-modo="gratis" hidden>Reservar meu lugar no webinário</span><span data-modo="pago" hidden>Garantir meu ingresso</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="w-rodape">
+  <div class="w-wrap">
+    <div>FF.AI Comercial, Marketing e IA para Clínicas LTDA · CNPJ 68.429.840/0001-08 · Goiânia/GO</div>
+    <div>Os números citados são da operação da plataforma e da clínica do Dr. Fábio e não indicam o que outra clínica vai obter.</div>
+    <nav aria-label="Rodapé"><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/">Site FF.AI</a></nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var W = window.WEB, renderAt = Date.now();
+  var form = document.getElementById('w-form');
+  var p1 = document.getElementById('w-passo1'), p2 = document.getElementById('w-passo2');
+  var e1 = document.getElementById('w-erro1'), e2 = document.getElementById('w-erro2');
+  var b1 = document.getElementById('w-btn1'), b2 = document.getElementById('w-btn2');
+  var token = '', sessaoId = '', enviando = false;
+
+  // próxima sessão: lida do servidor (web_config); se a edge não responder, mostra a regra semanal
+  function pintarSessao(s) {
+    if (!s) return;
+    W.preencher(document, { faixa_data: s.dia_semana + ', ' + s.data + ', ' + s.hora, final_data: s.dia_semana + ', ' + s.data + ', às ' + s.hora, selo_quando: W.selo(s) });
+  }
+  pintarSessao(W.sessaoLocal());
+  W.get({ acao: 'config' }).then(function (j) {
+    W.aplicarModo(j && j.ingresso); // ingresso ligado na web_config: textos do modo pago
+    progresso(p2.hasAttribute('hidden') ? 1 : 2); // a retomada por token pode ter aberto o passo 2 antes
+    if (j && j.ok && j.sessao) {
+      sessaoId = j.sessao.id; pintarSessao(j.sessao);
+      W.preencher(document, { replay_horas: String(j.sessao.replay_horas) });
+    }
+    W.evento('web_lp_view', 'web_lp_view_' + W.pv16 + '_' + (sessaoId || 'sem_sessao'), { sessao_id: sessaoId || undefined });
+  });
+
+  // /aula?t= (links da régua da D): retoma a inscrição daquele token
+  var tUrl = W.token();
+  if (tUrl) {
+    W.get({ acao: 'inscricao', t: tUrl }).then(function (j) {
+      if (!j || !j.ok) return; // token desconhecido: formulário normal
+      token = tUrl; sessaoId = j.sessao.id;
+      if (j.sessao_passou) {
+        W.preencher(document, { passou_data: j.sessao.dia_semana + ', ' + j.sessao.data });
+        W.mostrar(p1, false); W.mostrar(p2, false); W.mostrar(document.getElementById('w-passou'), true);
+        document.querySelector('.w-prog').setAttribute('hidden', '');
+        return;
+      }
+      if (j.completa) { location.replace(j.ingresso && j.ingresso.ativo && !j.ingresso.pago ? '/aula/checkout?t=' + tUrl : '/aula/obrigado?t=' + tUrl); return; }
+      irPasso2();
+    });
+  }
+  var bp = document.getElementById('w-btnp'), ep = document.getElementById('w-errop');
+  bp.addEventListener('click', function () {
+    if (enviando) return; enviando = true; bp.disabled = true; bp.textContent = 'Confirmando…';
+    W.api({ acao: 'proxima', t: token, origem: 'aula' }).then(function (j) {
+      if (j && j.ok) {
+        token = j.token; sessaoId = j.sessao.id;
+        W.disparar(j.eventos, { sessao_id: sessaoId, origem: 'webinario' });
+        if (!j.completa) {
+          enviando = false;
+          W.mostrar(document.getElementById('w-passou'), false); document.querySelector('.w-prog').removeAttribute('hidden');
+          return irPasso2();
+        }
+        setTimeout(function () { location.href = j.destino; }, 250); return;
+      }
+      enviando = false; bp.disabled = false; bp.textContent = 'Quero a próxima data';
+      erro(ep, 'Não consegui confirmar agora. Tente de novo em alguns segundos.');
+    });
+  });
+
+  // máscara BR do WhatsApp, igual à do /diagnostico
+  var zap = document.getElementById('f-zap');
+  zap.addEventListener('input', function () {
+    var v = zap.value.replace(/\D/g, '');
+    if (v.length >= 12 && v.slice(0, 2) === '55') v = v.slice(2);
+    v = v.slice(0, 11);
+    zap.value = !v ? '' : v.length <= 2 ? '(' + v : v.length <= 7 ? '(' + v.slice(0, 2) + ') ' + v.slice(2) : '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7);
+  });
+
+  function erro(el, msg, campo) {
+    el.textContent = msg; W.mostrar(el, !!msg);
+    form.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
+    if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
+  }
+  // com ingresso: 3 passos (dados, perguntas, pagamento); sem ingresso: 2
+  function progresso(n) {
+    var tot = W.PAGO ? 3 : 2, pct = W.PAGO ? (n === 1 ? 33 : 66) : (n === 1 ? 50 : 90);
+    document.getElementById('w-prog-rot').textContent = 'Passo ' + n + ' de ' + tot;
+    document.getElementById('w-prog-pct').textContent = pct + '%';
+    document.getElementById('w-prog-barra').style.width = pct + '%';
+    b2.textContent = W.PAGO ? 'Ir para o pagamento' : 'Confirmar inscrição';
+  }
+  function irPasso2() {
+    W.mostrar(p1, false); W.mostrar(p2, true);
+    progresso(2);
+    var t = document.getElementById('w-t2'); t.focus({ preventScroll: true });
+    document.getElementById('inscricao').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.getElementById('w-voltar').addEventListener('click', function () {
+    W.mostrar(p2, false); W.mostrar(p1, true);
+    progresso(1);
+    document.getElementById('f-nome').focus();
+  });
+
+  var MSG = {
+    nome: 'Confira o seu primeiro nome.', whatsapp: 'Confira o WhatsApp: DDD e o número, como (62) 99999-9999.',
+    email: 'Confira o e-mail.', aceite: 'Para receber o link da sala, marque o aceite.',
+    rate_limit: 'Muitas tentativas seguidas. Tente de novo em alguns minutos.', rede: 'Sem conexão agora. Tente de novo em alguns segundos.'
+  };
+
+  function enviar1() {
+    var nome = document.getElementById('f-nome'), email = document.getElementById('f-email'), aceite = document.getElementById('f-aceite');
+    var d = zap.value.replace(/\D/g, '');
+    if (nome.value.trim().length < 2) return erro(e1, MSG.nome, nome);
+    if (d.length < 10) return erro(e1, MSG.whatsapp, zap);
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.value.trim())) return erro(e1, MSG.email, email);
+    if (!aceite.checked) return erro(e1, MSG.aceite, aceite);
+    if (Date.now() - renderAt < 2500) return; // robô
+    erro(e1, '');
+    enviando = true; b1.disabled = true; b1.textContent = 'Reservando…';
+    W.api(Object.assign({ acao: 'inscrever', passo: 1, nome: nome.value.trim(), whatsapp: zap.value, email: email.value.trim(),
+      aceite_lgpd: true, website: document.getElementById('f-site').value }, W.ocultos()))
+      .then(function (j) {
+        enviando = false; b1.disabled = false; b1.textContent = 'Continuar';
+        if (!j || !j.ok) {
+          var c = { nome: nome, whatsapp: zap, email: email, aceite: aceite }[j && j.error];
+          return erro(e1, MSG[j && j.error] || 'Não consegui reservar agora. Tente de novo em alguns segundos.', c);
+        }
+        if (!j.token) return; // honeypot
+        token = j.token; sessaoId = j.sessao_id;
+        // antes do token o event_id usa pv16 (E, seção 4); o resto vem do que o servidor gravou
+        W.evento('web_inscricao_inicio', 'web_inscricao_inicio_' + W.pv16 + '_' + sessaoId, { sessao_id: sessaoId });
+        W.disparar(j.eventos, { sessao_id: sessaoId, origem: 'webinario' });
+        if (j.ja_completa) { location.href = j.destino || ('/aula/obrigado?t=' + token); return; }
+        irPasso2();
+      });
+  }
+  function enviar2() {
+    var dados = { acao: 'inscrever', passo: 2, t: token }, falta = null;
+    ['cargo', 'area', 'profissionais', 'contatos_mes', 'atendimento', 'faturamento', 'dor_principal'].forEach(function (k) {
+      var m = form.querySelector('input[name="' + k + '"]:checked');
+      if (m) dados[k] = m.value; else if (!falta) falta = k;
+    });
+    if (falta) {
+      var gr = form.querySelector('[data-campo="' + falta + '"]');
+      erro(e2, 'Falta responder: ' + gr.closest('fieldset').querySelector('legend').textContent);
+      gr.querySelector('input').focus(); return;
+    }
+    erro(e2, '');
+    enviando = true; b2.disabled = true; b2.textContent = 'Confirmando…';
+    W.api(dados).then(function (j) {
+      enviando = false; b2.disabled = false; b2.textContent = W.PAGO ? 'Ir para o pagamento' : 'Confirmar inscrição';
+      if (!j || !j.ok) return erro(e2, j && j.error === 'rede' ? MSG.rede : 'Não consegui confirmar agora. Tente de novo em alguns segundos.');
+      W.disparar(j.eventos, { sessao_id: sessaoId, origem: 'webinario' });
+      setTimeout(function () { location.href = j.destino || ('/aula/obrigado?t=' + token); }, 250);
+    });
+  }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault(); if (enviando) return;
+    if (!p1.hasAttribute('hidden')) enviar1(); else enviar2();
+  });
+  document.querySelectorAll('.w-opcoes input').forEach(function (r) { r.addEventListener('change', function () { erro(e2, ''); }); });
+  // um depoimento por vez
+  document.querySelectorAll('video').forEach(function (v) { v.addEventListener('play', function () { document.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); }); }); });
+})();
+</script>
+</body>
+</html>

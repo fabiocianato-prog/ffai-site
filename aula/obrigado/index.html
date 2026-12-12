@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sua inscrição · Do WhatsApp à agenda · FF.AI</title>
+<meta name="theme-color" content="#131E30" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/assets/ffai-favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aula/assets/web-tokens.css" />
+<link rel="stylesheet" href="/aula/assets/web-paginas.css" />
+<script src="/aula/assets/web-comum.js"></script>
+</head>
+<body class="w-pagina">
+<header class="w-topo w-wrap">
+  <a class="web-logo" href="/" aria-label="FF.AI, página inicial"><span class="web-logo__mark" aria-hidden="true"><b>F</b><i></i></span><span>FF.<span class="web-logo__ai">AI</span></span></a>
+  <span class="w-topo__nota">Webinário Do WhatsApp à agenda</span>
+</header>
+
+<main class="w-miolo" id="w-main">
+  <p class="w-carregando" id="w-carregando" role="status">Conferindo a sua inscrição…</p>
+
+  <!-- inscrição encontrada -->
+  <section id="w-ok" hidden aria-labelledby="w-titulo">
+    <div class="w-ok"><span class="w-ok__icone" aria-hidden="true">✓</span>
+      <div>
+        <h1 id="w-titulo" tabindex="-1">Seu lugar está reservado.</h1>
+        <p class="w-texto">O link da sala chega no WhatsApp <strong data-web="whatsapp"></strong><span id="w-email-linha" hidden> e no e-mail <strong data-web="email"></strong></span>. A sala abre 10 minutos antes.</p>
+      </div>
+    </div>
+
+    <div class="w-data web-card" aria-label="Data do webinário">
+      <div><span class="w-olho">Data</span><b data-web="data_longa">quinta-feira, 10 de dezembro</b></div>
+      <div><span class="w-olho">Horário</span><b><span data-web="hora">20h</span>, horário de Brasília</b></div>
+      <div><span class="w-olho">Duração</span><b>cerca de <span data-web="duracao">35</span> minutos</b></div>
+    </div>
+
+    <p class="w-texto">Transmissão ao vivo <span data-web="selo_quando">quinta às 20h</span> · chat ao vivo com a equipe. No chat, um assistente virtual da FF.AI, identificado como IA, responde primeiro, e uma pessoa da equipe entra quando a pergunta pede.</p>
+    <p class="w-texto" id="w-replay-pago" hidden>O ingresso inclui o replay da transmissão: se não conseguir assistir no horário, o link fica aberto por <span data-web="replay_horas">48</span> horas depois da transmissão.</p>
+
+    <div class="w-botoes">
+      <a class="web-btn web-btn--dark" id="w-google" href="#" target="_blank" rel="noopener">Salvar no Google Agenda</a>
+      <a class="web-btn web-btn--ghost" id="w-ics" href="#" download="webinario-ffai.ics">Salvar em outra agenda (.ics)</a>
+    </div>
+
+    <div id="w-zap-bloco" class="w-bloco" hidden>
+      <h2>Confirme pelo WhatsApp</h2>
+      <p class="w-texto">Mande a mensagem pronta para confirmar a sua presença.</p>
+      <div class="w-botoes"><a class="web-btn web-btn--gold" id="w-zap" href="#" target="_blank" rel="noopener">Confirmar no WhatsApp</a></div>
+    </div>
+
+    <div id="w-video-bloco" class="w-bloco" hidden>
+      <h2>Um recado do Dr. Fábio</h2>
+      <div class="w-video"><video id="w-video" controls playsinline preload="none"></video></div>
+    </div>
+
+    <div id="w-incompleta" hidden class="web-card">
+      <h2>Faltaram as perguntas sobre a clínica</h2>
+      <p class="w-texto">O lugar já está reservado. Se responder as sete perguntas, o webinário usa os seus números nos exemplos.</p>
+      <a class="web-btn web-btn--ghost" href="/aula#inscricao">Responder agora</a>
+    </div>
+
+    <h2>Antes do webinário, separe três números</h2>
+    <ol class="w-tres">
+      <li>Quantos contatos novos a clínica recebe por mês.</li>
+      <li>Quantos ficam sem resposta no mesmo dia.</li>
+      <li>Quanto vale, em média, um paciente novo.</li>
+    </ol>
+    <p class="w-nota">Se não souber algum, chute com honestidade. O webinário mostra como medir.</p>
+  </section>
+
+  <!-- ingresso ligado e pagamento ainda não aprovado: a inscrição só vale com pagamento -->
+  <section id="w-pendente" hidden aria-labelledby="w-pendente-t">
+    <h1 id="w-pendente-t" tabindex="-1">Falta o pagamento do ingresso.</h1>
+    <p class="w-texto">O seu lugar fica garantido quando o pagamento for aprovado. Se você acabou de pagar, a aprovação pode levar alguns minutos.</p>
+    <div class="w-botoes">
+      <a class="web-btn web-btn--gold" id="w-pagar" href="/aula/checkout">Pagar o ingresso</a>
+      <button class="web-btn web-btn--ghost" type="button" id="w-conferir">Já paguei, conferir de novo</button>
+    </div>
+  </section>
+
+  <!-- sem token ou token desconhecido -->
+  <section id="w-sem" hidden aria-labelledby="w-sem-t">
+    <h1 id="w-sem-t" tabindex="-1">Não encontrei a sua inscrição por este link.</h1>
+    <p class="w-texto">Abra pelo link que chegou no seu WhatsApp ou faça a inscrição de novo. Se o número já estiver inscrito, o lugar continua o mesmo.</p>
+    <div class="w-botoes"><a class="web-btn web-btn--dark" href="/aula#inscricao">Ir para a inscrição</a></div>
+  </section>
+</main>
+
+<footer class="w-rodape">
+  <div class="w-wrap">
+    <div>FF.AI Comercial, Marketing e IA para Clínicas LTDA · CNPJ 68.429.840/0001-08 · Goiânia/GO</div>
+    <nav aria-label="Rodapé"><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/">Site FF.AI</a></nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var W = window.WEB, t = W.token();
+  var $ = function (id) { return document.getElementById(id); };
+  function semInscricao() { W.mostrar($('w-carregando'), false); W.mostrar($('w-sem'), true); $('w-sem-t').focus(); }
+  if (!t) return semInscricao();
+
+  function gcal(s) {
+    var f = function (iso) { return iso.replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+    var sala = location.origin + '/aula/sala?t=' + t;
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent('Webinário FF.AI: Do WhatsApp à agenda')
+      + '&dates=' + f(s.inicio_iso) + '/' + f(s.fim_iso)
+      + '&details=' + encodeURIComponent('Transmissão ao vivo ' + W.selo(s) + ' · chat ao vivo com a equipe. A sala abre 10 minutos antes.\nSua sala: ' + sala)
+      + '&location=' + encodeURIComponent(sala);
+  }
+
+  // com ingresso ligado, só mostra "reservado" depois do pagamento aprovado (a edge confere na InfinitePay)
+  var tentativas = 0, veioDoPagamento = false;
+  function pendente() {
+    $('w-pagar').href = '/aula/checkout?t=' + t;
+    W.mostrar($('w-carregando'), false); W.mostrar($('w-ok'), false); W.mostrar($('w-pendente'), true);
+    $('w-conferir').disabled = false; $('w-conferir').textContent = 'Já paguei, conferir de novo';
+    $('w-pendente-t').focus({ preventScroll: true });
+  }
+  function carregar() {
+    W.get({ acao: 'inscricao', t: t }).then(function (j) {
+      if (!j || !j.ok) return semInscricao();
+      if (j.confirmada === false) {
+        if (veioDoPagamento && tentativas < 4) { tentativas++; return setTimeout(carregar, 2000); }
+        return pendente();
+      }
+      mostrar(j);
+    });
+  }
+  $('w-conferir').addEventListener('click', function () {
+    $('w-conferir').disabled = true; $('w-conferir').textContent = 'Conferindo…';
+    tentativas = 0; veioDoPagamento = true; carregar();
+  });
+  // a volta da InfinitePay traz os dados da transação no endereço: a edge confere sem esperar o webhook
+  var tx = W.params.get('transaction_nsu'), slug = W.params.get('slug') || W.params.get('invoice_slug') || '';
+  if (tx) { veioDoPagamento = true; W.api({ acao: 'conferir_pagamento', t: t, transaction_nsu: tx, slug: slug }).then(carregar, carregar); }
+  else carregar();
+
+  function mostrar(j) {
+    W.mostrar($('w-pendente'), false);
+    var s = j.sessao;
+    W.preencher(document, {
+      selo_quando: W.selo(s),
+      data_longa: s.dia_semana + ', ' + s.data, hora: s.hora, duracao: String(s.duracao_min),
+      whatsapp: j.whatsapp, email: j.email || ''
+    });
+    $('w-titulo').textContent = (j.primeiro_nome ? j.primeiro_nome + ', seu lugar' : 'Seu lugar') + ' está reservado: ' + s.dia_semana + ', ' + s.data + ', às ' + s.hora + '.';
+    W.mostrar($('w-email-linha'), !!j.email);
+    $('w-google').href = gcal(s);
+    $('w-ics').href = W.ENDPOINT + '?acao=ics&t=' + encodeURIComponent(t);
+
+    // WhatsApp: só aparece quando o número de confirmação estiver definido na web_config
+    if (j.whatsapp_confirmacao) {
+      var n = String(j.whatsapp_confirmacao).replace(/\D/g, '');
+      $('w-zap').href = 'https://wa.me/' + n + '?text=' + encodeURIComponent('Quero confirmar minha presença no webinário Do WhatsApp à agenda');
+      $('w-zap').addEventListener('click', function () { W.evento('web_confirmou_whatsapp', j.event_ids.web_confirmou_whatsapp, { sessao_id: s.id }); });
+      W.mostrar($('w-zap-bloco'), true);
+    }
+    if (j.video_boas_vindas_url) { $('w-video').src = j.video_boas_vindas_url; W.mostrar($('w-video-bloco'), true); }
+    if (j.ingresso && j.ingresso.ativo && j.ingresso.pago) { W.preencher(document, { replay_horas: String(s.replay_horas || 48) }); W.mostrar($('w-replay-pago'), true); }
+    if (!j.completa) W.mostrar($('w-incompleta'), true);
+    W.disparar(j.eventos, { sessao_id: s.id }); // Purchase do ingresso pago, com o event_id do servidor
+    W.mostrar($('w-carregando'), false); W.mostrar($('w-ok'), true);
+    $('w-titulo').focus({ preventScroll: true });
+  }
+})();
+</script>
+</body>
+</html>

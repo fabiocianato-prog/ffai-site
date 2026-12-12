@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Marcar a ligação · FF.AI</title>
+<meta name="theme-color" content="#131E30" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/assets/ffai-favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aula/assets/web-tokens.css" />
+<link rel="stylesheet" href="/aula/assets/web-paginas.css" />
+<script src="/aula/assets/web-comum.js"></script>
+</head>
+<body class="w-pagina">
+<header class="w-topo w-wrap">
+  <a class="web-logo" href="/" aria-label="FF.AI, página inicial"><span class="web-logo__mark" aria-hidden="true"><b>F</b><i></i></span><span>FF.<span class="web-logo__ai">AI</span></span></a>
+  <span class="w-topo__nota">Ligação com a consultora</span>
+</header>
+
+<main class="w-miolo">
+  <p class="w-carregando" id="w-carregando" role="status">Abrindo a agenda…</p>
+
+  <!-- marcar -->
+  <section id="w-marcar" hidden aria-labelledby="w-t">
+    <h1 id="w-t" tabindex="-1">Escolha o horário da sua ligação com a consultora da FF.AI.</h1>
+    <p class="w-texto">São <span data-web="slot">30</span> minutos para olhar os números da sua clínica e dizer, com franqueza, se o sistema faz sentido para ela. Se não fizer, a consultora diz.</p>
+
+    <div class="w-resumo web-card" aria-label="Seus dados">
+      <div><span class="w-olho">Nome</span><b data-web="nome"></b></div>
+      <div><span class="w-olho">WhatsApp</span><b data-web="whatsapp"></b></div>
+    </div>
+
+    <form id="w-form" novalidate>
+      <fieldset class="w-grupo"><legend>Como prefere a ligação?</legend>
+        <div class="w-opcoes">
+          <label><input type="radio" name="formato" value="audio" checked /><span class="web-opt">Só áudio</span></label>
+          <label><input type="radio" name="formato" value="video" /><span class="web-opt">Com vídeo</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="w-grupo"><legend>Dia</legend>
+        <div class="w-dias" id="w-dias" role="group" aria-label="Dias com horário livre"></div>
+      </fieldset>
+
+      <fieldset class="w-grupo"><legend>Horário de Brasília</legend>
+        <div class="w-horas" id="w-horas" role="group" aria-label="Horários livres no dia escolhido"></div>
+        <p class="w-nota" id="w-sem-horas" hidden>Nenhum horário livre neste dia. Escolha outro.</p>
+      </fieldset>
+
+      <label class="w-campo">Quer adiantar algo? (opcional)
+        <textarea class="web-field" id="f-nota" maxlength="300" rows="3" placeholder="Ex.: hoje a recepção responde tudo e perdemos contato no fim de semana."></textarea>
+      </label>
+
+      <p class="w-erro" id="w-erro" role="alert" hidden></p>
+      <button class="web-btn web-btn--dark" type="submit" id="w-btn" disabled>Escolha um horário</button>
+    </form>
+  </section>
+
+  <!-- marcada -->
+  <section id="w-marcada" hidden aria-labelledby="w-ok-t">
+    <div class="w-ok"><span class="w-ok__icone" aria-hidden="true">✓</span>
+      <div>
+        <h1 id="w-ok-t" tabindex="-1">Ligação marcada.</h1>
+        <p class="w-texto"><b data-web="quando"></b>, horário de Brasília.</p>
+      </div>
+    </div>
+    <p class="w-texto" id="w-meet-linha" hidden>Link da ligação: <a id="w-meet" href="#" target="_blank" rel="noopener"></a></p>
+    <p class="w-texto">Os lembretes chegam no seu WhatsApp antes da ligação. Leve os números que você anotou no webinário.</p>
+    <div class="w-botoes"><a class="web-btn web-btn--ghost" id="w-gcal" href="#" target="_blank" rel="noopener">Salvar no Google Agenda</a></div>
+  </section>
+
+  <!-- sem link válido: plano B do contrato -->
+  <section id="w-sem" hidden aria-labelledby="w-sem-t">
+    <h1 id="w-sem-t" tabindex="-1">Abra esta página pelo link que chegou no seu WhatsApp.</h1>
+    <p class="w-texto">O link traz os seus dados da inscrição. Se não encontrar, peça a ligação pelo formulário do diagnóstico.</p>
+    <div class="w-botoes"><a class="web-btn web-btn--dark" href="/diagnostico?origem=webinario">Pedir pelo diagnóstico</a></div>
+  </section>
+
+  <!-- agenda fora do ar -->
+  <section id="w-fora" hidden aria-labelledby="w-fora-t">
+    <h1 id="w-fora-t" tabindex="-1">A agenda não abriu agora.</h1>
+    <p class="w-texto">Tente de novo em alguns minutos. Se continuar assim, peça a ligação pelo formulário do diagnóstico.</p>
+    <div class="w-botoes">
+      <button class="web-btn web-btn--dark" type="button" onclick="location.reload()">Tentar de novo</button>
+      <a class="web-btn web-btn--ghost" href="/diagnostico?origem=webinario">Pedir pelo diagnóstico</a>
+    </div>
+  </section>
+</main>
+
+<footer class="w-rodape">
+  <div class="w-wrap">
+    <div>FF.AI Comercial, Marketing e IA para Clínicas LTDA · CNPJ 68.429.840/0001-08 · Goiânia/GO</div>
+    <nav aria-label="Rodapé"><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/">Site FF.AI</a></nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var W = window.WEB, t = W.token();
+  var $ = function (id) { return document.getElementById(id); };
+  var escolhido = null, porDia = {}, ordemDias = [], slot = 30, enviando = false, sessaoId = '';
+  function so(id) {
+    ['w-carregando', 'w-marcar', 'w-marcada', 'w-sem', 'w-fora'].forEach(function (x) { W.mostrar($(x), x === id); });
+    var h = $(id).querySelector('h1'); if (h) h.focus({ preventScroll: true });
+  }
+  if (!t) return so('w-sem');
+
+  function gcal(inicioIso, link) {
+    var f = function (iso) { return iso.replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+    var fim = new Date(Date.parse(inicioIso) + slot * 60000).toISOString();
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Ligação com a consultora da FF.AI')
+      + '&dates=' + f(inicioIso) + '/' + f(fim) + (link ? '&location=' + encodeURIComponent(link) : '');
+  }
+  function marcada(j) {
+    W.preencher(document, { quando: j.rotulo.charAt(0).toUpperCase() + j.rotulo.slice(1) });
+    if (j.meet_link) { $('w-meet').href = j.meet_link; $('w-meet').textContent = j.meet_link; W.mostrar($('w-meet-linha'), true); }
+    $('w-gcal').href = gcal(j.inicio_iso, j.meet_link);
+    so('w-marcada');
+  }
+
+  function pintarHoras(dia) {
+    var box = $('w-horas'); box.innerHTML = ''; escolhido = null; atualizarBotao();
+    (porDia[dia] || []).forEach(function (h) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'web-opt'; b.textContent = h.hora;
+      b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', h.completo);
+      b.addEventListener('click', function () {
+        box.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true'); escolhido = h; atualizarBotao();
+      });
+      box.appendChild(b);
+    });
+    W.mostrar($('w-sem-horas'), !(porDia[dia] || []).length);
+  }
+  function atualizarBotao() {
+    $('w-btn').disabled = !escolhido;
+    $('w-btn').textContent = escolhido ? 'Marcar ' + escolhido.dia_semana + ', ' + escolhido.data_curta + ', às ' + escolhido.hora : 'Escolha um horário';
+  }
+  function pintarDias() {
+    var box = $('w-dias'); box.innerHTML = '';
+    ordemDias.forEach(function (d, i) {
+      var h0 = porDia[d][0], b = document.createElement('button'); b.type = 'button'; b.className = 'web-opt';
+      b.innerHTML = '<span>' + h0.dia_semana.replace('-feira', '') + '</span><b>' + h0.data_curta + '</b>';
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'); b.setAttribute('aria-label', h0.dia_semana + ', ' + h0.data);
+      b.addEventListener('click', function () {
+        box.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true'); pintarHoras(d);
+      });
+      box.appendChild(b);
+    });
+    if (ordemDias.length) pintarHoras(ordemDias[0]);
+  }
+  function carregarHorarios() {
+    return W.api({ acao: 'horarios', t: t }).then(function (j) {
+      if (!j || !j.ok) { if (j && j.error === 'token') return so('w-sem'); return so('w-fora'); }
+      slot = j.slot_minutos || 30; W.preencher(document, { slot: String(slot) });
+      porDia = {}; ordemDias = [];
+      j.horarios.forEach(function (h) { if (!porDia[h.data_curta]) { porDia[h.data_curta] = []; ordemDias.push(h.data_curta); } porDia[h.data_curta].push(h); });
+      if (!ordemDias.length) return so('w-fora');
+      pintarDias(); so('w-marcar');
+    });
+  }
+
+  W.get({ acao: 'inscricao', t: t }).then(function (j) {
+    if (!j || !j.ok) return so('w-sem');
+    sessaoId = j.sessao && j.sessao.id;
+    if (j.ligacao) return marcada({ rotulo: j.ligacao.rotulo, inicio_iso: j.ligacao.inicio_iso, meet_link: j.ligacao.meet_link });
+    W.preencher(document, { nome: j.primeiro_nome, whatsapp: j.whatsapp });
+    carregarHorarios();
+  });
+
+  var MSG = {
+    ocupado: 'Esse horário acabou de ser ocupado. Escolha outro.', horario_invalido: 'Esse horário não está mais disponível. Escolha outro.',
+    agenda_falhou: 'A agenda não respondeu. Tente de novo em alguns segundos.', agenda_recusou: 'A agenda não aceitou esse horário. Escolha outro.',
+    agenda_indisponivel: 'A agenda não abriu agora. Tente de novo em alguns minutos.', rede: 'Sem conexão agora. Tente de novo em alguns segundos.'
+  };
+  $('w-form').addEventListener('submit', function (ev) {
+    ev.preventDefault(); if (enviando || !escolhido) return;
+    enviando = true; $('w-btn').disabled = true; $('w-btn').textContent = 'Marcando…';
+    var formato = document.querySelector('input[name="formato"]:checked').value;
+    W.api({ acao: 'marcar_ligacao', t: t, inicio_iso: escolhido.inicio_iso, formato: formato, nota: $('f-nota').value.trim() }).then(function (j) {
+      enviando = false;
+      if (j && j.ok) {
+        W.disparar(j.eventos, { sessao_id: sessaoId }); // Schedule com o event_id que o banco gravou
+        return marcada(j);
+      }
+      var e = $('w-erro');
+      e.textContent = j && j.error === 'ja_tem_ligacao' ? 'Você já tem uma ligação marcada: ' + j.rotulo + '.' : (MSG[j && j.error] || 'Não consegui marcar agora. Tente de novo em alguns segundos.');
+      W.mostrar(e, true); atualizarBotao();
+      if (j && /ocupado|horario_invalido|agenda_recusou/.test(j.error)) carregarHorarios();
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Parar os avisos do webinário · FF.AI</title>
+<meta name="theme-color" content="#131E30" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/assets/ffai-favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aula/assets/web-tokens.css" />
+<link rel="stylesheet" href="/aula/assets/web-paginas.css" />
+<script src="/aula/assets/web-comum.js"></script>
+</head>
+<body class="w-pagina">
+<header class="w-topo w-wrap">
+  <a class="web-logo" href="/" aria-label="FF.AI, página inicial"><span class="web-logo__mark" aria-hidden="true"><b>F</b><i></i></span><span>FF.<span class="web-logo__ai">AI</span></span></a>
+  <span class="w-topo__nota">Webinário Do WhatsApp à agenda</span>
+</header>
+
+<main class="w-miolo">
+  <!-- confirmação por botão: leitor de e-mail que abre links sozinho não tira ninguém da lista -->
+  <section id="w-pedir" hidden aria-labelledby="w-pedir-t">
+    <h1 id="w-pedir-t" tabindex="-1">Parar os avisos deste webinário?</h1>
+    <p class="w-texto">Você deixa de receber as mensagens do webinário Do WhatsApp à agenda, por e-mail e por WhatsApp, inclusive os lembretes com o link da sala.</p>
+    <p class="w-erro" id="w-erro" role="alert" hidden></p>
+    <div class="w-botoes"><button class="web-btn web-btn--dark" type="button" id="w-btn">Parar os avisos</button></div>
+  </section>
+
+  <section id="w-feito" hidden aria-labelledby="w-feito-t">
+    <h1 id="w-feito-t" tabindex="-1">Pronto. Os avisos do webinário pararam.</h1>
+    <p class="w-texto">A inscrição continua valendo. Se quiser assistir, salve a data na sua agenda pela página da inscrição.</p>
+    <div class="w-botoes"><a class="web-btn web-btn--dark" id="w-ver" href="/aula">Ver a minha inscrição</a></div>
+  </section>
+
+  <section id="w-sem" hidden aria-labelledby="w-sem-t">
+    <h1 id="w-sem-t" tabindex="-1">Não encontrei a sua inscrição por este link.</h1>
+    <p class="w-texto">Abra pelo link que chegou no seu e-mail. Se não der certo, responda “parar avisos” no WhatsApp do webinário.</p>
+  </section>
+</main>
+
+<footer class="w-rodape">
+  <div class="w-wrap">
+    <div>FF.AI Comercial, Marketing e IA para Clínicas LTDA · CNPJ 68.429.840/0001-08 · Goiânia/GO</div>
+    <nav aria-label="Rodapé"><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/">Site FF.AI</a></nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var W = window.WEB, t = W.token();
+  var $ = function (id) { return document.getElementById(id); };
+  function so(id) {
+    ['w-pedir', 'w-feito', 'w-sem'].forEach(function (x) { W.mostrar($(x), x === id); });
+    var h = $(id).querySelector('h1'); if (h) h.focus({ preventScroll: true });
+  }
+  if (!t) return so('w-sem');
+  so('w-pedir');
+  var enviando = false;
+  $('w-btn').addEventListener('click', function () {
+    if (enviando) return; enviando = true; $('w-btn').disabled = true; $('w-btn').textContent = 'Parando…';
+    W.api({ acao: 'parar', t: t }).then(function (r) {
+      if (r && r.ok) { $('w-ver').href = '/aula/obrigado?t=' + t; return so('w-feito'); }
+      if (r && r.error === 'token') return so('w-sem');
+      enviando = false; $('w-btn').disabled = false; $('w-btn').textContent = 'Parar os avisos';
+      $('w-erro').textContent = 'Não consegui parar agora. Tente de novo em alguns segundos.'; W.mostrar($('w-erro'), true);
+    });
+  });
+})();
+</script>
+</body>
+</html>

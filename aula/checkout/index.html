@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ingresso do webinário · FF.AI</title>
+<meta name="theme-color" content="#131E30" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/assets/ffai-favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aula/assets/web-tokens.css" />
+<link rel="stylesheet" href="/aula/assets/web-paginas.css" />
+<script src="/aula/assets/web-comum.js"></script>
+</head>
+<body class="w-pagina">
+<header class="w-topo w-wrap">
+  <a class="web-logo" href="/" aria-label="FF.AI, página inicial"><span class="web-logo__mark" aria-hidden="true"><b>F</b><i></i></span><span>FF.<span class="web-logo__ai">AI</span></span></a>
+  <span class="w-topo__nota">Webinário Do WhatsApp à agenda</span>
+</header>
+
+<main class="w-miolo">
+  <p class="w-carregando" id="w-carregando" role="status">Abrindo…</p>
+
+  <!-- ingresso DESLIGADO (padrão): a aula é gratuita -->
+  <section id="w-gratis" hidden aria-labelledby="w-gratis-t">
+    <h1 id="w-gratis-t" tabindex="-1">O webinário é gratuito.</h1>
+    <p class="w-texto">Não há nada a pagar. A inscrição garante o seu lugar.</p>
+    <div class="w-botoes"><a class="web-btn web-btn--dark" id="w-gratis-ir" href="/aula#inscricao">Ir para a inscrição</a></div>
+  </section>
+
+  <!-- ingresso LIGADO pelo Dr. na web_config -->
+  <section id="w-pagar" hidden aria-labelledby="w-pagar-t">
+    <h1 id="w-pagar-t" tabindex="-1">Falta o ingresso para garantir o seu lugar.</h1>
+    <div class="w-resumo web-card" aria-label="Resumo do ingresso">
+      <div><span class="w-olho">Webinário</span><b>Do WhatsApp à agenda</b></div>
+      <div><span class="w-olho">Data</span><b data-web="quando"></b></div>
+      <div><span class="w-olho">Ingresso</span><b data-web="valor"></b></div>
+    </div>
+    <p class="w-texto">Transmissão ao vivo <span data-web="selo_quando">quinta às 20h</span> · chat ao vivo com a equipe.</p>
+    <p class="w-texto">O ingresso inclui a transmissão e o replay, que fica aberto por <span data-web="replay_horas">48</span> horas depois dela. O lugar fica garantido quando o pagamento for aprovado.</p>
+    <p class="w-texto">O pagamento é feito na página segura da InfinitePay, em nome da FF.AI. Depois dele, você volta para a página da sua inscrição.</p>
+    <p class="w-erro" id="w-erro" role="alert" hidden></p>
+    <div class="w-botoes"><button class="web-btn web-btn--gold" type="button" id="w-btn">Pagar o ingresso</button></div>
+  </section>
+
+  <section id="w-sem" hidden aria-labelledby="w-sem-t">
+    <h1 id="w-sem-t" tabindex="-1">Não encontrei a sua inscrição por este link.</h1>
+    <p class="w-texto">Faça a inscrição primeiro. Se o número já estiver inscrito, o lugar continua o mesmo.</p>
+    <div class="w-botoes"><a class="web-btn web-btn--dark" href="/aula#inscricao">Ir para a inscrição</a></div>
+  </section>
+</main>
+
+<footer class="w-rodape">
+  <div class="w-wrap">
+    <div>FF.AI Comercial, Marketing e IA para Clínicas LTDA · CNPJ 68.429.840/0001-08 · Goiânia/GO</div>
+    <nav aria-label="Rodapé"><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/">Site FF.AI</a></nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var W = window.WEB, t = W.token();
+  var $ = function (id) { return document.getElementById(id); };
+  function so(id) {
+    ['w-carregando', 'w-gratis', 'w-pagar', 'w-sem'].forEach(function (x) { W.mostrar($(x), x === id); });
+    var h = $(id).querySelector('h1'); if (h) h.focus({ preventScroll: true });
+  }
+  function reais(c) { return (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+
+  W.get(t ? { acao: 'inscricao', t: t } : { acao: 'config' }).then(function (j) {
+    if (!j || !j.ok) return t ? so('w-sem') : so('w-gratis');
+    if (!j.ingresso || !j.ingresso.ativo) {
+      if (t) $('w-gratis-ir').href = '/aula/obrigado?t=' + t, $('w-gratis-ir').textContent = 'Ver a minha inscrição';
+      return so('w-gratis');
+    }
+    if (!t) return so('w-sem');
+    if (j.ingresso.pago) { location.replace('/aula/obrigado?t=' + t); return; }
+    if (j.sessao_passou) { location.replace('/aula?t=' + t); return; } // aula daquele token já passou: próxima data primeiro
+    var s = j.sessao;
+    W.preencher(document, { quando: s.dia_semana + ', ' + s.data + ', às ' + s.hora, valor: reais(j.ingresso.valor_centavos), replay_horas: String(s.replay_horas || 48), selo_quando: W.selo(s) });
+    so('w-pagar');
+    var enviando = false;
+    $('w-btn').addEventListener('click', function () {
+      if (enviando) return; enviando = true; $('w-btn').disabled = true; $('w-btn').textContent = 'Abrindo o pagamento…';
+      W.api({ acao: 'checkout', t: t }).then(function (r) {
+        if (r && r.ok && r.pago) { location.replace(r.destino); return; }
+        if (r && r.ok && r.url) {
+          W.disparar(r.eventos, { value: j.ingresso.valor_centavos / 100, currency: 'BRL' });
+          setTimeout(function () { location.href = r.url; }, 200); return;
+        }
+        enviando = false; $('w-btn').disabled = false; $('w-btn').textContent = 'Pagar o ingresso';
+        if (r && r.error === 'desligado') return so('w-gratis');
+        if (r && r.error === 'sessao_passou') { location.replace(r.destino); return; }
+        $('w-erro').textContent = 'O pagamento não abriu agora. Tente de novo em alguns segundos.'; W.mostrar($('w-erro'), true);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
