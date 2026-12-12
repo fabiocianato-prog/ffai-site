@@ -15,7 +15,7 @@
   // Google Ads e ChatGPT (ordem do Dr. 11/12 22h22: rastreio completo nas três plataformas; padrão da E em
   // v3/e-trafego/arquitetura-rastreio-tres-plataformas.md). Rótulo vazio = a conversão ainda não foi criada: não envia.
   W.GADS_ID = 'AW-18425406801';
-  W.GADS_ROTULOS = { web_inscricao: '', web_checkout_inicio: '', web_ingresso_pago: '', web_ligacao_pedida: '' };
+  W.GADS_ROTULOS = { web_inscricao: '9FVfCJLIxcodENHK9dFE', web_checkout_inicio: 'Mrk_CJXIxcodENHK9dFE', web_ingresso_pago: '6DEuCI_IxcodENHK9dFE', web_ligacao_pedida: 'SyQVCJjIxcodENHK9dFE' }; // E, 11/12 22h5x (conta 996-012-2860)
   W.OAI_PIXEL_ID = '51DHobzho84rN1gYDmQAHv';
   window.__webEventos = window.__webEventos || [];
 
