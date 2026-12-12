@@ -47,7 +47,7 @@
 <title>FF.AI · 4 perguntas antes de qualquer solução</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg-primary: #faf9f4;
@@ -77,7 +77,7 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:Manrope,sans-serif;
     background: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
@@ -104,12 +104,12 @@
     width: 34px; height: 34px; border-radius: 8px;
     background: linear-gradient(135deg, var(--cyan), #0a5f49);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'JetBrains Mono', monospace;
+    font-family:Manrope,sans-serif;
     font-weight: 700; font-size: 14px; color: #faf9f4;
   }
-  .logo-text { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .logo-text { font-family:Manrope,sans-serif; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
   .logo-text .in { color: var(--cyan); }
-  .logo-text .sub { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; color: var(--text-muted); letter-spacing: .14em; }
+  .logo-text .sub { display: block; font-family:Manrope,sans-serif; font-weight: 500; font-size: 10px; color: var(--text-muted); letter-spacing: .14em; }
   .topbar-cta {
     font-size: 13px; font-weight: 600; padding: 9px 16px;
     border-radius: 100px; background: var(--cyan); color: #faf9f4;
@@ -161,7 +161,7 @@
   }
   .tab {
     appearance: none; background: none; border: none; cursor: pointer;
-    font-family: inherit; font-size: 14px; font-weight: 600;
+    font-family:Manrope,sans-serif; font-size: 14px; font-weight: 600;
     color: var(--text-muted); padding: 13px 16px;
     border-bottom: 2px solid transparent; transition: color .2s ease;
     display: flex; align-items: center; gap: 8px;
@@ -210,7 +210,7 @@
     position: relative; overflow: hidden;
     transition: border-color .2s ease, transform .2s ease;
     cursor: pointer; text-align: left;
-    appearance: none; font-family: inherit; width: 100%;
+    appearance: none; font-family:Manrope,sans-serif; width: 100%;
   }
   .qcard:hover { border-color: var(--cyan); transform: translateY(-3px); }
   .qcard::before {
@@ -284,7 +284,7 @@
   }
   .nav-btn {
     appearance: none; background: transparent; border: 1px solid var(--border-strong);
-    color: var(--text-secondary); font-family: inherit; font-size: 0.88rem; font-weight: 600;
+    color: var(--text-secondary); font-family:Manrope,sans-serif; font-size: 0.88rem; font-weight: 600;
     padding: 10px 16px; border-radius: 8px; cursor: pointer;
     transition: all .2s ease;
   }
@@ -340,7 +340,7 @@
     background: var(--bg-elevated); border: 1px solid var(--border);
     border-radius: 14px; padding: 22px;
   }
-  .quote-block .qmark { font-size: 2rem; color: var(--cyan); line-height: 1; font-family: 'JetBrains Mono', monospace; }
+  .quote-block .qmark { font-size: 2rem; color: var(--cyan); line-height: 1; font-family:Manrope,sans-serif; }
   .quote-block p { font-size: 1.02rem; color: var(--text-secondary); font-style: italic; margin-top: 6px; }
   .quote-block p b { color: var(--text-primary); font-style: normal; }
   .quote-block .signature { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); }
@@ -420,7 +420,7 @@
     position: absolute; top: 12px; right: 12px; z-index: 2;
     display: inline-flex; align-items: center; gap: 6px;
     padding: 6px 11px; background: rgba(28, 42, 63, 0.92); color: #faf9f4;
-    border-radius: 999px; font-family: 'JetBrains Mono', monospace;
+    border-radius: 999px; font-family:Manrope,sans-serif;
     font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; pointer-events: none;
   }
   .proof-badge::before {
@@ -428,7 +428,7 @@
   }
   .proof-cap {
     margin: 14px auto 0; max-width: 322px; text-align: center;
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; color: var(--text-muted);
+    font-family:Manrope,sans-serif; font-size: 11px; line-height: 1.5; color: var(--text-muted);
   }
 
   /* Chat compare */
@@ -560,8 +560,26 @@
     gtag('config', 'G-VW8M4SP8SY');
 </script>
 <!-- /Google tag -->
+<link rel="stylesheet" href="/assets/ffai-web-v1.css">
+<script src="/assets/ffai-web-v1.js" defer></script>
+<meta name="description" content="Visita comercial da FF.AI. Quatro perguntas para avaliar a rotina comercial da clínica e identificar perdas de atendimento.">
+<link rel="stylesheet" href="/assets/ffai-seo.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "url": "https://ffai.ia.br/visita",
+ "name": "FF.AI · 4 perguntas antes de qualquer solução",
+ "description": "Visita comercial da FF.AI. Quatro perguntas para avaliar a rotina comercial da clínica e identificar perdas de atendimento.",
+ "inLanguage": "pt-BR",
+ "dateModified": "2026-12-12",
+ "publisher": {
+  "@type": "Organization",
+  "name": "FF.AI",
+  "url": "https://ffai.ia.br/"
+ }
+}</script>
 </head>
-<body>
+<body data-ff-family="panel" data-ff-page="visita">
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -572,14 +590,14 @@
         <span class="sub">INTELIGÊNCIA ARTIFICIAL PARA CLÍNICAS</span>
       </div>
     </div>
-    <a class="topbar-cta" href="#agendar" onclick="showTab(5)">Quero a conversa de 30 min →</a>
+    <a class="topbar-cta" href="/diagnostico?origem=visita">Quero a conversa de 30 min →</a>
   </div>
 </header>
 
 <section class="hero">
   <span class="eyebrow"><span class="dot"></span> Diagnóstico FF.AI · 4 perguntas antes de qualquer solução</span>
-  <h1>Antes de falar de IA, há <span class="hl">4 perguntas</span> que toda clínica premium precisa responder.</h1>
-  <p class="lead">A gente preparou este material pra usar com você nos próximos 15 minutos da nossa conversa. Não é pitch de produto, não é proposta. É um diagnóstico curto. <b style="color:var(--text-primary);">Se as 4 perguntas doerem, vale uma segunda conversa, mais técnica, com o Dr. Fábio Faleiro.</b></p>
+  <h1>Como avaliar o processo comercial da clínica?</h1>
+  <p class="lead">A visita comercial da FF.AI parte de quatro perguntas sobre a rotina da clínica. Elas ajudam a identificar onde um pedido deixa de virar consulta, como acompanhar as respostas da recepção e que dados a direção precisa para decidir por onde começar.</p>
   <p class="calm">🕐 Leitura: 8 minutos. Sem compromisso, sem cadastro.</p>
 </section>
 
@@ -600,15 +618,15 @@
   <section class="panel active" id="p0">
     <div class="section-head">
       <span class="tag">O ponto de partida</span>
-      <h2>Toda clínica premium que cresce tropeça nas mesmas 4 perguntas.</h2>
-      <p>Independentemente da especialidade (cirurgia, estética, odontologia, ortopedia), clínicas que faturam a partir de R$ 200 mil/mês tropeçam neste mesmo conjunto. Não é coincidência: é o ponto da curva em que cresceu o suficiente pra a operação manual começar a vazar, mas não o suficiente pra você ter uma equipe estruturada.</p>
+      <h2>Como avaliar a rotina comercial em quatro perguntas?</h2>
+      <p>Quando aumenta a procura por consultas, a direção precisa saber o que acontece entre a primeira mensagem e o agendamento.</p>
     </div>
 
     <div class="grid-2">
       <button class="qcard" onclick="showTab(1)">
         <span class="qnum">Pergunta 1</span>
         <div class="qtitle">Quem responde o paciente às 22h de uma sexta? E quanto custa quando ninguém responde?</div>
-        <p class="qsub">A dependência da secretária, o lead que esfria, e os R$ 70 mil de um único processo trabalhista.</p>
+        <p class="qsub">Pedidos sem retorno e remarcações esquecidas podem se acumular quando a pessoa que organiza a agenda está ausente.</p>
         <div class="qarrow">Abrir a pergunta 1 →</div>
       </button>
       <button class="qcard" onclick="showTab(2)">
@@ -658,17 +676,17 @@
 
     <div class="section-head" style="margin-top:30px;">
       <span class="tag">O custo</span>
-      <h2>O que essa dependência custa, em números honestos</h2>
+      <h2>Quanto custa depender de uma só pessoa?</h2>
     </div>
 
     <div class="cost-grid">
       <div class="cost">
         <div class="ck">Salário + encargos</div>
-        <div class="cv">Secretária CLT com encargos completos: <b>R$ 3,5k a R$ 5k/mês</b>, sem 13º, férias, vale e FGTS contabilizados.</div>
+        <div class="cv">Considere o tempo usado para cobrir ausências, treinar a equipe e recuperar conversas sem histórico.</div>
       </div>
       <div class="cost">
         <div class="ck">Risco trabalhista</div>
-        <div class="cv">Um único processo trabalhista paga em média <b>R$ 30k a R$ 70k</b>. O Dr. Fábio pagou R$ 70 mil. Em um.</div>
+        <div class="cv">A concentração da rotina em uma pessoa aumenta o esforço de substituição.</div>
       </div>
       <div class="cost">
         <div class="ck">Leads perdidos</div>
@@ -684,7 +702,7 @@
 
     <div class="chat-compare-tag">Mas atenção</div>
     <h3 class="chat-compare-title">Nem toda IA resolve isso. Olha a diferença, no atendimento real:</h3>
-    <p class="chat-compare-sub">Mesma pergunta de paciente, em dois cenários: chatbot SaaS genérico (R$ 400/mês, scripts prontos) versus FF.AI, treinada na voz e no protocolo da clínica.</p>
+    <p class="chat-compare-sub">Mesma pergunta de paciente, em dois cenários: chatbot SaaS genérico (scripts prontos) versus FF.AI, treinada na voz e no protocolo da clínica.</p>
 
     <div class="chat-compare">
       <div class="chat-side bad">
@@ -692,7 +710,7 @@
           <span class="ch-avatar">🤖</span>
           <div>
             <div class="ch-name">Chatbot SaaS genérico</div>
-            <div class="ch-tag">R$ 400/mês · script pronto · zero contexto</div>
+            <div class="ch-tag">script pronto · zero contexto</div>
           </div>
         </div>
         <div class="ch-msg user">Olá, gostaria de saber sobre a cirurgia de diástase robótica</div>
@@ -747,19 +765,19 @@
     <ul class="sig-list">
       <li><span class="ic pain">!</span><span class="txt"><b>O último post foi há mais de 2 semanas.</b> O penúltimo, há 1 mês. Você sabe que precisa, mas <b>gravar, escrever, editar</b> é um trabalho inteiro. E quem tem tempo de cirurgião pra isso?</span></li>
       <li><span class="ic pain">!</span><span class="txt">Toda vez que tenta retomar, <b>grava 2-3 vídeos no celular numa terça-feira corrida</b>, posta, sente que ficou ruim, e some por mais 3 semanas. Ciclo conhecido.</span></li>
-      <li><span class="ic pain">!</span><span class="txt">Já contratou agência ou social media: pagou R$ 4-8k/mês, <b>o conteúdo saiu sem a sua cara</b>, genérico, e você não se reconheceu. Cancelou.</span></li>
+      <li><span class="ic pain">!</span><span class="txt">A clínica já investiu em conteúdo, mas as publicações não respondem às perguntas que chegam à recepção.</span></li>
       <li><span class="ic pain">!</span><span class="txt">A real: <b>produzir conteúdo médico de qualidade exige roteiro, gravação, iluminação, edição, legenda, agendamento</b>. É trabalho de uma pessoa de tempo integral, não do cirurgião que opera 3x na semana.</span></li>
     </ul>
 
     <div class="section-head" style="margin-top:30px;">
       <span class="tag">O custo</span>
-      <h2>O que produzir (ou não produzir) custa hoje</h2>
+      <h2>Quanto custa manter a produção de conteúdo?</h2>
     </div>
 
     <div class="cost-grid">
       <div class="cost">
         <div class="ck">Tempo do médico</div>
-        <div class="cv">Produzir 4-8 posts/mês custa <b>10-15h do seu tempo</b>. Pra cirurgião cuja hora vale R$ 1.500+, é <b>R$ 15-22 mil/mês</b> de custo de oportunidade.</div>
+        <div class="cv">Some as horas de planejamento, gravação e revisão do mês. Compare esse esforço com os pedidos de consulta atribuídos ao conteúdo.</div>
       </div>
       <div class="cost">
         <div class="ck">Autoridade evaporando</div>
@@ -767,7 +785,7 @@
       </div>
       <div class="cost">
         <div class="ck">Agência sem sua voz</div>
-        <div class="cv">Agência boa: <b>R$ 4-8k/mês</b>, e ainda assim o conteúdo sai genérico, porque ninguém clona a sua autoridade só assistindo a 1 call por mês.</div>
+        <div class="cv">Compare os temas publicados com as dúvidas mais frequentes do atendimento.</div>
       </div>
     </div>
 
@@ -783,12 +801,12 @@
 
     <figure class="proof-video">
       <span class="proof-badge">100% IA</span>
-      <video controls playsinline preload="metadata" poster="/assets/ffai-presenca-poster-visita.jpg">
+      <video width="1080" height="1920" preload="none" loading="lazy" controls playsinline poster="/assets/ffai-presenca-poster-visita.jpg">
         <source src="/assets/ffai-presenca-video-visita.mp4" type="video/mp4" />
         Seu navegador não suporta vídeo. <a href="/assets/ffai-presenca-video-visita.mp4" style="color:var(--cyan-bright);">Abra o arquivo aqui.</a>
       </video>
     </figure>
-    <p class="proof-cap">Vídeo gerado por IA. Imagem e voz clonadas do Dr. Fábio.<br/>Veja mais exemplos em <a href="https://ffai.ia.br/conteudo" target="_blank" rel="noopener" style="color:var(--cyan-bright);font-family:inherit;">ffai.ia.br/conteudo</a>.</p>
+    <p class="proof-cap">Vídeo gerado por IA. Imagem e voz clonadas do Dr. Fábio.<br/>Veja mais exemplos em <a href="https://ffai.ia.br/conteudo" target="_blank" rel="noopener" style="color:var(--cyan-bright);font-family:Manrope,sans-serif;">ffai.ia.br/conteudo</a>.</p>
 
     <div class="pain-nav">
       <button class="nav-btn" onclick="showTab(1)">← Pergunta 1</button>
@@ -812,12 +830,12 @@
       <li><span class="ic pain">!</span><span class="txt"><b>Você não sabe responder a pergunta acima</b> sem chutar. Tem ideia, mas não tem o número.</span></li>
       <li><span class="ic pain">!</span><span class="txt">Investe em marketing (Meta, Google, indicação), mas <b>não consegue dizer qual canal traz paciente que de fato fecha</b>. Decide por sensação.</span></li>
       <li><span class="ic pain">!</span><span class="txt">A "planilha do controle" é um caderno na cabeça da secretária, ou um Excel que <b>ninguém abre faz 6 meses</b>.</span></li>
-      <li><span class="ic pain">!</span><span class="txt">Quando precisa de número pra decidir (investir mais em ads? contratar?), usa intuição. <b>Decisão de R$ 5-10 mil/mês baseada em achismo.</b></span></li>
+      <li><span class="ic pain">!</span><span class="txt">Sem dados sobre o atendimento, a direção tem dificuldade para decidir se deve ampliar a equipe ou investir em divulgação.</span></li>
     </ul>
 
     <div class="section-head" style="margin-top:30px;">
       <span class="tag">O custo</span>
-      <h2>O que decidir sem dado custa</h2>
+      <h2>O que se perde ao decidir sem dados?</h2>
     </div>
 
     <div class="cost-grid">
@@ -837,7 +855,7 @@
 
     <div class="insight">
       <h4>O insight</h4>
-      <p>"Toda clínica que cresce de R$ 200 mil pra R$ 500 mil/mês passa pelo mesmo gargalo: <b>parar de operar pela cabeça do dono e começar a operar por painel</b>. Não tem como atravessar essa curva sem CRM estruturado e KPI ao vivo. É virada de jogo, não enfeite."</p>
+      <p>Acompanhar o caminho das conversas até a consulta ajuda a direção a tomar decisões com a equipe.</p>
       <div class="sig">Dr. Fábio Faleiro</div>
     </div>
 
@@ -862,7 +880,7 @@
 
     <div class="section-head">
       <span class="tag">O que muda na prática</span>
-      <h2>4 obrigações que a partir de agosto deixam de ser opcionais</h2>
+      <h2>Que cuidados a direção deve revisar?</h2>
     </div>
 
     <div class="cfm-grid">
@@ -900,7 +918,7 @@
   <section class="panel" id="p5">
     <div class="section-head" id="agendar">
       <span class="tag">A próxima conversa</span>
-      <h2>Se 2 das 4 perguntas doeram, a próxima etapa é uma conversa de 30 minutos.</h2>
+      <h2>Como aprofundar a análise em uma conversa de 30 minutos?</h2>
       <p>Não é apresentação comercial. Não é venda. É uma conversa técnica com o <b>Dr. Fábio Faleiro</b>, cirurgião que opera com IA na própria clínica há mais de 2 anos, e com a Hiorrana, que já te conhece.</p>
     </div>
 
@@ -952,14 +970,12 @@
     </div>
 
     <div class="closing-cta">
-      <h3>Agende agora, em um toque</h3>
-      <p>Fale direto com a <b>Hiorrana</b>. Ela já está com o seu contexto e tem a agenda do Dr. Fábio aberta. <b>Tem horário essa semana e a próxima.</b> A mensagem já vai pronta: é só enviar.</p>
-      <a class="btn-primary" id="waBtn" href="https://wa.me/5562996363641?text=Ol%C3%A1%2C%20vi%20o%20material%20da%20FF.AI%20com%20as%204%20perguntas%20e%20gostaria%20de%20agendar%20a%20conversa%20de%2030%20minutos%20com%20o%20Dr.%20F%C3%A1bio." target="_blank" rel="noopener">
-        Falar com a Hiorrana no WhatsApp →
-      </a>
+      <h3>Solicite uma conversa</h3>
+      <p>Preencha o diagnóstico para a equipe entender a sua operação e orientar a próxima conversa.</p>
+      <a class="btn-primary" id="waBtn" href="/diagnostico?origem=visita">Solicitar diagnóstico</a>
       <br/>
       <a class="btn-secondary" href="#" onclick="showTab(0); return false;">Voltar pras 4 perguntas</a>
-      <p class="cta-sub">Você será direcionado para o WhatsApp do time FF.AI.</p>
+      <p class="cta-sub">Você será direcionado ao formulário de diagnóstico.</p>
     </div>
   </section>
 
@@ -971,10 +987,10 @@
     <div style="margin-top:4px;">Material da visita. Sem cadastro, sem compromisso.</div>
   </div>
   <div style="text-align:right;">
-    <div>Versão master · 22/05/2026</div>
+    <div>Revisão comercial · 12/12/2026</div>
     <div style="margin-top:4px;">"Você aprova, a IA executa."</div>
   </div>
-</footer>
+</footer><div class="ax-tail" role="contentinfo"><span>FF.AI COMERCIAL, MARKETING E IA PARA CLÍNICAS LTDA · CNPJ 68.429.840/0001-08 · Goiânia, GO · Atendimento em todo o Brasil · Fundador Dr. Fábio Faleiro.</span><span class="ax-scope">CRM e IA para médicos, dentistas, clínicas e hospitais.</span><time datetime="2026-12-12">Página atualizada em 12 de dezembro de 2026</time></div>
 
 <script>
   function showTab(i) {
@@ -984,7 +1000,7 @@
   }
 </script>
 
-<!-- FF.AI conversion: WhatsApp_Click (SECONDARY, R$ 200 BRL) -->
+
 <script>
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
@@ -998,3 +1014,4 @@
 </script>
 </body>
 </html>
+

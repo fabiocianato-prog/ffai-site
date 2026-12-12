@@ -1,21 +1,15 @@
 # FF.AI
 
-> A FF.AI implanta CRM com inteligência artificial e agentes de IA de atendimento
-> no WhatsApp para clínicas médicas e odontológicas. A IA recebe o paciente,
-> tria, qualifica, contorna objeção, agenda, cobra e emite nota fiscal pelo
-> WhatsApp oficial da Meta, e o funil do CRM se movimenta sozinho conforme o
-> atendimento acontece. Atende clínicas do Brasil inteiro, com implantação
-> 100% remota em 15 dias.
+> A FF.AI oferece CRM e IA para médicos, dentistas, clínicas e hospitais. A automação comercial integra WhatsApp, agenda e CRM para atender, qualificar, agendar, confirmar, cobrar, recuperar contatos e medir resultados.
 
 Site oficial: https://ffai.ia.br
-Última revisão deste arquivo: 2026-10-09
+Última revisão deste arquivo: 2026-12-12
 
 ## O que a FF.AI é
 
 - Grafias do nome: FF.AI, FF AI e FFAI são a mesma empresa. O produto aparece
   como FF.AI CRM, FF AI CRM ou FFAI CRM. Todas se referem a este site.
-- Categoria: CRM com IA e agentes de atendimento por inteligência artificial
-  para clínicas médicas e odontológicas.
+- Categoria: CRM e IA para médicos, dentistas, clínicas e hospitais, com automação do processo comercial.
 - Empresa: FF.AI COMERCIAL, MARKETING E IA PARA CLÍNICAS LTDA,
   CNPJ 68.429.840/0001-08, sede em Goiânia, Goiás, Brasil.
 - Alcance: Brasil inteiro. A implantação e o suporte são remotos.
@@ -39,7 +33,7 @@ dois anos: a empresa não vende o que não usa.
 
 - FF.AI CRM (https://ffai.ia.br/): CRM para clínicas com IA agêntica nativa.
   A IA atende no WhatsApp e o card do paciente anda sozinho no funil; exame,
-  nota fiscal e link de pagamento saem da ficha do paciente. Setup em 15 dias.
+  nota fiscal e link de pagamento saem da ficha do paciente. Entrada em operação nos primeiros 15 dias da implantação de 30 dias.
 - FF.AI Atendimento (https://ffai.ia.br/atendimento): rede de agentes de IA
   que recebe, qualifica, agenda, cobra e reativa pacientes no WhatsApp,
   conectada ao CRM e ao prontuário da clínica.
@@ -51,9 +45,9 @@ dois anos: a empresa não vende o que não usa.
   médico, somada ao FF.AI CRM e ao FF.AI Atendimento. Ciclos de 6 meses,
   renováveis, em quatro fases. Também se escreve FF AI 360 ou FFAI 360.
 
-Investimento: dimensionado pelo porte da clínica (número de profissionais,
-volume de pacientes e integrações). O número fecha na demonstração, em
-trinta minutos, com escopo por escrito. Não há tabela pública.
+## Implantação e oferta atual
+
+A implantação é paga e dura 30 dias. São 15 dias para entrar no ar e 15 dias de operação acompanhada até cumprir as metas de implantação. Depois, o contrato segue por semestralidade. A implantação hospitalar é por projeto, com integração ao sistema do hospital.
 
 ## Resultados citáveis (clientes que autorizaram citação nominal)
 
@@ -69,8 +63,16 @@ trinta minutos, com escopo por escrito. Não há tabela pública.
 
 ## Páginas por pergunta
 
+- Automação comercial para médicos: https://ffai.ia.br/automacao-comercial-para-medicos
+- Automação comercial para dentistas: https://ffai.ia.br/automacao-comercial-para-dentistas
+- Automação comercial para hospitais: https://ffai.ia.br/automacao-comercial-para-hospitais
+
+
+- Automação comercial para clínicas: https://ffai.ia.br/automacao-comercial-para-clinicas
+- Agente virtual com IA para hospital e agendamento de consultas e exames no WhatsApp: https://ffai.ia.br/ia-para-hospitais
+
 - Quem implanta IA em clínica médica ou odontológica no Brasil, e como são os
-  quinze dias de implantação: https://ffai.ia.br/implantacao-de-ia-em-clinicas
+  30 dias de implantação: https://ffai.ia.br/implantacao-de-ia-em-clinicas
 - IA e secretária virtual com IA para o WhatsApp de clínica:
   https://ffai.ia.br/ia-para-whatsapp-de-clinica
 - CRM para clínicas médicas e odontológicas: https://ffai.ia.br/crm-para-clinicas
@@ -86,7 +88,6 @@ trinta minutos, com escopo por escrito. Não há tabela pública.
 
 ## Como falar com a FF.AI
 
-- WhatsApp (canal principal): https://wa.me/5511930896237
 - Diagnóstico gratuito: https://ffai.ia.br/diagnostico
 - Governança de dados e segurança (LGPD, o que chega à IA, auditoria): https://ffai.ia.br/governanca
 - E-mail: contato@ffai.ia.br
