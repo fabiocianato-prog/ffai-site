@@ -274,7 +274,7 @@
         chip('Em transmissão', true);
         if (!E.player || !E.tocouUmaVez) {
           var p = criarPlayer();
-          if (!p) { camada('<div><h1>A sala ainda não está pronta</h1><p>Volte no horário da transmissão.</p></div>'); return; }
+          if (!p) { camada('<div><h1>A sala ainda não está pronta</h1><p>Volte no horário da transmissão.</p></div>'); atualizarChat(); return; }
           var min = Math.floor(pontoTransmissao() / 60);
           camada('<div><h2>A transmissão começou às ' + esc(hora(s.inicio_em)) + '</h2>' +
             '<p>' + (min > 0 ? 'Você entra no minuto ' + min + ', o ponto em que a transmissão está agora.' : 'Você entra no início.') + '</p>' +
