@@ -165,6 +165,7 @@
     if (j.video_boas_vindas_url) { $('w-video').src = j.video_boas_vindas_url; W.mostrar($('w-video-bloco'), true); }
     if (j.ingresso && j.ingresso.ativo && j.ingresso.pago) { W.preencher(document, { replay_horas: String(s.replay_horas || 48) }); W.mostrar($('w-replay-pago'), true); }
     if (!j.completa) W.mostrar($('w-incompleta'), true);
+    W.dadosUsuarioHash(j.ec); // conversões otimizadas do Google (só hash)
     W.disparar(j.eventos, { sessao_id: s.id }); // Purchase do ingresso pago, com o event_id do servidor
     W.mostrar($('w-carregando'), false); W.mostrar($('w-ok'), true);
     $('w-titulo').focus({ preventScroll: true });

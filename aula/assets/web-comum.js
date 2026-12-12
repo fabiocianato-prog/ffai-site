@@ -12,6 +12,11 @@
   W.ENDPOINT = LOCAL ? location.origin + '/functions/v1/web-intake' : 'https://qoaanghwludaicceugsa.supabase.co/functions/v1/web-intake';
   W.PIXEL_ID = '27417120574590791';
   W.GA4_ID = 'G-VW8M4SP8SY';
+  // Google Ads e ChatGPT (ordem do Dr. 11/12 22h22: rastreio completo nas três plataformas; padrão da E em
+  // v3/e-trafego/arquitetura-rastreio-tres-plataformas.md). Rótulo vazio = a conversão ainda não foi criada: não envia.
+  W.GADS_ID = 'AW-18425406801';
+  W.GADS_ROTULOS = { web_inscricao: '', web_checkout_inicio: '', web_ingresso_pago: '', web_ligacao_pedida: '' };
+  W.OAI_PIXEL_ID = '51DHobzho84rN1gYDmQAHv';
   window.__webEventos = window.__webEventos || [];
 
   // ---------- token: lido para a memória e tirado da barra ANTES de qualquer tag carregar (E, seção 4)
@@ -41,12 +46,23 @@
     var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + W.GA4_ID; document.head.appendChild(g);
     window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date()); window.gtag('config', W.GA4_ID);
+    window.gtag('config', W.GADS_ID, { allow_enhanced_conversions: true });
+    // pixel da OpenAI (fila oaiq até o script carregar); ele mesmo guarda o oppref no cookie __oppref
+    !function (w, d, t, u) { if (w.oaiq) return; var q = w.oaiq = function () { q.q.push(arguments); }; q.q = []; var s = d.createElement(t); s.async = true; s.src = u; var f = d.getElementsByTagName(t)[0]; f.parentNode.insertBefore(s, f); }(window, document, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+    window.oaiq('init', { pixelId: W.OAI_PIXEL_ID });
   }
   var META = {
     web_lp_view: ['ViewContent', true], web_inscricao_inicio: ['WebInscricaoInicio', false], web_inscricao: ['Lead', true],
     web_checkout_inicio: ['InitiateCheckout', true], web_ingresso_pago: ['Purchase', true], web_confirmou_whatsapp: ['Contact', true],
     web_ligacao_pedida: ['Schedule', true]
   };
+  // ChatGPT: nome do evento e o tipo de dado que a OpenAI exige; valor em centavos
+  var OAI = {
+    web_lp_view: ['page_viewed', 'contents'], web_inscricao: ['registration_completed', 'customer_action'],
+    web_checkout_inicio: ['checkout_started', 'contents'], web_ingresso_pago: ['order_created', 'contents'],
+    web_ligacao_pedida: ['appointment_scheduled', 'customer_action']
+  };
+  var ITEM = { item_id: 'web_ingresso', item_name: 'Ingresso do webinário', quantity: 1 };
   var disparados = {}; // trava por carregamento (sem storage): o mesmo event_id não sai duas vezes
   W.evento = function (nome, eventId, params) {
     if (!eventId || disparados[eventId]) return;
@@ -65,15 +81,57 @@
         }
         if (window.gtag) window.gtag('event', nome, Object.assign({ event_id: eventId }, params));
       } catch (x) {}
+      try { W.outras(nome, eventId, params); } catch (x) {}
     });
+  };
+  /** GA4 padrão (begin_checkout, purchase), conversão do Google Ads e pixel da OpenAI, com o MESMO event_id.
+   *  A compra usa o event_id como transaction_id: é o mesmo que o servidor manda e não carrega o token. */
+  W.outras = function (nome, eventId, params) {
+    var valor = typeof params.value === 'number' ? params.value : null;
+    var dinheiro = valor !== null ? { value: valor, currency: 'BRL' } : {};
+    if (window.gtag) {
+      if (nome === 'web_checkout_inicio') window.gtag('event', 'begin_checkout', Object.assign({ items: [Object.assign({ price: valor || undefined }, ITEM)] }, dinheiro));
+      if (nome === 'web_ingresso_pago') window.gtag('event', 'purchase', Object.assign({ transaction_id: eventId, items: [Object.assign({ price: valor || undefined }, ITEM)] }, dinheiro));
+      var rot = W.GADS_ROTULOS[nome];
+      if (rot) window.gtag('event', 'conversion', Object.assign({ send_to: W.GADS_ID + '/' + rot, transaction_id: eventId }, dinheiro));
+    }
+    var o = OAI[nome];
+    if (o && window.oaiq) {
+      var dado = { type: o[1] };
+      if (valor !== null && o[1] === 'contents') { dado.amount = Math.round(valor * 100); dado.currency = 'BRL'; }
+      window.oaiq('measure', o[0], dado, { event_id: eventId });
+    }
+  };
+  /** Conversões otimizadas do Google: e-mail e telefone só em SHA-256 (a página calcula; nada em claro sai). */
+  W.dadosUsuario = function (email, foneE164) {
+    if (!PROD || !window.gtag || !window.crypto || !crypto.subtle) return;
+    function h(v) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
+    var em = String(email || '').trim().toLowerCase();
+    var fo = String(foneE164 || '').replace(/[^\d]/g, ''); fo = fo ? '+' + fo : '';
+    Promise.all([em ? h(em) : '', fo ? h(fo) : '']).then(function (r) {
+      var u = {}; if (r[0]) u.sha256_email_address = r[0]; if (r[1]) u.sha256_phone_number = r[1];
+      if (r[0] || r[1]) window.gtag('set', 'user_data', u);
+    }).catch(function () {});
+  };
+  /** a página de obrigado recebe da edge só os hashes (nunca o e-mail ou o telefone em claro) */
+  W.dadosUsuarioHash = function (ec) {
+    if (!PROD || !window.gtag || !ec) return;
+    var u = {}; if (ec.em) u.sha256_email_address = ec.em; if (ec.ph) u.sha256_phone_number = ec.ph;
+    if (u.sha256_email_address || u.sha256_phone_number) window.gtag('set', 'user_data', u);
   };
   /** repete no pixel os eventos que o servidor gravou, com o MESMO event_id (lista "eventos" da edge) */
   W.disparar = function (lista, params) {
-    (lista || []).forEach(function (e) { if (e && e.evento && e.event_id) W.evento(e.evento, e.event_id, params); });
+    (lista || []).forEach(function (e) {
+      if (!e || !e.evento || !e.event_id) return;
+      // o valor gravado pelo servidor (checkout e compra) vai junto, para GA4, Google Ads e ChatGPT terem o mesmo número
+      var p = Object.assign({}, params || {});
+      if (typeof e.value === 'number' && typeof p.value !== 'number') { p.value = e.value; p.currency = 'BRL'; }
+      W.evento(e.evento, e.event_id, p);
+    });
   };
 
   // ---------- UTM, fbclid, fbp/fbc (ocultos da seção 4.3)
-  var CHAVES = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'origem'];
+  var CHAVES = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'gbraid', 'wbraid', 'oppref', 'origem'];
   // lidos só do endereço da própria página (sem guardar nada no navegador): a inscrição acontece na página de entrada
   var guard = {};
   CHAVES.forEach(function (k) { if (q.get(k)) guard[k] = q.get(k).slice(0, 150); });
@@ -83,7 +141,10 @@
   W.ocultos = function () {
     var fbc = cookie('_fbc');
     if (!fbc && guard.fbclid) fbc = 'fb.1.' + Date.now() + '.' + guard.fbclid;
-    return Object.assign({}, guard, { fbp: cookie('_fbp'), fbc: fbc, origem: guard.origem || 'webinario' });
+    // ChatGPT: oppref do endereço (ou do cookie que o pixel gravou) e __obref; GA4: client_id do _ga (compra pelo servidor)
+    var ga = (cookie('_ga').match(/^GA\d\.\d\.(\d+\.\d+)$/) || [])[1] || '';
+    return Object.assign({}, guard, { fbp: cookie('_fbp'), fbc: fbc, origem: guard.origem || 'webinario',
+      oppref: guard.oppref || cookie('__oppref').slice(0, 150), obref: cookie('__obref').slice(0, 150), ga_cid: ga });
   };
 
   // ---------- API

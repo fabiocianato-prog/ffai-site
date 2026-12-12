@@ -402,6 +402,7 @@
         }
         if (!j.token) return; // honeypot
         token = j.token; sessaoId = j.sessao_id;
+        W.dadosUsuario(email.value, '55' + d.replace(/^55(?=\d{10,11}$)/, ''));
         // antes do token o event_id usa pv16 (E, seção 4); o resto vem do que o servidor gravou
         W.evento('web_inscricao_inicio', 'web_inscricao_inicio_' + W.pv16 + '_' + sessaoId, { sessao_id: sessaoId });
         W.disparar(j.eventos, { sessao_id: sessaoId, origem: 'webinario' });
