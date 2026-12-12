@@ -409,6 +409,7 @@
     sem_links: 'Links não são aceitos no chat.',
     longa_demais: 'Mensagem longa demais. Encurte um pouco.',
     chat_bloqueado: 'Seu chat foi pausado pela equipe.',
+    sem_ingresso: 'O chat é para quem está com o ingresso pago.',
     limite_por_pessoa: 'Você chegou ao limite de mensagens deste webinário. Na ligação com a consultora dá para tirar o resto das dúvidas.',
     vazia: 'Escreva a sua mensagem.',
     rede: 'Sem conexão agora. Tente de novo em instantes.'
@@ -527,6 +528,13 @@
       if (!j || !j.ok) {
         if (j && j.erro === 'token_invalido') telaErro('Este link não é válido', 'Use o link que chegou no seu WhatsApp ou e-mail. Se não encontrar, faça a inscrição em <a href="/aula">ffai.ia.br/aula</a>.');
         else telaErro('Não conseguimos abrir a sala agora', 'Confira a sua conexão. A página tenta de novo sozinha.');
+        return;
+      }
+      if (j.estado === 'sem_ingresso') {
+        // ingresso ligado e ainda não pago: a porta fica fechada e a página do pagamento confere na hora
+        if (primeiraEntrada) { primeiraEntrada = false; R.init(); }
+        E.dados = j; E.sessao = null; E.estado = 'sem_ingresso'; aviso();
+        telaErro('Falta o pagamento do ingresso', (MODO === 'replay' ? 'O replay abre' : 'A sala abre') + ' para quem está com o ingresso pago. <a href="/aula/checkout?t=' + encodeURIComponent(TOKEN) + '">Concluir o pagamento</a>. Se você já pagou, essa página confere na hora.');
         return;
       }
       E.dados = j;
