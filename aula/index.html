@@ -40,11 +40,12 @@
     <div class="w-heroi__grid">
       <div class="w-heroi__copy">
         <div class="web-eyebrow">Para médico, dentista, dono de clínica ou hospital</div>
-        <h1>Entre a primeira mensagem e a agenda, a sua clínica perde paciente. Veja onde.</h1>
+        <!-- teste A/B (Dr. 13/12): vídeo em todas; muda só a headline, uma por promessa do teste P1 a P4 (super-promessa.md da F) -->
+        <h1 class="w-h1-teste"><span class="w-h1v w-h1v--p1">Em 35 minutos, descubra quanto dinheiro passa pela sua clínica sem entrar.<br /> Com os seus números.</span><span class="w-h1v w-h1v--p2">Eu abro o processo da minha clínica: antes da FF.AI, 1,3% dos contatos frios viravam consulta.<br /> Hoje, 14%.</span><span class="w-h1v w-h1v--p3">Veja como o curioso que só pergunta o preço vira paciente operado (ou em tratamento), sem ninguém da clínica correr atrás.</span><span class="w-h1v w-h1v--p4">Pare de depender da sua secretária para vender.<br /> Veja o comercial que atende, convence e agenda, até no dia em que ela falta.</span></h1>
         <p class="w-heroi__sub">Em cerca de 35 minutos, o <strong>Dr. Fábio Faleiro</strong> mostra os cinco pontos de perda, faz a conta com os seus números e abre na tela o comercial que roda na clínica dele.</p>
-        <!-- RASCUNHO 12/12 · versões b e d do teste A/B: vídeo de 4 min 34 s no topo (FFAI-Webinario-V4, do Dr.) -->
+        <!-- vídeo de 4 min 33 s no topo de todas as versões (FFAI-Webinario-V4, do Dr.) -->
         <figure class="w-vsl" aria-label="Vídeo do Dr. Fábio Faleiro sobre o webinário">
-          <video controls playsinline preload="metadata" poster="/aula/assets/video/vsl-v4-capa.jpg" id="w-vsl-video"><source src="/aula/assets/video/vsl-v4-720p.mp4" type="video/mp4" /></video>
+          <video controls playsinline preload="metadata" poster="/aula/assets/video/vsl-v4-capa-2.jpg" id="w-vsl-video"><source src="/aula/assets/video/vsl-v4-720p.mp4" type="video/mp4" /></video>
           <figcaption>4 minutos e meio com o Dr. Fábio: o que muda entre a mensagem e a agenda.</figcaption>
         </figure>
         <ul class="w-selos" aria-label="Como é o webinário">
@@ -263,7 +264,7 @@
     </div>
   </section>
 
-  <section class="w-sec w-sec--branca" aria-labelledby="s-prova" id="w-sec-prova">
+  <section class="w-sec w-sec--branca" aria-labelledby="s-prova">
     <div class="w-wrap">
       <div class="w-olho">O que já roda</div>
       <h2 id="s-prova">O sistema que o webinário abre na tela já opera em clínicas de verdade.</h2>
@@ -288,14 +289,10 @@
   </section>
 
   <script>
-  // versões c e d do teste A/B: a seção de provas sobe para logo depois do topo (RASCUNHO 12/12)
+  // quem deu play no vídeo (GA4), por versão da headline (versao_pagina vai junto)
   (function () {
-    var v = document.documentElement.getAttribute('data-versao');
-    var vid = document.getElementById('w-vsl-video'); // quem deu play no vídeo (GA4), para comparar b e d
+    var vid = document.getElementById('w-vsl-video');
     if (vid) vid.addEventListener('play', function () { if (window.WEB && WEB.evento) WEB.evento('web_vsl_play', 'web_vsl_play_' + WEB.pv16); }, { once: true });
-    if (v !== 'c' && v !== 'd') return;
-    var p = document.getElementById('w-sec-prova'), m = document.querySelector('main');
-    if (p && m) m.insertBefore(p, m.firstChild);
   })();
   </script>
   <section class="w-sec" aria-labelledby="s-faq">
@@ -506,7 +503,7 @@
     var pedidoTeste = (teste.pedido && TESTE_ENVIO)
       ? W.api({ acao: 'teste_clinica', t: token, clinica_nome: teste.clinica_nome, clinica_whatsapp: teste.clinica_whatsapp, autorizo: true, autorizacao_versao: TESTE_VERSAO })
       : Promise.resolve(null);
-    pedidoTeste.then(function () { return W.api(dados); }).then(function (j) {
+    pedidoTeste.catch(function () { return null; }).then(function () { return W.api(dados); }).then(function (j) {
       enviando = false; b2.disabled = false; b2.textContent = W.PAGO ? 'Ir para o pagamento' : 'Confirmar inscrição';
       if (!j || !j.ok) return erro(e2, j && j.error === 'rede' ? MSG.rede : 'Não consegui confirmar agora. Tente de novo em alguns segundos.');
       W.disparar(j.eventos, { sessao_id: sessaoId, origem: 'webinario' });

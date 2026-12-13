@@ -25,11 +25,12 @@
   var bruto = q.get('t') || '';
   var TOKEN = /^[A-Za-z0-9_-]{22,40}$/.test(bruto) ? bruto : '';
   if (q.has('t')) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (x) {} }
-  // ---------- versões da /aula para teste A/B (12/12, RASCUNHO): grade 2x2 vídeo no topo x provas no começo
-  //   a = atual · b = vídeo no topo · c = provas no começo · d = vídeo + provas
-  //   ?v=a|b|c|d força a versão (anúncio ou conferência). Sem ?v, sorteia entre as ativas e escreve ?v= no endereço
-  //   (sem guardar nada no navegador: recarregar mantém a mesma versão). landing_url leva o ?v= para o banco.
-  W.VERSOES_ATIVAS = ['a', 'b', 'c', 'd'];
+  // ---------- versões da /aula para teste A/B (Dr. 13/12): vídeo em todas, muda só a headline
+  //   p1 = a conta (quanto dinheiro passa sem entrar) · p2 = o processo aberto (1,3% para 14%)
+  //   p3 = o curioso do preço vira paciente · p4 = parar de depender da secretária (super-promessa.md da F)
+  //   ?v=p1..p4 força a versão (o anúncio de cada promessa leva a sua). Sem ?v, sorteia entre as ativas e escreve ?v=
+  //   no endereço (sem guardar nada no navegador: recarregar mantém a mesma versão). landing_url leva o ?v= para o banco.
+  W.VERSOES_ATIVAS = ['p1', 'p2', 'p3', 'p4'];
   W.VERSAO = '';
   if (/^\/aula\/?$/.test(location.pathname)) {
     var vq = (q.get('v') || '').toLowerCase();

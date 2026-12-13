@@ -193,8 +193,11 @@ fieldset { min-inline-size: 0 } /* fieldset não encolhe por padrão: a faixa de
 }
 .w-aviso { background: var(--web-paper); border-left: 3px solid var(--web-gold); padding: 10px 12px; margin: 8px 0 }
 
-/* versões da /aula (RASCUNHO 12/12): vídeo no topo só nas versões b e d */
-.w-vsl { display: none; margin: 18px 0 6px }
-html[data-versao="b"] .w-vsl, html[data-versao="d"] .w-vsl { display: block }
+/* teste A/B da /aula (Dr. 13/12): vídeo em todas as versões; muda só a headline (p1 a p4) */
+.w-vsl { display: block; margin: 18px 0 6px }
 .w-vsl video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 14px; background: #000 }
 .w-vsl figcaption { font-size: 13px; line-height: 1.4; margin-top: 8px; color: inherit; opacity: .8 }
+.w-h1v { display: none }
+html:not([data-versao]) .w-h1v--p1, html[data-versao="p1"] .w-h1v--p1, html[data-versao="p2"] .w-h1v--p2,
+html[data-versao="p3"] .w-h1v--p3, html[data-versao="p4"] .w-h1v--p4 { display: inline }
+.w-heroi h1.w-h1-teste { font-size: clamp(26px, 3.9vw, 44px); line-height: 1.12 }
