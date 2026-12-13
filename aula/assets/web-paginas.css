@@ -80,6 +80,11 @@ p { margin: 0 }
 .w-caixa ul { margin: 0; padding-left: 20px; display: grid; gap: 8px }
 .w-caixa--sim { background: var(--web-green-soft); border-color: rgba(46, 125, 91, .25) }
 .w-caixa--nao { background: var(--web-paper) }
+.w-caixa--neutra { background: var(--web-paper) }
+.w-caixa p { color: var(--web-slate-700); line-height: 1.6 }
+/* teste da clínica no ingresso (rascunho 12/12) */
+.w-teste { gap: 12px; padding-top: 18px; border-top: 1px solid var(--web-line) }
+.w-teste__sub { font-size: 13px; color: var(--web-slate-600); margin: -4px 0 2px }
 .w-pessoa { display: grid; gap: 20px; margin-top: 24px; align-items: center }
 .w-pessoa img { width: 100%; max-width: 360px; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--web-radius-card) }
 .w-pessoa p + p { margin-top: 12px }
@@ -171,3 +176,25 @@ fieldset { min-inline-size: 0 } /* fieldset não encolhe por padrão: a faixa de
 :root { --w-ouro-texto: #7A5C14 }
 .w-sec a:not(.web-btn), .w-check a, .w-miolo a:not(.web-btn), .w-sec .w-olho, .w-miolo .w-olho { color: var(--w-ouro-texto) }
 .w-miolo .w-data .w-olho { color: var(--web-mist) }
+
+/* relatório do teste da clínica (rascunho 12/12) */
+.w-rel h3 { font-size: 17px; margin: 22px 0 8px }
+.w-rel__tab { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px }
+.w-rel__tab th, .w-rel__tab td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--web-line) }
+.w-rel__tab th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--web-slate-600); font-weight: 600 }
+.w-rel__tab td { color: var(--web-slate-700); line-height: 1.5 }
+.w-rel__mostra { padding-left: 18px; display: grid; gap: 8px; color: var(--web-slate-700); line-height: 1.6 }
+.w-rel__imprimir { margin-top: 18px }
+@media print {
+  body * { visibility: hidden }
+  #w-relatorio, #w-relatorio * { visibility: visible }
+  #w-relatorio { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; border: 0 }
+  .w-rel__imprimir { display: none }
+}
+.w-aviso { background: var(--web-paper); border-left: 3px solid var(--web-gold); padding: 10px 12px; margin: 8px 0 }
+
+/* versões da /aula (RASCUNHO 12/12): vídeo no topo só nas versões b e d */
+.w-vsl { display: none; margin: 18px 0 6px }
+html[data-versao="b"] .w-vsl, html[data-versao="d"] .w-vsl { display: block }
+.w-vsl video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 14px; background: #000 }
+.w-vsl figcaption { font-size: 13px; line-height: 1.4; margin-top: 8px; color: inherit; opacity: .8 }

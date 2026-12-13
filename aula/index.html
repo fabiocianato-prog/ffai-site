@@ -42,6 +42,11 @@
         <div class="web-eyebrow">Para médico, dentista, dono de clínica ou hospital</div>
         <h1>Entre a primeira mensagem e a agenda, a sua clínica perde paciente. Veja onde.</h1>
         <p class="w-heroi__sub">Em cerca de 35 minutos, o <strong>Dr. Fábio Faleiro</strong> mostra os cinco pontos de perda, faz a conta com os seus números e abre na tela o comercial que roda na clínica dele.</p>
+        <!-- RASCUNHO 12/12 · versões b e d do teste A/B: vídeo de 4 min 34 s no topo (FFAI-Webinario-V4, do Dr.) -->
+        <figure class="w-vsl" aria-label="Vídeo do Dr. Fábio Faleiro sobre o webinário">
+          <video controls playsinline preload="metadata" poster="/aula/assets/video/vsl-v4-capa.jpg" id="w-vsl-video"><source src="/aula/assets/video/vsl-v4-720p.mp4" type="video/mp4" /></video>
+          <figcaption>4 minutos e meio com o Dr. Fábio: o que muda entre a mensagem e a agenda.</figcaption>
+        </figure>
         <ul class="w-selos" aria-label="Como é o webinário">
           <li data-modo="gratis" hidden>Gratuita</li>
           <li data-modo="pago" hidden>Ingresso de <span data-web="ingresso_valor"></span></li>
@@ -161,6 +166,19 @@
               </div>
             </fieldset>
 
+            <!-- RASCUNHO 12/12: teste da clínica; campos ainda não vão ao servidor (espera CONTRATO-TESTE-NO-INGRESSO.md da D) -->
+            <fieldset class="w-grupo w-teste" id="w-teste-campos" data-teste hidden><legend>Teste do atendimento da sua clínica</legend>
+              <p class="w-teste__sub">Incluído no ingresso. Só mensagens de texto, em um dia e horário que não avisamos antes.</p>
+              <label class="w-campo">Nome da clínica
+                <input class="web-field" id="f-clinica" name="clinica_nome" autocomplete="organization" maxlength="120" />
+              </label>
+              <label class="w-campo">WhatsApp da clínica, com DDD
+                <input class="web-field" id="f-clinica-zap" name="clinica_whatsapp" type="tel" inputmode="tel" placeholder="(62) 99999-9999" maxlength="20" />
+              </label>
+              <label class="w-check"><input type="checkbox" id="f-teste-aut" /><span>Respondo por esta clínica e autorizo a FF.AI a testar o atendimento neste WhatsApp, só por mensagem de texto, como um paciente novo faria, em dia e horário não avisados, e a me enviar o relatório do teste.</span></label>
+              <p class="w-letra" style="text-align:left">Sem a autorização marcada, o teste não é feito. O ingresso vale do mesmo jeito.</p>
+            </fieldset>
+
             <p class="w-erro" id="w-erro2" role="alert" hidden></p>
             <button class="web-btn web-btn--dark" type="submit" id="w-btn2">Confirmar inscrição</button>
             <button class="w-voltar" type="button" id="w-voltar">Voltar e corrigir meus dados</button>
@@ -172,6 +190,26 @@
 </header>
 
 <main>
+  <!-- RASCUNHO 12/12 (teste da clínica no ingresso, Dr. 13h25): só aparece com ?previa=teste até o Dr. aprovar o texto -->
+  <section class="w-sec w-sec--branca" aria-labelledby="s-inclui" id="w-teste-sec" data-teste hidden>
+    <div class="w-wrap">
+      <div class="w-olho">O que o ingresso inclui</div>
+      <h2 id="s-inclui">O ingresso inclui a transmissão ao vivo e um teste do atendimento da sua clínica.</h2>
+      <div class="w-dois">
+        <div class="w-caixa w-caixa--neutra">
+          <h3>A transmissão ao vivo</h3>
+          <p>Cerca de 35 minutos com o Dr. Fábio Faleiro, chat ao vivo com a equipe e o replay aberto por <span data-web="replay_horas">48</span> horas.</p>
+        </div>
+        <div class="w-caixa w-caixa--neutra">
+          <h3>O teste do atendimento da sua clínica</h3>
+          <p>A FF.AI escreve ao WhatsApp da sua clínica como um paciente faria e pede o valor da consulta. Só mensagens de texto, sem ligação e sem marcar consulta, em um dia e horário que não avisamos antes.</p>
+          <p style="margin-top:10px">Depois, você recebe um relatório de uma página: o que aconteceu minuto a minuto, o que a clínica fez e o que o teste mostra. O relatório chega no e-mail da sua inscrição.</p>
+        </div>
+      </div>
+      <p class="w-nota">O teste é pedido na inscrição, com o nome e o WhatsApp da clínica e a sua autorização. O nome da clínica e a conversa não são publicados.</p>
+    </div>
+  </section>
+
   <section class="w-sec" aria-labelledby="s-ver">
     <div class="w-wrap">
       <div class="w-olho">O que você vai ver</div>
@@ -225,7 +263,7 @@
     </div>
   </section>
 
-  <section class="w-sec w-sec--branca" aria-labelledby="s-prova">
+  <section class="w-sec w-sec--branca" aria-labelledby="s-prova" id="w-sec-prova">
     <div class="w-wrap">
       <div class="w-olho">O que já roda</div>
       <h2 id="s-prova">O sistema que o webinário abre na tela já opera em clínicas de verdade.</h2>
@@ -249,13 +287,25 @@
     </div>
   </section>
 
+  <script>
+  // versões c e d do teste A/B: a seção de provas sobe para logo depois do topo (RASCUNHO 12/12)
+  (function () {
+    var v = document.documentElement.getAttribute('data-versao');
+    var vid = document.getElementById('w-vsl-video'); // quem deu play no vídeo (GA4), para comparar b e d
+    if (vid) vid.addEventListener('play', function () { if (window.WEB && WEB.evento) WEB.evento('web_vsl_play', 'web_vsl_play_' + WEB.pv16); }, { once: true });
+    if (v !== 'c' && v !== 'd') return;
+    var p = document.getElementById('w-sec-prova'), m = document.querySelector('main');
+    if (p && m) m.insertBefore(p, m.firstChild);
+  })();
+  </script>
   <section class="w-sec" aria-labelledby="s-faq">
     <div class="w-wrap">
       <div class="w-olho">Perguntas</div>
       <h2 id="s-faq">Antes de se inscrever</h2>
       <div class="w-faq">
         <details><summary>Como funciona o chat?</summary><p>O chat fica aberto durante a transmissão, para todo mundo ao mesmo tempo. Um assistente virtual da FF.AI, identificado como IA, responde as dúvidas, e uma pessoa da equipe entra quando a pergunta pede.</p></details>
-        <details><summary>Quanto custa?</summary><p data-modo="gratis" hidden>O webinário é gratuito. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p><p data-modo="pago" hidden>O ingresso é de <span data-web="ingresso_valor"></span>, pago uma vez, na página segura da InfinitePay. Ele inclui a transmissão e o replay por <span data-web="replay_horas">48</span> horas. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p></details>
+        <details><summary>Quanto custa?</summary><p data-modo="gratis" hidden>O webinário é gratuito. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p><p data-modo="pago" hidden>O ingresso é de <span data-web="ingresso_valor"></span>, pago uma vez, na página segura da InfinitePay. Ele inclui a transmissão e o replay por <span data-web="replay_horas">48</span> horas<span data-teste hidden>, além do teste do atendimento da sua clínica com o relatório de uma página</span>. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p></details>
+        <details data-teste hidden><summary>Como funciona o teste do atendimento da minha clínica?</summary><p>Na inscrição, você informa o nome e o WhatsApp da clínica e marca a autorização. A FF.AI escreve a esse número como um paciente faria, só por mensagem de texto, sem ligação e sem marcar consulta, em um dia e horário que não avisamos antes. Depois, você recebe um relatório de uma página com o que aconteceu. O relatório chega no e-mail da sua inscrição. O nome da clínica e a conversa não são publicados. Sem a autorização, o teste não é feito e o ingresso vale do mesmo jeito.</p></details>
         <details><summary>Quanto tempo dura?</summary><p>Cerca de 35 minutos, mais as perguntas no chat. A sala abre 10 minutos antes.</p></details>
         <details><summary>E se eu não puder no horário?</summary><p data-modo="pago" hidden>O ingresso inclui o replay da transmissão: quem não consegue assistir no horário recebe o link, aberto por <span data-web="replay_horas">48</span> horas depois da transmissão.</p><p data-modo="gratis" hidden>Quem se inscreve e não consegue assistir recebe o link do replay da transmissão, que fica aberto por <span data-web="replay_horas">48</span> horas depois da transmissão. Depois disso, vale a próxima data.</p></details>
         <details><summary>Preciso entender de tecnologia?</summary><p>Não. O webinário é sobre atendimento, agenda e venda.</p></details>
@@ -290,6 +340,32 @@
   var e1 = document.getElementById('w-erro1'), e2 = document.getElementById('w-erro2');
   var b1 = document.getElementById('w-btn1'), b2 = document.getElementById('w-btn2');
   var token = '', sessaoId = '', enviando = false;
+  // RASCUNHO 12/12: teste da clínica no ingresso. Visível só com ?previa=teste e no modo pago.
+  // Campos e versão do texto seguem o CONTRATO-TESTE-NO-INGRESSO.md da D (web_fn_teste_clinica_registrar, pela edge).
+  // TESTE_ENVIO fica false até o coordenador confirmar o 07 da D aplicado e a edge ganhar a ação 'teste_clinica'.
+  var TESTE_PREVIA = W.params.get('previa') === 'teste';
+  var TESTE_ENVIO = false, TESTE_VERSAO = 'v1-2026-12-12';
+  // responsavel_nome: a edge usa o nome que a pessoa já deu no passo 1 (web_inscricoes), sem campo novo
+  function mostrarTeste() {
+    var on = TESTE_PREVIA && W.PAGO;
+    document.querySelectorAll('[data-teste]').forEach(function (el) { W.mostrar(el, on); });
+  }
+  var czap = document.getElementById('f-clinica-zap');
+  czap.addEventListener('input', function () {
+    var v = czap.value.replace(/\D/g, '');
+    if (v.length >= 12 && v.slice(0, 2) === '55') v = v.slice(2);
+    v = v.slice(0, 11);
+    czap.value = !v ? '' : v.length <= 2 ? '(' + v : v.length <= 6 ? '(' + v.slice(0, 2) + ') ' + v.slice(2) : v.length <= 10 ? '(' + v.slice(0, 2) + ') ' + v.slice(2, 6) + '-' + v.slice(6) : '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7);
+  });
+  // com a autorização marcada, nome e WhatsApp da clínica viram obrigatórios; sem ela, o teste não é pedido
+  function lerTeste() {
+    if (!(TESTE_PREVIA && W.PAGO)) return { pedido: false };
+    var nomeC = document.getElementById('f-clinica'), aut = document.getElementById('f-teste-aut');
+    if (!aut.checked) return { pedido: false };
+    if (nomeC.value.trim().length < 2) return { erro: 'Para o teste, informe o nome da clínica.', campo: nomeC };
+    if (czap.value.replace(/\D/g, '').length < 10) return { erro: 'Para o teste, confira o WhatsApp da clínica: DDD e o número.', campo: czap };
+    return { pedido: true, clinica_nome: nomeC.value.trim(), clinica_whatsapp: '+55' + czap.value.replace(/\D/g, '') };
+  }
 
   // próxima sessão: lida do servidor (web_config); se a edge não responder, mostra a regra semanal
   function pintarSessao(s) {
@@ -299,6 +375,7 @@
   pintarSessao(W.sessaoLocal());
   W.get({ acao: 'config' }).then(function (j) {
     W.aplicarModo(j && j.ingresso); // ingresso ligado na web_config: textos do modo pago
+    mostrarTeste();
     progresso(p2.hasAttribute('hidden') ? 1 : 2); // a retomada por token pode ter aberto o passo 2 antes
     if (j && j.ok && j.sessao) {
       sessaoId = j.sessao.id; pintarSessao(j.sessao);
@@ -421,9 +498,15 @@
       erro(e2, 'Falta responder: ' + gr.closest('fieldset').querySelector('legend').textContent);
       gr.querySelector('input').focus(); return;
     }
+    var teste = lerTeste();
+    if (teste.erro) { erro(e2, teste.erro, teste.campo); return; }
     erro(e2, '');
     enviando = true; b2.disabled = true; b2.textContent = 'Confirmando…';
-    W.api(dados).then(function (j) {
+    // o pedido do teste vai antes da inscrição; se falhar, a compra segue e o pedido pode ser feito no obrigado
+    var pedidoTeste = (teste.pedido && TESTE_ENVIO)
+      ? W.api({ acao: 'teste_clinica', t: token, clinica_nome: teste.clinica_nome, clinica_whatsapp: teste.clinica_whatsapp, autorizo: true, autorizacao_versao: TESTE_VERSAO })
+      : Promise.resolve(null);
+    pedidoTeste.then(function () { return W.api(dados); }).then(function (j) {
       enviando = false; b2.disabled = false; b2.textContent = W.PAGO ? 'Ir para o pagamento' : 'Confirmar inscrição';
       if (!j || !j.ok) return erro(e2, j && j.error === 'rede' ? MSG.rede : 'Não consegui confirmar agora. Tente de novo em alguns segundos.');
       W.disparar(j.eventos, { sessao_id: sessaoId, origem: 'webinario' });

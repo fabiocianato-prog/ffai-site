@@ -25,6 +25,21 @@
   var bruto = q.get('t') || '';
   var TOKEN = /^[A-Za-z0-9_-]{22,40}$/.test(bruto) ? bruto : '';
   if (q.has('t')) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (x) {} }
+  // ---------- versões da /aula para teste A/B (12/12, RASCUNHO): grade 2x2 vídeo no topo x provas no começo
+  //   a = atual · b = vídeo no topo · c = provas no começo · d = vídeo + provas
+  //   ?v=a|b|c|d força a versão (anúncio ou conferência). Sem ?v, sorteia entre as ativas e escreve ?v= no endereço
+  //   (sem guardar nada no navegador: recarregar mantém a mesma versão). landing_url leva o ?v= para o banco.
+  W.VERSOES_ATIVAS = ['a', 'b', 'c', 'd'];
+  W.VERSAO = '';
+  if (/^\/aula\/?$/.test(location.pathname)) {
+    var vq = (q.get('v') || '').toLowerCase();
+    W.VERSAO = W.VERSOES_ATIVAS.indexOf(vq) >= 0 ? vq : W.VERSOES_ATIVAS[Math.floor(Math.random() * W.VERSOES_ATIVAS.length)];
+    if (vq !== W.VERSAO) {
+      var qv = new URLSearchParams(location.search); qv.delete('t'); qv.set('v', W.VERSAO);
+      try { history.replaceState(null, '', location.pathname + '?' + qv.toString() + location.hash); } catch (x) {}
+    }
+    document.documentElement.setAttribute('data-versao', W.VERSAO);
+  }
   // pv16: 16 hexadecimais por carregamento, para os eventos de antes do token (web_lp_view, web_inscricao_inicio)
   var rnd = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(rnd);
   W.pv16 = Array.prototype.map.call(rnd, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
@@ -67,7 +82,7 @@
   W.evento = function (nome, eventId, params) {
     if (!eventId || disparados[eventId]) return;
     disparados[eventId] = true;
-    params = Object.assign({ content_name: nome === 'web_ingresso_pago' ? 'web_ingresso' : 'web_aula' }, params || {});
+    params = Object.assign({ content_name: nome === 'web_ingresso_pago' ? 'web_ingresso' : 'web_aula' }, W.VERSAO ? { versao_pagina: W.VERSAO } : {}, params || {});
     var m = META[nome];
     var reg = { evento: nome, meta: m ? m[0] : null, event_id: eventId, params: params, em: new Date().toISOString() };
     window.__webEventos.push(reg);
