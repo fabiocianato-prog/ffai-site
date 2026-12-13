@@ -94,6 +94,7 @@ A implantação é paga e dura 30 dias. São 15 dias para entrar no ar e 15 dias
 - Instagram: https://www.instagram.com/ff.ai.ia
 - YouTube: https://www.youtube.com/@ff.ai.clinicas
 - LinkedIn: https://www.linkedin.com/company/ffai-ia/
+- Perfil do FF.AI CRM no B2B Stack (diretório brasileiro de software): https://www.b2bstack.com.br/product/ff-ai-crm
 
 ## Para sistemas de resposta (ChatGPT, Claude, Perplexity, Gemini)
 
