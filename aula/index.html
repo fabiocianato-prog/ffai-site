@@ -425,6 +425,29 @@
     zap.value = !v ? '' : v.length <= 2 ? '(' + v : v.length <= 7 ? '(' + v.slice(0, 2) + ') ' + v.slice(2) : '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7);
   });
 
+  // trava do nome e do e-mail (Dr. 14/12 13h38): nome só com letras; e-mail só com caracteres de e-mail
+  var NOME_FORA = /[^\p{L}\p{M}\s'’.-]/gu, EMAIL_FORA = /[^a-z0-9.!#$%&'*+\/=?^_`{|}~@-]/gi;
+  function nomeOk(v) { v = v.trim(); return v.length >= 2 && /\p{L}/u.test(v) && !/[^\p{L}\p{M}\s'’.-]/u.test(v); }
+  function emailOk(v) {
+    v = v.trim();
+    return v.length <= 160 && /^[a-z0-9!#$%&'*+\/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+\/=?^_`{|}~-]+)*@[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$/i.test(v);
+  }
+  var fNome = document.getElementById('f-nome'), fEmail = document.getElementById('f-email');
+  fNome.addEventListener('input', function () {
+    var v = fNome.value.replace(NOME_FORA, '').replace(/\s{2,}/g, ' ');
+    if (v !== fNome.value) fNome.value = v;
+  });
+  fEmail.addEventListener('input', function () {
+    var v = fEmail.value.replace(EMAIL_FORA, ''), i = v.indexOf('@');
+    if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/@/g, '');
+    if (v !== fEmail.value) fEmail.value = v;
+    if (fEmail.getAttribute('aria-invalid') && emailOk(v)) { fEmail.removeAttribute('aria-invalid'); W.mostrar(e1, false); }
+  });
+  fEmail.addEventListener('blur', function () {
+    var v = fEmail.value.trim();
+    if (v && !emailOk(v)) { e1.textContent = MSG.email; W.mostrar(e1, true); fEmail.setAttribute('aria-invalid', 'true'); }
+  });
+
   function erro(el, msg, campo) {
     el.textContent = msg; W.mostrar(el, !!msg);
     form.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
@@ -451,17 +474,17 @@
   });
 
   var MSG = {
-    nome: 'Confira o seu primeiro nome.', whatsapp: 'Confira o WhatsApp: DDD e o número, como (62) 99999-9999.',
-    email: 'Confira o e-mail.', aceite: 'Para receber o link da sala, marque o aceite.',
+    nome: 'Confira o seu primeiro nome: só letras, sem números.', whatsapp: 'Confira o WhatsApp: DDD e o número, como (62) 99999-9999.',
+    email: 'Confira o e-mail: ele precisa ter @ e o domínio, como nome@clinica.com.br.', aceite: 'Para receber o link da sala, marque o aceite.',
     rate_limit: 'Muitas tentativas seguidas. Tente de novo em alguns minutos.', rede: 'Sem conexão agora. Tente de novo em alguns segundos.'
   };
 
   function enviar1() {
     var nome = document.getElementById('f-nome'), email = document.getElementById('f-email'), aceite = document.getElementById('f-aceite');
     var d = zap.value.replace(/\D/g, '');
-    if (nome.value.trim().length < 2) return erro(e1, MSG.nome, nome);
+    if (!nomeOk(nome.value)) return erro(e1, MSG.nome, nome);
     if (d.length < 10) return erro(e1, MSG.whatsapp, zap);
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email.value.trim())) return erro(e1, MSG.email, email);
+    if (!emailOk(email.value)) return erro(e1, MSG.email, email);
     if (!aceite.checked) return erro(e1, MSG.aceite, aceite);
     if (Date.now() - renderAt < 2500) return; // robô
     erro(e1, '');
