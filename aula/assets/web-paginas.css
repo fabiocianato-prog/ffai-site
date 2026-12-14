@@ -201,3 +201,10 @@ fieldset { min-inline-size: 0 } /* fieldset não encolhe por padrão: a faixa de
 html:not([data-versao]) .w-h1v--p1, html[data-versao="p1"] .w-h1v--p1, html[data-versao="p2"] .w-h1v--p2,
 html[data-versao="p3"] .w-h1v--p3, html[data-versao="p4"] .w-h1v--p4 { display: inline }
 .w-heroi h1.w-h1-teste { font-size: clamp(26px, 3.9vw, 44px); line-height: 1.12 }
+
+/* celular (Dr. 13/12 20h40): faixa de cima, título e subtítulo centralizados; computador não muda */
+@media (max-width: 719px) {
+  .w-heroi__copy > .web-eyebrow, .w-heroi__copy > h1, .w-heroi__copy > .w-heroi__sub { text-align: center }
+  .w-heroi__copy > .web-eyebrow { justify-content: center }
+  .w-heroi__copy > .web-eyebrow::before { display: none }
+}
