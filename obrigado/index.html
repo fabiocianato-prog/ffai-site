@@ -192,6 +192,7 @@ html,body{margin:0}
           var d = JSON.parse(raw);
           var ud = {};
           if (d.phone) ud.phone_number = d.phone;
+          if (d.email) ud.email = d.email; // e-mail opcional do /diagnostico (Dr. 14/12: conversões otimizadas)
           if (d.first_name) ud.address = { first_name: d.first_name };
           if (Object.keys(ud).length) gtag('set', 'user_data', ud);
           sessionStorage.removeItem('ffai_ec');
