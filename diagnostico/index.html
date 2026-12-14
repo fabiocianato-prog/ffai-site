@@ -239,6 +239,7 @@ html,body{margin:0}
 </div>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#1C2A3F">👋 Como você se chama?<input autocomplete="name" class="dc1" data-campo="setNome" placeholder="Seu nome" style="font:inherit;font-weight:400;padding:14px 16px;border:1px solid rgba(28,42,63,.2);border-radius:12px;background:#fff;color:#1A2030;outline:none"/></label>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#1C2A3F">📱 Seu WhatsApp<input autocomplete="tel-national" class="dc2" data-campo="setZap" inputmode="tel" placeholder="(00) 00000-0000" style="font:inherit;font-weight:400;padding:14px 16px;border:1px solid rgba(28,42,63,.2);border-radius:12px;background:#fff;color:#1A2030;outline:none" type="tel"/></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#1C2A3F">📧 E-mail (opcional)<input autocomplete="email" data-campo="setEmail" inputmode="email" maxlength="254" placeholder="seu@email.com.br" style="font:inherit;font-weight:400;padding:14px 16px;border:1px solid rgba(28,42,63,.2);border-radius:12px;background:#fff;color:#1A2030;outline:none" type="email"/></label>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#1C2A3F">🩺 Sua especialidade
       <select data-campo="setEsp" style="font:inherit;font-weight:400;padding:14px 16px;border:1px solid rgba(28,42,63,.2);border-radius:12px;background:#fff;color:#1A2030;outline:none">
 <option value="">Selecione…</option><option>Odontologia</option><option>Cirurgia</option><option>Dermatologia e estética</option><option>Endocrinologia e emagrecimento</option><option>Ginecologia</option><option>Cardiologia</option><option>Ortopedia</option><option>Oftalmologia</option><option>Outra especialidade médica</option>
@@ -314,11 +315,13 @@ html,body{margin:0}
 <script>
 (function(){
   var WEBHOOK = 'https://qoaanghwludaicceugsa.supabase.co/functions/v1/lp-lead-intake';
+  // e-mail opcional (Dr. 14/12 13h19): vai DEPOIS da confirmação do lead, numa função própria da FF.AI; a lp-lead-intake não muda
+  var EMAIL_RPC = 'https://qoaanghwludaicceugsa.supabase.co/rest/v1/rpc/ffai_fn_diagnostico_email', CHAVE_PUB = 'sb_publishable_MPtr5RVu9DUPTAGGmsT9Dw_CA4IcVUd';
   var root = document.getElementById('form-enviar'); if (!root) return;
   var q = new URLSearchParams(location.search);
   function qs(k){ return q.get(k) || ''; }
   var renderedAt = Date.now();
-  var f = { nome: '', zap: '', esp: '', porte: null, dor: null, quando: null, aceite: false, outro: '', interesse: ({ crm: 0, '360': 1 })[qs('interesse')] };
+  var f = { nome: '', zap: '', esp: '', porte: null, dor: null, quando: null, aceite: false, outro: '', email: '', interesse: ({ crm: 0, '360': 1 })[qs('interesse')] };
   if (f.interesse === undefined) f.interesse = null;
   var PORTE = ['Só eu', '2 a 3 profissionais', '4 a 10 profissionais', '11 ou mais'];
   var DOR = ['Perco paciente no atendimento', 'Não tenho controle do funil', 'Equipe afogada no WhatsApp', 'Quero começar com IA e não sei por onde', 'Outro'];
@@ -383,6 +386,8 @@ html,body{margin:0}
   });
   zap.addEventListener('countrychange', function(){ f.zap = zap.value; hint.style.display = 'none'; pintar(); });
   campo('setEsp').addEventListener('change', function(e){ f.esp = e.target.value; pintar(); });
+  var emailCampo = campo('setEmail'); if (emailCampo) emailCampo.addEventListener('input', function(e){ f.email = e.target.value; });
+  function emailOk(){ var v = f.email.trim(); return !v || (v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)); }
   var outro = campo('setOutro'); if (outro) outro.addEventListener('input', function(e){ f.outro = e.target.value; });
   campo('toggleAceite').addEventListener('change', function(e){ f.aceite = e.target.checked; pintar(); });
   function erro(msg){ if (!erroBox) return; $('#form-erro').textContent = msg; if (msg) erroBox.removeAttribute('hidden'); else erroBox.setAttribute('hidden', ''); }
@@ -413,6 +418,7 @@ html,body{margin:0}
     else if (!numero()) msg = ehBR() ? 'Esse número parece incompleto. Confere o DDD + 9 dígitos?' : 'Esse número parece incompleto para o país escolhido.';
     else if (/^\+5555\d{9}$/.test(numero())) msg = 'O número ficou com o 55 duplicado. Digita só o DDD + 9 dígitos.';
     else if (iti && ehBR() && numero().length !== 14) msg = 'Confere o número: precisa ser DDD (2 dígitos) + 9XXXX-XXXX.';
+    else if (!emailOk()) msg = 'Confere o e-mail ou deixa o campo em branco.';
     else if (!f.esp) msg = 'Escolhe a sua especialidade.';
     else if (f.interesse === null) msg = 'Qual serviço mais te interessa: FF.AI CRM ou FF.AI 360?';
     else if (f.porte === null) msg = 'Quantos profissionais atendem na clínica?';
@@ -438,12 +444,17 @@ html,body{margin:0}
         }
         if (!j || j.ok !== true || j.lp !== 'ffai-diagnostico' || j.form !== 'completo' || (j.lead !== 'created' && j.lead !== 'existing') || j.dry_run === true) throw new Error('Confirmação de gravação ausente');
         enviouCompleto = true;
+        var email = f.email.trim().toLowerCase();
         var partes = payload.nome.split(' ').filter(function(p){ return !/^(dr|dra|drª|dr\.|dra\.)$/i.test(p); });
         var primeiro = partes[0] || payload.nome.split(' ')[0];
-        try { sessionStorage.setItem('ffai_ec', JSON.stringify({ phone: payload.whatsapp, first_name: primeiro.toLowerCase() })); } catch (x) {}
+        try { sessionStorage.setItem('ffai_ec', JSON.stringify({ phone: payload.whatsapp, first_name: primeiro.toLowerCase(), email: email || undefined })); } catch (x) {}
         var p = new URLSearchParams(); p.set('nome', primeiro);
         ['source', 'medium', 'campaign'].forEach(function(k){ if (payload.utm[k]) p.set('utm_' + k, payload.utm[k]); });
-        location.href = '/obrigado?' + p.toString();
+        var ir = function(){ location.href = '/obrigado?' + p.toString(); };
+        if (!email) { ir(); return; }
+        // grava o e-mail e segue: espera no máximo 2,5 s; qualquer falha não segura a página
+        var gravar; try { gravar = fetch(EMAIL_RPC, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CHAVE_PUB }, body: JSON.stringify({ p_whatsapp: payload.whatsapp, p_email: email }) }); } catch (x) { gravar = Promise.resolve(); }
+        Promise.race([gravar, new Promise(function(ok){ setTimeout(ok, 2500); })]).then(ir, ir);
       })
       .catch(function(){ enviando = false; $('#form-btn-label').textContent = 'Quero meu diagnóstico →'; erro('Não consegui enviar agora. Tenta de novo em alguns segundos.'); });
   });
