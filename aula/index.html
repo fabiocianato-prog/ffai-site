@@ -199,7 +199,7 @@
       <div class="w-dois">
         <div class="w-caixa w-caixa--neutra">
           <h3>A transmissão ao vivo</h3>
-          <p>Cerca de 35 minutos com o Dr. Fábio Faleiro, chat ao vivo com a equipe e o replay aberto por <span data-web="replay_horas">48</span> horas.</p>
+          <p>Cerca de 35 minutos com o Dr. Fábio Faleiro, chat ao vivo com a equipe e o replay aberto <span data-web="replay_prazo">por <span data-web="replay_horas">48</span> horas</span>.</p>
         </div>
         <div class="w-caixa w-caixa--neutra">
           <h3>O teste do atendimento da sua clínica</h3>
@@ -301,10 +301,10 @@
       <h2 id="s-faq">Antes de se inscrever</h2>
       <div class="w-faq">
         <details><summary>Como funciona o chat?</summary><p>O chat fica aberto durante a transmissão, para todo mundo ao mesmo tempo. Um assistente virtual da FF.AI, identificado como IA, responde as dúvidas, e uma pessoa da equipe entra quando a pergunta pede.</p></details>
-        <details><summary>Quanto custa?</summary><p data-modo="gratis" hidden>O webinário é gratuito. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p><p data-modo="pago" hidden>O ingresso é de <span data-web="ingresso_valor"></span>, pago uma vez, na página segura da InfinitePay. Ele inclui a transmissão e o replay por <span data-web="replay_horas">48</span> horas<span data-teste hidden>, além do teste do atendimento da sua clínica com o relatório de uma página</span>. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p></details>
+        <details><summary>Quanto custa?</summary><p data-modo="gratis" hidden>O webinário é gratuito. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p><p data-modo="pago" hidden>O ingresso é de <span data-web="ingresso_valor"></span>, pago uma vez, na página segura da InfinitePay. Ele inclui a transmissão e o replay <span data-web="replay_prazo">por <span data-web="replay_horas">48</span> horas</span><span data-teste hidden>, além do teste do atendimento da sua clínica com o relatório de uma página</span>. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p></details>
         <details data-teste hidden><summary>Como funciona o teste do atendimento da minha clínica?</summary><p>Na inscrição, você informa o nome e o WhatsApp da clínica e marca a autorização. A FF.AI escreve a esse número como um paciente faria, só por mensagem de texto, sem ligação e sem marcar consulta, em um dia e horário que não avisamos antes. Depois, você recebe um relatório de uma página com o que aconteceu. O relatório chega no e-mail da sua inscrição. O nome da clínica e a conversa não são publicados. Sem a autorização, o teste não é feito e o ingresso vale do mesmo jeito.</p></details>
         <details><summary>Quanto tempo dura?</summary><p>Cerca de 35 minutos, mais as perguntas no chat. A sala abre 10 minutos antes.</p></details>
-        <details><summary>E se eu não puder no horário?</summary><p data-modo="pago" hidden>O ingresso inclui o replay da transmissão: quem não consegue assistir no horário recebe o link, aberto por <span data-web="replay_horas">48</span> horas depois da transmissão.</p><p data-modo="gratis" hidden>Quem se inscreve e não consegue assistir recebe o link do replay da transmissão, que fica aberto por <span data-web="replay_horas">48</span> horas depois da transmissão. Depois disso, vale a próxima data.</p></details>
+        <details><summary>E se eu não puder no horário?</summary><p data-modo="pago" hidden>O ingresso inclui o replay da transmissão: quem não consegue assistir no horário recebe o link, aberto <span data-web="replay_prazo">por <span data-web="replay_horas">48</span> horas depois da transmissão</span>.</p><p data-modo="gratis" hidden>Quem se inscreve e não consegue assistir recebe o link do replay da transmissão, que fica aberto <span data-web="replay_prazo">por <span data-web="replay_horas">48</span> horas depois da transmissão</span>. Depois disso, vale a próxima data.</p></details>
         <details><summary>Preciso entender de tecnologia?</summary><p>Não. O webinário é sobre atendimento, agenda e venda.</p></details>
         <details><summary>Serve para odontologia?</summary><p>Sim. Os pontos de perda são os mesmos.</p></details>
         <details><summary>O que vocês fazem com os meus dados?</summary><p>Usamos para mandar o link da sala e os avisos do webinário. Você pode parar os avisos quando quiser. Detalhes na <a href="/privacidade">Política de Privacidade</a>.</p></details>
@@ -376,7 +376,7 @@
     progresso(p2.hasAttribute('hidden') ? 1 : 2); // a retomada por token pode ter aberto o passo 2 antes
     if (j && j.ok && j.sessao) {
       sessaoId = j.sessao.id; pintarSessao(j.sessao);
-      W.preencher(document, { replay_horas: String(j.sessao.replay_horas) });
+      W.preencher(document, { replay_horas: String(j.sessao.replay_horas), replay_prazo: j.sessao.replay_ate ? 'até ' + j.sessao.replay_ate : undefined });
     }
     W.evento('web_lp_view', 'web_lp_view_' + W.pv16 + '_' + (sessaoId || 'sem_sessao'), { sessao_id: sessaoId || undefined });
   });
