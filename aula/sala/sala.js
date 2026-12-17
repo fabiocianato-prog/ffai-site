@@ -227,7 +227,7 @@
   function aviso() {
     var d = E.dados, el = $('aviso');
     if (MODO === 'replay' && E.sessao && E.estado === 'replay') {
-      el.innerHTML = '<strong>Replay da transmissão</strong> · disponível até ' + esc(quando(E.sessao.replay_fecha_em));
+      el.innerHTML = '<strong>Replay</strong> · disponível por 5 dias após a transmissão';
       return;
     }
     var ref = E.sessao || (d && d.proxima);
@@ -250,7 +250,7 @@
       if (MODO === 'replay') {
         chip('Replay', false);
         camada('<div><h1>Ainda não há replay disponível</h1>' +
-          (prox ? '<p>A próxima transmissão é ' + esc(quando(prox.inicio_em)) + '.</p><p><a href="' + linkSala() + '">Ir para a sala</a></p>' : '<p>Assim que houver uma transmissão, o replay fica aberto por tempo limitado.</p>') + '</div>');
+          (prox ? '<p>A próxima transmissão é ' + esc(quando(prox.inicio_em)) + '.</p><p><a href="' + linkSala() + '">Ir para a sala</a></p>' : '<p>O replay fica disponível por 5 dias após a transmissão.</p>') + '</div>');
       } else {
         chip('Sala', false);
         camada('<div><h1>A próxima data ainda vai ser marcada</h1><p>Você recebe o aviso no WhatsApp assim que ela estiver definida.</p></div>');
@@ -262,7 +262,7 @@
       if (est === 'antes' || est === 'aberta') {
         chip(est === 'aberta' ? 'Sala aberta · começa às ' + hora(s.inicio_em) : 'Sala abre às ' + hora(s.abre_em), est === 'aberta');
         var ult = d.ultima, replayInfo = '';
-        if (est === 'antes' && ult && ult.estado === 'replay') replayInfo = '<p>Perdeu a última? <a href="' + linkReplay() + '">O replay está aberto até ' + esc(quando(ult.replay_fecha_em)) + '</a>.</p>';
+        if (est === 'antes' && ult && ult.estado === 'replay') replayInfo = '<p>Perdeu a última? <a href="' + linkReplay() + '">Assista ao replay</a>. O replay fica disponível por 5 dias após a transmissão.</p>';
         else if (est === 'antes' && ult && ult.estado === 'encerrada') replayInfo = '<p>O replay da última transmissão abre ' + esc(quando(ult.replay_abre_em)) + '.</p>';
         camada('<div><p class="web-eyebrow" style="justify-content:center">Do WhatsApp à agenda</p>' +
           '<h1>' + esc(cap(quando(s.inicio_em))) + '</h1>' +
@@ -285,12 +285,12 @@
         chip('Perguntas até ' + hora(s.fim_sala_em), true);
         fecharPlayer();
         camada('<div><h1>A transmissão terminou</h1><p>O chat segue aberto até ' + esc(hora(s.fim_sala_em)) + ' para as suas perguntas.</p>' +
-          '<p>O replay abre ' + esc(quando(s.replay_abre_em)) + ' e fica disponível até ' + esc(quando(s.replay_fecha_em)) + '.</p></div>');
+          '<p>O replay abre ' + esc(quando(s.replay_abre_em)) + ' e fica disponível por 5 dias após a transmissão.</p></div>');
       } else {
         chip('Transmissão encerrada', false);
         fecharPlayer();
         camada('<div><h1>A transmissão desta semana terminou</h1>' +
-          '<p>O replay abre ' + esc(quando(s.replay_abre_em)) + ' e fica disponível até ' + esc(quando(s.replay_fecha_em)) + '.</p>' +
+          '<p>O replay abre ' + esc(quando(s.replay_abre_em)) + ' e fica disponível por 5 dias após a transmissão.</p>' +
           '<p><a href="' + linkReplay() + '">Abrir o replay</a></p></div>');
       }
       atualizarChat();
@@ -304,15 +304,15 @@
         }
       } else if (est === 'encerrada') {
         chip('Replay em breve', false);
-        camada('<div><h1>O replay abre ' + esc(quando(s.replay_abre_em)) + '</h1><p>Ele fica disponível até ' + esc(quando(s.replay_fecha_em)) + '.</p></div>');
+        camada('<div><h1>O replay abre ' + esc(quando(s.replay_abre_em)) + '</h1><p>O replay fica disponível por 5 dias após a transmissão.</p></div>');
       } else {
         chip('Replay encerrado', false);
         fecharPlayer();
         var px = d.proxima;
-        camada('<div><h1>O replay deste webinário já fechou</h1><p>Ele ficou disponível até ' + esc(quando(s.replay_fecha_em)) + '.</p>' +
+        camada('<div><h1>O replay deste webinário já fechou</h1><p>O replay ficou disponível por 5 dias após a transmissão.</p>' +
           (px ? '<p>A próxima transmissão é ' + esc(quando(px.inicio_em)) + '.</p><p><a href="' + linkSala() + '">Guardar o link da sala</a></p>' : '') + '</div>');
       }
-      $('replay-prazo').textContent = est === 'replay' ? 'Disponível até ' + quando(s.replay_fecha_em) + '. Depois disso o replay fecha.' : '';
+      $('replay-prazo').textContent = est === 'replay' ? 'O replay fica disponível por 5 dias após a transmissão. Depois disso, ele fecha.' : '';
     }
     atualizarControles();
   }
