@@ -208,3 +208,22 @@ html[data-versao="p3"] .w-h1v--p3, html[data-versao="p4"] .w-h1v--p4 { display: 
   .w-heroi__copy > .web-eyebrow { justify-content: center }
   .w-heroi__copy > .web-eyebrow::before { display: none }
 }
+
+/* caixa do título das páginas internas (Dr. 17/12 18h12: "caixa de texto centralizado, mais organizado").
+   1) O contorno preto torto era o anel de foco do navegador no título: a página põe o foco no h1 (tabindex -1)
+      para o leitor de tela anunciar a troca de tela; título não é controle, então o anel sai. Controles seguem com foco visível.
+   2) O título entra num painel branco centralizado, com filete dourado (guia web FF.AI: cartão 18px, sombra clara). */
+[tabindex="-1"]:focus { outline: none }
+.w-miolo > section > h1, .w-miolo .w-ok { background: var(--web-paper); border: 1px solid var(--web-line); border-radius: 18px; box-shadow: 0 22px 50px -34px rgba(28, 42, 63, .42); text-align: center; padding: 24px clamp(16px, 4vw, 28px) 22px }
+.w-miolo > section > h1 { font-size: clamp(24px, 6vw, 32px); line-height: 1.16 }
+.w-miolo > section > h1::before { content: ""; display: block; width: 36px; height: 3px; border-radius: 2px; background: var(--web-gold); margin: 0 auto 14px }
+.w-miolo .w-ok { gap: 14px }
+.w-miolo .w-ok > div { display: grid; gap: 12px }
+.w-miolo .w-ok h1 { font-size: clamp(24px, 6vw, 32px); line-height: 1.16 }
+.w-miolo .w-ok .w-texto { text-wrap: pretty }
+/* resumo (ingresso e ligação): rótulo em cima, valor embaixo, filete entre as linhas; não quebra torto no celular */
+.w-miolo .w-resumo { gap: 0; padding: 6px 18px; box-shadow: none; border-radius: 16px }
+.w-miolo .w-resumo > div { display: grid; gap: 2px; padding: 12px 0 }
+.w-miolo .w-resumo > div + div { border-top: 1px solid var(--web-line) }
+.w-miolo .w-resumo .w-olho { min-width: 0; font-size: 11.5px }
+.w-miolo .w-resumo b { font-size: 16px; line-height: 1.35 }

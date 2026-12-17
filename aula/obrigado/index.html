@@ -40,7 +40,7 @@
     </div>
 
     <p class="w-texto">Transmissão ao vivo <span data-web="selo_quando">terça às 20h</span> · chat ao vivo com a equipe. No chat, um assistente virtual da FF.AI, identificado como IA, responde primeiro, e uma pessoa da equipe entra quando a pergunta pede.</p>
-    <p class="w-texto" id="w-replay-pago" hidden>O ingresso inclui o replay da transmissão: se não conseguir assistir no horário, o link fica aberto <span data-web="replay_prazo">até a segunda-feira seguinte, às 21h45</span>.</p>
+    <p class="w-texto" id="w-replay-pago" hidden>O ingresso inclui o replay da transmissão: se não conseguir assistir no horário, o replay fica disponível por 5 dias após a transmissão.</p>
 
     <div class="w-botoes">
       <a class="web-btn web-btn--dark" id="w-google" href="#" target="_blank" rel="noopener">Salvar no Google Agenda</a>
@@ -228,7 +228,7 @@
       W.mostrar($('w-zap-bloco'), true);
     }
     if (j.video_boas_vindas_url) { $('w-video').src = j.video_boas_vindas_url; W.mostrar($('w-video-bloco'), true); }
-    if (j.ingresso && j.ingresso.ativo && j.ingresso.pago) { W.preencher(document, { replay_prazo: s.replay_ate ? 'até ' + s.replay_ate : undefined }); W.mostrar($('w-replay-pago'), true); }
+    if (j.ingresso && j.ingresso.ativo && j.ingresso.pago) W.mostrar($('w-replay-pago'), true); // prazo fixo no texto: 5 dias após a transmissão (Dr. 17/12)
     if (j.ingresso && j.ingresso.pago) notaFiscal();
     if (!j.completa) W.mostrar($('w-incompleta'), true);
     W.dadosUsuarioHash(j.ec); // conversões otimizadas do Google (só hash)
