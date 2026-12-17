@@ -84,5 +84,5 @@ a { color: var(--web-gold-light) }
 .lateral-replay h2 { margin: 0 0 8px; font-size: 17px; color: var(--web-navy-800) }
 .lateral-replay p { margin: 8px 0; font-size: 14px }
 
-.rodape-sala { padding: 18px var(--web-gutter) 28px; font-size: 12px; color: var(--web-slate-500); text-align: center }
+.rodape-sala { padding: 18px var(--web-gutter) 28px; font-size: 12px; color: var(--web-slate-400); text-align: center }
 .rodape-sala a { color: var(--web-mist) }
