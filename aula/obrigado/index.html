@@ -58,6 +58,71 @@
       <div class="w-video"><video id="w-video" controls playsinline preload="none"></video></div>
     </div>
 
+    <!-- nota fiscal do ingresso: só para quem pagou; opcional, nunca trava o acesso (web_fn_nota_tomador da D) -->
+    <div id="w-nota-bloco" class="w-bloco web-card" hidden>
+      <h2 id="nota" tabindex="-1">Nota fiscal do ingresso</h2>
+      <p class="w-texto">Em qual nome sai a nota? Se preferir, preencha depois, pelo mesmo link. O seu lugar já está reservado.</p>
+      <form id="w-nota" novalidate style="display:grid;gap:14px">
+        <div class="w-opcoes w-opcoes--1" role="radiogroup" aria-label="Em qual nome sai a nota">
+          <label><input type="radio" name="nf-tipo" value="cnpj" /><span class="web-opt">No CNPJ da clínica</span></label>
+          <label><input type="radio" name="nf-tipo" value="cpf" /><span class="web-opt">No meu CPF</span></label>
+          <label><input type="radio" name="nf-tipo" value="exterior" /><span class="web-opt">Moro fora do Brasil</span></label>
+        </div>
+        <div id="nf-cnpj" hidden style="display:grid;gap:14px">
+          <label class="w-campo">CNPJ
+            <input class="web-field" id="nf-cnpj-doc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="00.000.000/0000-00" />
+          </label>
+          <label class="w-campo">Razão social
+            <input class="web-field" id="nf-cnpj-nome" autocomplete="organization" maxlength="150" />
+          </label>
+          <label class="w-campo">Inscrição municipal <small>opcional</small>
+            <input class="web-field" id="nf-cnpj-im" autocomplete="off" maxlength="30" />
+          </label>
+        </div>
+        <div id="nf-cpf" hidden style="display:grid;gap:14px">
+          <label class="w-campo">CPF
+            <input class="web-field" id="nf-cpf-doc" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" />
+          </label>
+          <label class="w-campo">Nome completo
+            <input class="web-field" id="nf-cpf-nome" autocomplete="name" maxlength="150" />
+          </label>
+          <label class="w-campo">CEP
+            <input class="web-field" id="nf-cpf-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" />
+          </label>
+          <label class="w-campo">Número
+            <input class="web-field" id="nf-cpf-num" autocomplete="off" maxlength="20" />
+          </label>
+          <label class="w-campo">Complemento <small>opcional</small>
+            <input class="web-field" id="nf-cpf-compl" autocomplete="address-line2" maxlength="60" />
+          </label>
+        </div>
+        <div id="nf-ext" hidden style="display:grid;gap:14px">
+          <label class="w-campo">Nome ou empresa
+            <input class="web-field" id="nf-ext-nome" autocomplete="name" maxlength="150" />
+          </label>
+          <label class="w-campo">País
+            <input class="web-field" id="nf-ext-pais" autocomplete="country-name" maxlength="60" />
+          </label>
+          <label class="w-campo">NIF <small>documento fiscal do seu país</small>
+            <input class="web-field" id="nf-ext-nif" autocomplete="off" maxlength="40" />
+          </label>
+          <label class="w-campo">Sem NIF? Informe o motivo
+            <select class="web-field" id="nf-ext-motivo">
+              <option value="">Tenho o NIF</option>
+              <option value="dispensado">Sou dispensado de NIF</option>
+              <option value="nao_exigido">O meu país não exige NIF</option>
+            </select>
+          </label>
+        </div>
+        <label class="w-campo" id="nf-email-campo" hidden>E-mail para a nota <small>opcional</small>
+          <input class="web-field" id="nf-email" type="email" inputmode="email" autocomplete="email" maxlength="160" />
+        </label>
+        <p class="w-erro" id="w-nota-erro" role="alert" hidden></p>
+        <div class="w-botoes" id="nf-botao" hidden><button class="web-btn web-btn--dark" type="submit" id="w-nota-salvar">Salvar dados da nota</button></div>
+      </form>
+      <p class="w-texto" id="w-nota-ok" role="status" hidden><strong>Dados da nota recebidos.</strong> Se precisar corrigir, é só salvar de novo.</p>
+    </div>
+
     <div id="w-incompleta" hidden class="web-card">
       <h2>Faltaram as perguntas sobre a clínica</h2>
       <p class="w-texto">O lugar já está reservado. Se responder as sete perguntas, o webinário usa os seus números nos exemplos.</p>
@@ -164,11 +229,86 @@
     }
     if (j.video_boas_vindas_url) { $('w-video').src = j.video_boas_vindas_url; W.mostrar($('w-video-bloco'), true); }
     if (j.ingresso && j.ingresso.ativo && j.ingresso.pago) { W.preencher(document, { replay_prazo: s.replay_ate ? 'até ' + s.replay_ate : undefined }); W.mostrar($('w-replay-pago'), true); }
+    if (j.ingresso && j.ingresso.pago) notaFiscal();
     if (!j.completa) W.mostrar($('w-incompleta'), true);
     W.dadosUsuarioHash(j.ec); // conversões otimizadas do Google (só hash)
     W.disparar(j.eventos, { sessao_id: s.id }); // Purchase do ingresso pago, com o event_id do servidor
     W.mostrar($('w-carregando'), false); W.mostrar($('w-ok'), true);
-    $('w-titulo').focus({ preventScroll: true });
+    if (location.hash === '#nota' && j.ingresso && j.ingresso.pago) $('nota').focus(); // link do e-mail "Pagamento confirmado"
+    else $('w-titulo').focus({ preventScroll: true });
+  }
+
+  // ---------- nota fiscal (opcional; o acesso à sala nunca depende dela)
+  function cpfOk(c) {
+    if (!/^\d{11}$/.test(c) || /^(\d)\1{10}$/.test(c)) return false;
+    var dv = function (n) { var s = 0; for (var k = 0; k < n; k++) s += Number(c[k]) * (n + 1 - k); var r = (s * 10) % 11; return r === 10 ? 0 : r; };
+    return dv(9) === Number(c[9]) && dv(10) === Number(c[10]);
+  }
+  function cnpjOk(c) { // aceita o CNPJ com letras da Receita (valor de cada caractere = código - 48)
+    if (!/^[0-9A-Z]{12}\d{2}$/.test(c) || /^(.)\1{13}$/.test(c)) return false;
+    var dv = function (n) { var p = n === 12 ? [5,4,3,2,9,8,7,6,5,4,3,2] : [6,5,4,3,2,9,8,7,6,5,4,3,2], s = 0;
+      for (var k = 0; k < n; k++) s += (c.charCodeAt(k) - 48) * p[k]; var r = s % 11; return r < 2 ? 0 : 11 - r; };
+    return dv(12) === Number(c[12]) && dv(13) === Number(c[13]);
+  }
+  var NF_ERROS = {
+    token: 'Não encontrei a inscrição deste link.', token_invalido: 'Não encontrei a inscrição deste link.',
+    nao_pago: 'A nota fica disponível depois que o pagamento for aprovado.',
+    nota_ja_emitida: 'A nota deste ingresso já foi emitida. Para mudar os dados, fale com a equipe.',
+    cpf_invalido: 'Confira o CPF: os números não conferem.', cnpj_invalido: 'Confira o CNPJ: os caracteres não conferem.',
+    nome_obrigatorio: 'Preencha o nome completo.', razao_social_obrigatoria: 'Preencha a razão social.',
+    endereco_obrigatorio: 'Preencha o CEP com 8 números e o número do endereço.', cep_invalido: 'Confira o CEP: são 8 números.',
+    nome_e_pais_obrigatorios: 'Preencha o nome e o país.', nif_ou_motivo: 'Informe o NIF ou o motivo de não ter.',
+    email_invalido: 'Confira o e-mail.', tipo_invalido: 'Escolha em qual nome sai a nota.'
+  };
+  var nfPronto = false;
+  function notaFiscal() {
+    W.mostrar($('w-nota-bloco'), true);
+    if (nfPronto) return; nfPronto = true;
+    var form = $('w-nota'), grupos = { cnpj: $('nf-cnpj'), cpf: $('nf-cpf'), exterior: $('nf-ext') };
+    var tipo = function () { var r = form.querySelector('input[name="nf-tipo"]:checked'); return r ? r.value : ''; };
+    var v = function (id) { return $(id).value.trim(); };
+    function erro(msg, campo) {
+      form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      $('w-nota-erro').textContent = msg || ''; W.mostrar($('w-nota-erro'), !!msg);
+      if (campo) { $(campo).setAttribute('aria-invalid', 'true'); $(campo).focus(); }
+    }
+    form.addEventListener('change', function (ev) {
+      if (ev.target.name !== 'nf-tipo') return;
+      Object.keys(grupos).forEach(function (k) { W.mostrar(grupos[k], k === tipo()); });
+      W.mostrar($('nf-email-campo'), true); W.mostrar($('nf-botao'), true);
+      W.mostrar($('w-nota-ok'), false); erro('');
+    });
+    $('nf-cnpj-doc').addEventListener('input', function () { this.value = this.value.toUpperCase(); });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var t0 = tipo(), corpo = { acao: 'nota', t: t, tipo: t0, email: v('nf-email'), origem: location.hash === '#nota' ? 'email' : 'obrigado' };
+      if (!t0) return erro(NF_ERROS.tipo_invalido);
+      if (t0 === 'cnpj') {
+        var cj = v('nf-cnpj-doc').toUpperCase().replace(/[^0-9A-Z]/g, '');
+        if (!cnpjOk(cj)) return erro(NF_ERROS.cnpj_invalido, 'nf-cnpj-doc');
+        if (!v('nf-cnpj-nome')) return erro(NF_ERROS.razao_social_obrigatoria, 'nf-cnpj-nome');
+        corpo.documento = cj; corpo.nome = v('nf-cnpj-nome'); corpo.inscricao_municipal = v('nf-cnpj-im');
+      } else if (t0 === 'cpf') {
+        var cp = v('nf-cpf-doc').replace(/\D/g, ''), cep = v('nf-cpf-cep').replace(/\D/g, '');
+        if (!cpfOk(cp)) return erro(NF_ERROS.cpf_invalido, 'nf-cpf-doc');
+        if (!v('nf-cpf-nome')) return erro(NF_ERROS.nome_obrigatorio, 'nf-cpf-nome');
+        if (cep.length !== 8) return erro(NF_ERROS.cep_invalido, 'nf-cpf-cep');
+        if (!v('nf-cpf-num')) return erro(NF_ERROS.endereco_obrigatorio, 'nf-cpf-num');
+        corpo.documento = cp; corpo.nome = v('nf-cpf-nome'); corpo.cep = cep; corpo.numero = v('nf-cpf-num'); corpo.complemento = v('nf-cpf-compl');
+      } else {
+        if (!v('nf-ext-nome')) return erro(NF_ERROS.nome_e_pais_obrigatorios, 'nf-ext-nome');
+        if (!v('nf-ext-pais')) return erro(NF_ERROS.nome_e_pais_obrigatorios, 'nf-ext-pais');
+        if (!v('nf-ext-nif') && !$('nf-ext-motivo').value) return erro(NF_ERROS.nif_ou_motivo, 'nf-ext-nif');
+        corpo.nome = v('nf-ext-nome'); corpo.pais = v('nf-ext-pais'); corpo.nif = v('nf-ext-nif'); corpo.motivo_sem_nif = $('nf-ext-motivo').value;
+      }
+      if (corpo.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(corpo.email)) return erro(NF_ERROS.email_invalido, 'nf-email');
+      erro(''); var b = $('w-nota-salvar'); b.disabled = true; b.textContent = 'Salvando…';
+      W.api(corpo).then(function (r) {
+        b.disabled = false; b.textContent = 'Salvar dados da nota';
+        if (r && r.ok) { W.mostrar($('w-nota-ok'), true); $('w-nota-ok').focus && $('w-nota-ok').setAttribute('tabindex', '-1'); $('w-nota-ok').focus(); return; }
+        erro(NF_ERROS[r && r.error] || 'Não consegui salvar agora. Tente de novo em instantes.');
+      });
+    });
   }
 })();
 </script>
