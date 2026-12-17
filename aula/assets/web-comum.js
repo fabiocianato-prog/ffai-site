@@ -176,12 +176,12 @@
   };
   W.token = function () { return TOKEN; };
 
-  // ---------- sessão de reserva quando a edge não responde (mesma regra da seção 4.2: quinta 20h, 2h de folga)
+  // ---------- sessão de reserva quando a edge não responde (Dr. 16/12: terça 20h, 2h de folga)
   W.sessaoLocal = function () {
     var agora = Date.now(), off = -3 * 3600000;
     for (var add = 0; add <= 14; add++) {
       var b = new Date(agora + off); b.setUTCDate(b.getUTCDate() + add);
-      if (b.getUTCDay() !== 4) continue;
+      if (b.getUTCDay() !== 2) continue;
       var ini = Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), 20, 0) - off;
       if (ini - agora >= 2 * 3600000) return W.rotulo(ini);
     }
@@ -203,8 +203,8 @@
       if (v !== undefined && v !== null && v !== '') el.textContent = v;
     });
   };
-  // "quinta às 20h" (selo do convite, padrão da A: Transmissão quinta às 20h · chat ao vivo com a equipe)
-  W.selo = function (s) { return s ? String(s.dia_semana).replace('-feira', '') + ' às ' + s.hora : 'quinta às 20h'; };
+  // "terça às 20h" (selo do convite: Transmissão terça às 20h · chat ao vivo com a equipe; o dia vem da sessão)
+  W.selo = function (s) { return s ? String(s.dia_semana).replace('-feira', '') + ' às ' + s.hora : 'terça às 20h'; };
   W.reais = function (c) { return (Number(c) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
   /** ingresso ligado ou não (web_config): mostra só o texto do modo certo. Antes da resposta, nenhum dos dois aparece. */
   W.aplicarModo = function (ingresso) {
