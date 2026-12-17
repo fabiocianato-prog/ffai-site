@@ -24,6 +24,12 @@ a { color: var(--web-gold-light) }
 .palco-camada[hidden] { display: none }
 .palco-camada h1, .palco-camada h2 { color: #fff; margin: 0 0 8px; font-size: clamp(22px, 2.6vw, 32px); letter-spacing: -.02em; line-height: 1.15 }
 .palco-camada p { margin: 6px 0; max-width: 560px }
+/* No celular, o aviso do palco (contagem, fim, replay) pode ter mais linhas do que cabe em 16:9:
+   enquanto o aviso está na tela, o palco cresce para caber o texto inteiro. Com o vídeo tocando, segue 16:9. */
+@media (max-width: 640px) {
+  .palco:not(:fullscreen):has(> .palco-camada:not([hidden])) { aspect-ratio: auto; min-height: 56vw }
+  .palco:not(:fullscreen):has(> .palco-camada:not([hidden])) > .palco-camada { position: relative; inset: auto; min-height: 56vw; padding: 22px 18px }
+}
 .contagem { font-variant-numeric: tabular-nums; font-size: clamp(34px, 6vw, 64px); font-weight: 800; color: #fff; letter-spacing: -.02em; margin: 14px 0 6px }
 .contagem small { display: block; font-size: 13px; font-weight: 600; color: var(--web-mist); letter-spacing: .04em }
 .btn-assistir { margin-top: 14px }
