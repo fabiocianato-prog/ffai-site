@@ -108,6 +108,8 @@
         if (m && window.fbq) {
           if (m[1]) window.fbq('trackSingle', W.PIXEL_ID, m[0], params, { eventID: eventId });
           else window.fbq('trackSingleCustom', W.PIXEL_ID, m[0], params, { eventID: eventId });
+          // E, 21/12 09h07: inscrição aceita também é CompleteRegistration (objetivo da campanha), mesmo eventID do servidor
+          if (nome === 'web_inscricao') window.fbq('trackSingle', W.PIXEL_ID, 'CompleteRegistration', params, { eventID: eventId });
         }
         if (window.gtag) window.gtag('event', nome, Object.assign({ event_id: eventId }, params));
       } catch (x) {}
