@@ -297,6 +297,22 @@
   (function () {
     var vid = document.getElementById('w-vsl-video');
     if (vid) vid.addEventListener('play', function () { if (window.WEB && WEB.evento) WEB.evento('web_vsl_play', 'web_vsl_play_' + WEB.pv16); }, { once: true });
+    // progresso (coordenação 21/12 09h15): 25, 50, 75 e fim pela fração; 151 s = o ponto exato que o Dr. quer medir.
+    // Conta só o tempo realmente tocado (pular para a frente não vale), uma vez por carregamento.
+    if (!vid) return;
+    var feitos = {}, visto = 0, ultimo = 0;
+    function marca(nome, extra) { if (feitos[nome] || !window.WEB || !WEB.evento) return; feitos[nome] = true; WEB.evento(nome, nome + '_' + WEB.pv16, extra); }
+    vid.addEventListener('timeupdate', function () {
+      var dt = vid.currentTime - ultimo; ultimo = vid.currentTime;
+      if (vid.seeking || !vid.duration || dt <= 0 || dt > 2) return;
+      visto += dt;
+      var t = visto, f = t / vid.duration;
+      if (f >= 0.25) marca('web_vsl_25', { percentual: 25 });
+      if (f >= 0.5) marca('web_vsl_50', { percentual: 50 });
+      if (t >= 151) marca('web_vsl_2m31', { segundo: 151 });
+      if (f >= 0.75) marca('web_vsl_75', { percentual: 75 });
+    });
+    vid.addEventListener('ended', function () { marca('web_vsl_fim', { percentual: 100 }); });
   })();
   </script>
   <section class="w-sec" aria-labelledby="s-faq">
