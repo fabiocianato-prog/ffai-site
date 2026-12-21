@@ -37,9 +37,6 @@ dois anos: a empresa não vende o que não usa.
 - FF.AI Atendimento (https://ffai.ia.br/atendimento): rede de agentes de IA
   que recebe, qualifica, agenda, cobra e reativa pacientes no WhatsApp,
   conectada ao CRM e ao prontuário da clínica.
-- FF.AI Presença (https://ffai.ia.br/conteudo): produção de conteúdo de
-  Instagram 100% por IA com clone digital do médico (avatar e voz), com
-  filtro de conformidade CFM. O médico só aprova.
 - FF.AI 360 (https://ffai.ia.br/consultoria-comercial-para-clinicas): consultoria
   comercial para clínicas médicas e odontológicas, conduzida pelo fundador, que é
   médico, somada ao FF.AI CRM e ao FF.AI Atendimento. Ciclos de 6 meses,

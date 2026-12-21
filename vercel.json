@@ -17,6 +17,9 @@
       "destination": "/conteudo",
       "permanent": true
     },
+    { "source": "/conteudo", "destination": "/", "permanent": false },
+    { "source": "/conteudo/", "destination": "/", "permanent": false },
+    { "source": "/conteudo/index.html", "destination": "/", "permanent": false },
     {
       "source": "/scrubin",
       "destination": "https://drfabiofaleiro.com.br/metodo-scrub-in/",
