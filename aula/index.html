@@ -449,6 +449,7 @@
 
   function erro(el, msg, campo) {
     el.textContent = msg; W.mostrar(el, !!msg);
+    if (msg) W.medirForm('web_form_erro', { passo: el === e1 ? 1 : 2, campo: campo ? (campo.name || campo.id || 'outro') : 'geral' });
     form.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
     if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
   }
@@ -534,6 +535,7 @@
   }
   form.addEventListener('submit', function (ev) {
     ev.preventDefault(); if (enviando) return;
+    W.medirForm('web_continuar_clique', { passo: p1.hasAttribute('hidden') ? 2 : 1 });
     if (!p1.hasAttribute('hidden')) enviar1(); else enviar2();
   });
   document.querySelectorAll('.w-opcoes input').forEach(function (r) { r.addEventListener('change', function () { erro(e2, ''); }); });

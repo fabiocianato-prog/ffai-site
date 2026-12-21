@@ -40,7 +40,21 @@
       try { history.replaceState(null, '', location.pathname + '?' + qv.toString() + location.hash); } catch (x) {}
     }
     document.documentElement.setAttribute('data-versao', W.VERSAO);
+    // formulário no topo do celular (coordenação 21/12, PREPARADO E DESLIGADO): só muda a ordem dos blocos no celular,
+    // nenhum texto, preço, título ou medição. Liga para todos: FORM_TOPO_LIGADO = true. Prévia só para quem abre ?previa=form-topo.
+    W.FORM_TOPO_LIGADO = false;
+    if (W.FORM_TOPO_LIGADO || q.get('previa') === 'form-topo') document.documentElement.setAttribute('data-form', 'topo');
   }
+  // medição do formulário no GA4 (coordenação 21/12, PREPARADO E DESLIGADO): clique em Continuar e erro de validação, com o campo.
+  // Só GA4, sem Meta e sem dado pessoal. Liga: MEDIR_FORM_LIGADO = true.
+  W.MEDIR_FORM_LIGADO = false;
+  W.medirForm = function (nome, params) {
+    if (!W.MEDIR_FORM_LIGADO) return;
+    params = Object.assign({ versao_pagina: W.VERSAO || undefined, form_layout: document.documentElement.getAttribute('data-form') || 'padrao' }, params || {});
+    (window.__webEventos = window.__webEventos || []).push({ evento: nome, params: params, em: new Date().toISOString() });
+    if (!PROD) { try { console.info('[web medir]', nome, JSON.stringify(params)); } catch (x) {} return; }
+    try { if (window.gtag) window.gtag('event', nome, params); } catch (x) {}
+  };
   // pv16: 16 hexadecimais por carregamento, para os eventos de antes do token (web_lp_view, web_inscricao_inicio)
   var rnd = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(rnd);
   W.pv16 = Array.prototype.map.call(rnd, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');

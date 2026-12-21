@@ -227,3 +227,17 @@ html[data-versao="p3"] .w-h1v--p3, html[data-versao="p4"] .w-h1v--p4 { display: 
 .w-miolo .w-resumo > div + div { border-top: 1px solid var(--web-line) }
 .w-miolo .w-resumo .w-olho { min-width: 0; font-size: 11.5px }
 .w-miolo .w-resumo b { font-size: 16px; line-height: 1.35 }
+
+/* formulário no topo do celular (coordenação 21/12, PREPARADO E DESLIGADO; liga em web-comum.js, FORM_TOPO_LIGADO).
+   Só ordem: faixa, título, subtítulo, selos (com o preço), formulário, vídeo, autor. Computador não muda. */
+@media (max-width: 719px) {
+  html[data-form="topo"] .w-heroi__grid { gap: 0 }
+  html[data-form="topo"] .w-heroi__copy { display: contents }
+  html[data-form="topo"] .w-heroi__copy > .web-eyebrow { order: 1 }
+  html[data-form="topo"] .w-heroi__copy > h1 { order: 2 }
+  html[data-form="topo"] .w-heroi__copy > .w-heroi__sub { order: 3 }
+  html[data-form="topo"] .w-heroi__copy > .w-selos { order: 4 }
+  html[data-form="topo"] #inscricao { order: 5; margin: 18px 0 8px }
+  html[data-form="topo"] .w-heroi__copy > .w-vsl { order: 6; margin-top: 22px }
+  html[data-form="topo"] .w-heroi__copy > .w-autor { order: 7; margin-top: 16px }
+}
