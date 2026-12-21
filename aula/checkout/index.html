@@ -34,6 +34,7 @@
   <!-- ingresso LIGADO pelo Dr. na web_config -->
   <section id="w-pagar" hidden aria-labelledby="w-pagar-t">
     <h1 id="w-pagar-t" tabindex="-1">Falta o ingresso para garantir o seu lugar.</h1>
+    <p class="w-texto" id="w-esgotado" hidden><b>As vagas gratuitas desta rodada já foram preenchidas.</b> A partir de agora, o lugar no webinário é confirmado com o ingresso.</p>
     <div class="w-resumo web-card" aria-label="Resumo do ingresso">
       <div><span class="w-olho">Webinário</span><b>Do WhatsApp à agenda</b></div>
       <div><span class="w-olho">Data</span><b data-web="quando"></b></div>
@@ -77,10 +78,11 @@
       return so('w-gratis');
     }
     if (!t) return so('w-sem');
-    if (j.ingresso.pago) { location.replace('/aula/obrigado?t=' + t); return; }
+    if (j.ingresso.pago || j.cortesia) { location.replace('/aula/obrigado?t=' + t); return; } // vaga gratuita também vale
     if (j.sessao_passou) { location.replace('/aula?t=' + t); return; } // aula daquele token já passou: próxima data primeiro
     var s = j.sessao;
     W.preencher(document, { quando: s.dia_semana + ', ' + s.data + ', às ' + s.hora, valor: reais(j.ingresso.valor_centavos), selo_quando: W.selo(s) });
+    W.mostrar($('w-esgotado'), j.cortesia_esgotada === true); // v10: as 50 gratuitas acabaram
     so('w-pagar');
     var enviando = false;
     $('w-btn').addEventListener('click', function () {
