@@ -40,7 +40,21 @@
       try { history.replaceState(null, '', location.pathname + '?' + qv.toString() + location.hash); } catch (x) {}
     }
     document.documentElement.setAttribute('data-versao', W.VERSAO);
+    // prévia da cortesia (Dr. 21/12 08h54: gratuito para as 50 primeiras inscrições): ?previa=cortesia[&restam=N] mostra o modo
+    // cortesia sem depender da edge e DESLIGA o envio do formulário (prévia nunca cria inscrição).
+    W.PREVIA_CORTESIA = q.get('previa') === 'cortesia';
+    W.PREVIA_RESTAM = Math.max(0, Math.min(50, parseInt(q.get('restam') || '50', 10) || 0));
   }
+  // medição do formulário no GA4 (coordenação 21/12, PREPARADO E DESLIGADO): clique em Continuar e erro de validação, com o campo.
+  // Só GA4, sem Meta e sem dado pessoal. Liga: MEDIR_FORM_LIGADO = true.
+  W.MEDIR_FORM_LIGADO = true; // ligado por ordem da coordenação (21/12 08h56)
+  W.medirForm = function (nome, params) {
+    if (!W.MEDIR_FORM_LIGADO || W.PREVIA_CORTESIA) return; // prévia não mede
+    params = Object.assign({ versao_pagina: W.VERSAO || undefined, form_layout: document.documentElement.getAttribute('data-form') || 'padrao' }, params || {});
+    (window.__webEventos = window.__webEventos || []).push({ evento: nome, params: params, em: new Date().toISOString() });
+    if (!PROD) { try { console.info('[web medir]', nome, JSON.stringify(params)); } catch (x) {} return; }
+    try { if (window.gtag) window.gtag('event', nome, params); } catch (x) {}
+  };
   // pv16: 16 hexadecimais por carregamento, para os eventos de antes do token (web_lp_view, web_inscricao_inicio)
   var rnd = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(rnd);
   W.pv16 = Array.prototype.map.call(rnd, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
@@ -207,11 +221,21 @@
   W.selo = function (s) { return s ? String(s.dia_semana).replace('-feira', '') + ' às ' + s.hora : 'terça às 20h'; };
   W.reais = function (c) { return (Number(c) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
   /** ingresso ligado ou não (web_config): mostra só o texto do modo certo. Antes da resposta, nenhum dos dois aparece. */
-  W.aplicarModo = function (ingresso) {
-    var pago = !!(ingresso && ingresso.ativo && ingresso.valor_centavos);
-    W.PAGO = pago;
-    document.querySelectorAll('[data-modo]').forEach(function (el) { W.mostrar(el, el.getAttribute('data-modo') === (pago ? 'pago' : 'gratis')); });
-    if (pago) W.preencher(document, { ingresso_valor: W.reais(ingresso.valor_centavos) });
+  // cortesia (Dr. 21/12 08h54): com vaga gratuita contada no banco, o fluxo é o gratuito (sem checkout) e os textos do modo
+  // "cortesia" aparecem; data-modo aceita mais de um modo separado por espaço ("gratis cortesia"). Sem vaga, volta ao pago.
+  W.aplicarModo = function (ingresso, cortesia) {
+    var cort = !!(cortesia && cortesia.ativa && cortesia.restantes > 0);
+    var pago = !cort && !!(ingresso && ingresso.ativo && ingresso.valor_centavos);
+    var modo = cort ? 'cortesia' : (pago ? 'pago' : 'gratis');
+    W.PAGO = pago; W.CORTESIA = cort; W.MODO = modo;
+    document.documentElement.setAttribute('data-modo-ingresso', modo);
+    document.querySelectorAll('[data-modo]').forEach(function (el) {
+      if (el.tagName === 'BODY') return;
+      W.mostrar(el, (' ' + el.getAttribute('data-modo') + ' ').indexOf(' ' + modo + ' ') >= 0);
+    });
+    if (ingresso && ingresso.valor_centavos) W.preencher(document, { ingresso_valor: W.reais(ingresso.valor_centavos) });
+    if (cort) W.preencher(document, { cortesia_limite: String(cortesia.limite || 50), cortesia_restantes: String(cortesia.restantes),
+      cortesia_vagas: cortesia.restantes === 1 ? 'vaga gratuita' : 'vagas gratuitas' });
     return pago;
   };
   W.mostrar = function (el, sim) { if (!el) return; if (sim) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); };

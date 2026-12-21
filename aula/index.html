@@ -48,8 +48,11 @@
           <video controls playsinline preload="metadata" poster="/aula/assets/video/vsl-v4-capa-3.jpg" id="w-vsl-video"><source src="/aula/assets/video/vsl-v4-720p.mp4" type="video/mp4" /></video>
           <figcaption>4 minutos e meio com o Dr. Fábio: o que muda entre a mensagem e a agenda.</figcaption>
         </figure>
+        <a class="web-btn web-btn--gold w-cta-video" href="#inscricao" id="w-cta-video"><span data-modo="gratis cortesia" hidden>Reservar meu lugar no webinário</span><span data-modo="pago" hidden>Garantir meu ingresso</span></a>
         <ul class="w-selos" aria-label="Como é o webinário">
           <li data-modo="gratis" hidden>Gratuita</li>
+          <li data-modo="cortesia" hidden class="w-selo-cortesia">Gratuito para os <span data-web="cortesia_limite">50</span> primeiros inscritos · valor normal <s data-web="ingresso_valor"></s></li>
+          <li data-modo="cortesia" hidden class="w-selo-cortesia">Restam <span data-web="cortesia_restantes"></span> <span data-web="cortesia_vagas">vagas gratuitas</span></li>
           <li data-modo="pago" hidden>Ingresso de <span data-web="ingresso_valor"></span></li>
           <li>Médicos, dentistas, clínicas e hospitais</li>
           <li>Transmissão ao vivo nesta <span data-web="selo_quando">terça às 20h</span> · chat ao vivo com a equipe</li>
@@ -85,6 +88,7 @@
             <p class="w-erro" id="w-erro1" role="alert" hidden></p>
             <button class="web-btn web-btn--dark" type="submit" id="w-btn1">Continuar</button>
             <p class="w-letra" data-modo="gratis" hidden>Leva menos de um minuto. O webinário é gratuito.</p>
+            <p class="w-letra" data-modo="cortesia" hidden>Leva menos de um minuto. Gratuito para os <span data-web="cortesia_limite">50</span> primeiros inscritos; depois, o ingresso volta a <span data-web="ingresso_valor"></span>.</p>
             <p class="w-letra" data-modo="pago" hidden>Leva menos de um minuto. O pagamento do ingresso vem logo depois das perguntas.</p>
           </div>
 
@@ -301,10 +305,10 @@
       <h2 id="s-faq">Antes de se inscrever</h2>
       <div class="w-faq">
         <details><summary>Como funciona o chat?</summary><p>O chat fica aberto durante a transmissão, para todo mundo ao mesmo tempo. Um assistente virtual da FF.AI, identificado como IA, responde as dúvidas, e uma pessoa da equipe entra quando a pergunta pede.</p></details>
-        <details><summary>Quanto custa?</summary><p data-modo="gratis" hidden>O webinário é gratuito. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p><p data-modo="pago" hidden>O ingresso é de <span data-web="ingresso_valor"></span>, pago uma vez, na página segura da InfinitePay. Ele inclui a transmissão e o replay, disponível por 5 dias após a transmissão<span data-teste hidden>, além do teste do atendimento da sua clínica com o relatório de uma página</span>. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p></details>
+        <details><summary>Quanto custa?</summary><p data-modo="cortesia" hidden>Para os <span data-web="cortesia_limite">50</span> primeiros inscritos, é gratuito. Depois que as vagas gratuitas acabarem, o ingresso volta a <span data-web="ingresso_valor"></span>. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p><p data-modo="gratis" hidden>O webinário é gratuito. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p><p data-modo="pago" hidden>O ingresso é de <span data-web="ingresso_valor"></span>, pago uma vez, na página segura da InfinitePay. Ele inclui a transmissão e o replay, disponível por 5 dias após a transmissão<span data-teste hidden>, além do teste do atendimento da sua clínica com o relatório de uma página</span>. No fim, quem quiser pode pedir uma ligação com a consultora da FF.AI.</p></details>
         <details data-teste hidden><summary>Como funciona o teste do atendimento da minha clínica?</summary><p>Na inscrição, você informa o nome e o WhatsApp da clínica e marca a autorização. A FF.AI escreve a esse número como um paciente faria, só por mensagem de texto, sem ligação e sem marcar consulta, em um dia e horário que não avisamos antes. Depois, você recebe um relatório de uma página com o que aconteceu. O relatório chega no e-mail da sua inscrição. O nome da clínica e a conversa não são publicados. Sem a autorização, o teste não é feito e o ingresso vale do mesmo jeito.</p></details>
         <details><summary>Quanto tempo dura?</summary><p>Cerca de 35 minutos, mais as perguntas no chat. A sala abre 10 minutos antes.</p></details>
-        <details><summary>E se eu não puder no horário?</summary><p data-modo="pago" hidden>O ingresso inclui o replay da transmissão: quem não consegue assistir no horário recebe o link, e o replay fica disponível por 5 dias após a transmissão.</p><p data-modo="gratis" hidden>Quem se inscreve e não consegue assistir recebe o link do replay, que fica disponível por 5 dias após a transmissão. Depois disso, vale a próxima data.</p></details>
+        <details><summary>E se eu não puder no horário?</summary><p data-modo="pago" hidden>O ingresso inclui o replay da transmissão: quem não consegue assistir no horário recebe o link, e o replay fica disponível por 5 dias após a transmissão.</p><p data-modo="gratis cortesia" hidden>Quem se inscreve e não consegue assistir recebe o link do replay, que fica disponível por 5 dias após a transmissão. Depois disso, vale a próxima data.</p></details>
         <details><summary>Preciso entender de tecnologia?</summary><p>Não. O webinário é sobre atendimento, agenda e venda.</p></details>
         <details><summary>Serve para odontologia?</summary><p>Sim. Os pontos de perda são os mesmos.</p></details>
         <details><summary>O que vocês fazem com os meus dados?</summary><p>Usamos para mandar o link da sala e os avisos do webinário. Você pode parar os avisos quando quiser. Detalhes na <a href="/privacidade">Política de Privacidade</a>.</p></details>
@@ -316,7 +320,7 @@
     <div class="w-wrap">
       <h2>Transmissão ao vivo <span data-web="final_data">nesta terça-feira, às 20h</span>.</h2>
       <p>Traga três números: contatos novos por mês, contatos sem resposta no mesmo dia e o valor médio de um paciente novo.</p>
-      <a class="web-btn web-btn--gold" href="#inscricao" id="w-cta-final"><span data-modo="gratis" hidden>Reservar meu lugar no webinário</span><span data-modo="pago" hidden>Garantir meu ingresso</span></a>
+      <a class="web-btn web-btn--gold" href="#inscricao" id="w-cta-final"><span data-modo="gratis cortesia" hidden>Reservar meu lugar no webinário</span><span data-modo="pago" hidden>Garantir meu ingresso</span></a>
     </div>
   </section>
 </main>
@@ -371,7 +375,15 @@
   }
   pintarSessao(W.sessaoLocal());
   W.get({ acao: 'config' }).then(function (j) {
-    W.aplicarModo(j && j.ingresso); // ingresso ligado na web_config: textos do modo pago
+    // cortesia (Dr. 21/12): a edge informa as vagas gratuitas contadas no banco; na prévia, o número vem do endereço
+    var cort = j && j.cortesia;
+    if (W.PREVIA_CORTESIA) cort = { ativa: true, limite: 50, restantes: W.PREVIA_RESTAM };
+    W.aplicarModo(j && j.ingresso, cort); // ingresso ligado na web_config: textos do modo pago; com vaga gratuita, modo cortesia
+    if (W.PREVIA_CORTESIA) {
+      var av = document.createElement('p'); av.className = 'w-prev-aviso'; av.setAttribute('role', 'note');
+      av.textContent = 'Prévia da página: o envio do formulário está desligado e nenhuma inscrição é criada.';
+      form.insertBefore(av, form.firstChild);
+    }
     mostrarTeste();
     progresso(p2.hasAttribute('hidden') ? 1 : 2); // a retomada por token pode ter aberto o passo 2 antes
     if (j && j.ok && j.sessao) {
@@ -449,6 +461,7 @@
 
   function erro(el, msg, campo) {
     el.textContent = msg; W.mostrar(el, !!msg);
+    if (msg) W.medirForm('web_form_erro', { passo: el === e1 ? 1 : 2, campo: campo ? (campo.name || campo.id || 'outro') : 'geral' });
     form.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
     if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
   }
@@ -534,6 +547,8 @@
   }
   form.addEventListener('submit', function (ev) {
     ev.preventDefault(); if (enviando) return;
+    W.medirForm('web_continuar_clique', { passo: p1.hasAttribute('hidden') ? 2 : 1 });
+    if (W.PREVIA_CORTESIA) return erro(p1.hasAttribute('hidden') ? e2 : e1, 'Prévia: o envio está desligado.');
     if (!p1.hasAttribute('hidden')) enviar1(); else enviar2();
   });
   document.querySelectorAll('.w-opcoes input').forEach(function (r) { r.addEventListener('change', function () { erro(e2, ''); }); });
