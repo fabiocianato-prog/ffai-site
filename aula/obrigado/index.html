@@ -123,12 +123,6 @@
       <p class="w-texto" id="w-nota-ok" role="status" hidden><strong>Dados da nota recebidos.</strong> Se precisar corrigir, é só salvar de novo.</p>
     </div>
 
-    <div id="w-incompleta" hidden class="web-card">
-      <h2>Faltaram as perguntas sobre a clínica</h2>
-      <p class="w-texto">O lugar já está reservado. Se responder as sete perguntas, o webinário usa os seus números nos exemplos.</p>
-      <a class="web-btn web-btn--ghost" href="/aula#inscricao">Responder agora</a>
-    </div>
-
     <h2>Antes do webinário, separe três números</h2>
     <ol class="w-tres">
       <li>Quantos contatos novos a clínica recebe por mês.</li>
@@ -136,6 +130,82 @@
       <li>Quanto vale, em média, um paciente novo.</li>
     </ol>
     <p class="w-nota">Se não souber algum, chute com honestidade. O webinário mostra como medir.</p>
+
+    <!-- perguntas opcionais (Dr. 23/12, formulário em uma etapa): o lugar já está reservado; quem não responde segue inscrito -->
+    <div id="w-incompleta" hidden class="web-card">
+      <form class="w-form" id="w-perg" novalidate aria-labelledby="w-perg-t">
+        <h2 class="w-form__titulo" id="w-perg-t">Quer que o webinário use os seus números?</h2>
+        <p class="w-form__sub">São sete perguntas rápidas e opcionais. Responda as que quiser: o seu lugar já está reservado.</p>
+        <fieldset class="w-grupo"><legend>Qual é o seu papel na clínica?</legend>
+          <div class="w-opcoes w-opcoes--1" data-campo="cargo">
+            <label><input type="radio" name="cargo" value="dono_socio" /><span class="web-opt">Dono ou sócio</span></label>
+            <label><input type="radio" name="cargo" value="gestor" /><span class="web-opt">Gestor ou gerente</span></label>
+            <label><input type="radio" name="cargo" value="profissional_nao_dono" /><span class="web-opt">Profissional de saúde da equipe</span></label>
+            <label><input type="radio" name="cargo" value="recepcao_secretaria" /><span class="web-opt">Recepção ou secretaria</span></label>
+            <label><input type="radio" name="cargo" value="outro" /><span class="web-opt">Outro</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="w-grupo"><legend>Área</legend>
+          <div class="w-opcoes" data-campo="area">
+            <label><input type="radio" name="area" value="medicina" /><span class="web-opt">Medicina</span></label>
+            <label><input type="radio" name="area" value="odontologia" /><span class="web-opt">Odontologia</span></label>
+            <label style="grid-column:1/-1"><input type="radio" name="area" value="outra_saude" /><span class="web-opt">Outra área da saúde</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="w-grupo"><legend>Quantos profissionais atendem?</legend>
+          <div class="w-opcoes" data-campo="profissionais">
+            <label><input type="radio" name="profissionais" value="1" /><span class="web-opt">Só eu</span></label>
+            <label><input type="radio" name="profissionais" value="2_5" /><span class="web-opt">2 a 5</span></label>
+            <label><input type="radio" name="profissionais" value="6_20" /><span class="web-opt">6 a 20</span></label>
+            <label><input type="radio" name="profissionais" value="21_mais" /><span class="web-opt">21 ou mais</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="w-grupo"><legend>Quantos contatos novos por mês, mais ou menos?</legend>
+          <div class="w-opcoes" data-campo="contatos_mes">
+            <label><input type="radio" name="contatos_mes" value="ate_50" /><span class="web-opt">Até 50</span></label>
+            <label><input type="radio" name="contatos_mes" value="50_150" /><span class="web-opt">51 a 150</span></label>
+            <label><input type="radio" name="contatos_mes" value="150_400" /><span class="web-opt">151 a 400</span></label>
+            <label><input type="radio" name="contatos_mes" value="400_mais" /><span class="web-opt">Mais de 400</span></label>
+            <label style="grid-column:1/-1"><input type="radio" name="contatos_mes" value="nao_sei" /><span class="web-opt">Não sei</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="w-grupo"><legend>Como a clínica atende?</legend>
+          <div class="w-opcoes w-opcoes--1" data-campo="atendimento">
+            <label><input type="radio" name="atendimento" value="particular" /><span class="web-opt">Só particular</span></label>
+            <label><input type="radio" name="atendimento" value="misto" /><span class="web-opt">Particular e convênio</span></label>
+            <label><input type="radio" name="atendimento" value="so_convenio" /><span class="web-opt">Só convênio</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="w-grupo"><legend>Faixa de faturamento mensal</legend>
+          <div class="w-opcoes" data-campo="faturamento">
+            <label><input type="radio" name="faturamento" value="ate_50k" /><span class="web-opt">Até 50 mil</span></label>
+            <label><input type="radio" name="faturamento" value="50_100k" /><span class="web-opt">50 a 100 mil</span></label>
+            <label><input type="radio" name="faturamento" value="100_300k" /><span class="web-opt">100 a 300 mil</span></label>
+            <label><input type="radio" name="faturamento" value="300k_mais" /><span class="web-opt">Acima de 300 mil</span></label>
+            <label style="grid-column:1/-1"><input type="radio" name="faturamento" value="prefiro_nao_dizer" /><span class="web-opt">Prefiro não dizer</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="w-grupo"><legend>O que mais incomoda hoje?</legend>
+          <div class="w-opcoes w-opcoes--1" data-campo="dor_principal">
+            <label><input type="radio" name="dor_principal" value="dependencia_pessoa" /><span class="web-opt">Depender de uma pessoa que sabe tudo de cabeça</span></label>
+            <label><input type="radio" name="dor_principal" value="lead_esfria" /><span class="web-opt">Contato que espera a resposta e esfria</span></label>
+            <label><input type="radio" name="dor_principal" value="falta_gestao" /><span class="web-opt">Não saber quantos procuram e quantos marcam</span></label>
+            <label><input type="radio" name="dor_principal" value="agenda_faltas" /><span class="web-opt">Paciente que falta sem avisar</span></label>
+            <label><input type="radio" name="dor_principal" value="falta_conversao" /><span class="web-opt">Pergunta o preço e não marca</span></label>
+            <label><input type="radio" name="dor_principal" value="outros" /><span class="web-opt">Outro</span></label>
+          </div>
+      </fieldset>
+        <p class="w-erro" id="w-perg-erro" role="alert" hidden></p>
+        <button class="web-btn web-btn--dark" type="submit" id="w-perg-btn">Enviar respostas</button>
+      </form>
+      <p class="w-texto" id="w-perg-ok" role="status" tabindex="-1" hidden><strong>Respostas recebidas.</strong> O seu lugar continua reservado.</p>
+    </div>
   </section>
 
   <!-- ingresso ligado e pagamento ainda não aprovado: a inscrição só vale com pagamento -->
@@ -230,12 +300,37 @@
     if (j.video_boas_vindas_url) { $('w-video').src = j.video_boas_vindas_url; W.mostrar($('w-video-bloco'), true); }
     if (j.ingresso && j.ingresso.ativo && j.ingresso.pago) W.mostrar($('w-replay-pago'), true); // prazo fixo no texto: 5 dias após a transmissão (Dr. 17/12)
     if (j.ingresso && j.ingresso.pago) notaFiscal();
-    if (!j.completa) W.mostrar($('w-incompleta'), true);
+    if (j.perguntas) perguntas();
     W.dadosUsuarioHash(j.ec); // conversões otimizadas do Google (só hash)
     W.disparar(j.eventos, { sessao_id: s.id }); // Purchase do ingresso pago, com o event_id do servidor
     W.mostrar($('w-carregando'), false); W.mostrar($('w-ok'), true);
     if (location.hash === '#nota' && j.ingresso && j.ingresso.pago) $('nota').focus(); // link do e-mail "Pagamento confirmado"
     else $('w-titulo').focus({ preventScroll: true });
+  }
+
+  // ---------- perguntas sobre a clínica (opcionais; grava só o que a pessoa respondeu)
+  var pgPronto = false;
+  function perguntas() {
+    W.mostrar($('w-incompleta'), true);
+    if (pgPronto) return; pgPronto = true;
+    var f = $('w-perg'), b = $('w-perg-btn'), e = $('w-perg-erro');
+    function erro(msg) { e.textContent = msg || ''; W.mostrar(e, !!msg); }
+    f.addEventListener('change', function () { erro(''); });
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault(); if (b.disabled) return;
+      var corpo = { acao: 'inscrever', passo: 2, parcial: true, t: t }, n = 0;
+      f.querySelectorAll('input:checked').forEach(function (x) { corpo[x.name] = x.value; n++; });
+      if (!n) return erro('Marque pelo menos uma resposta. Se preferir, pode deixar em branco: o seu lugar já está reservado.');
+      erro(''); b.disabled = true; b.textContent = 'Enviando…';
+      W.api(corpo).then(function (r) {
+        if (r && r.ok) {
+          W.medirForm('web_perguntas_enviadas', { respondidas: n });
+          W.mostrar(f, false); W.mostrar($('w-perg-ok'), true); $('w-perg-ok').focus(); return;
+        }
+        b.disabled = false; b.textContent = 'Enviar respostas';
+        erro(r && r.error === 'encerrado' ? 'O prazo para responder terminou. O seu lugar continua reservado.' : 'Não consegui enviar agora. O seu lugar continua reservado; tente de novo em alguns segundos.');
+      });
+    });
   }
 
   // ---------- nota fiscal (opcional; o acesso à sala nunca depende dela)

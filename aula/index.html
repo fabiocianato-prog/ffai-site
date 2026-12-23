@@ -65,7 +65,7 @@
 
       <div class="web-card" id="inscricao">
         <form class="w-form" id="w-form" novalidate aria-describedby="w-form-sub">
-          <div class="w-prog" aria-hidden="true">
+          <div class="w-prog" aria-hidden="true" hidden>
             <div class="w-prog__rot"><span id="w-prog-rot">Passo 1 de 2</span><span id="w-prog-pct">50%</span></div>
             <div class="w-prog__barra"><i id="w-prog-barra"></i></div>
           </div>
@@ -420,7 +420,7 @@
         document.querySelector('.w-prog').setAttribute('hidden', '');
         return;
       }
-      if (j.completa) { location.replace(j.ingresso && j.ingresso.ativo && !j.ingresso.pago ? '/aula/checkout?t=' + tUrl : '/aula/obrigado?t=' + tUrl); return; }
+      if (j.completa || j.cortesia) { location.replace(j.ingresso && j.ingresso.ativo && !j.ingresso.pago && !j.cortesia ? '/aula/checkout?t=' + tUrl : '/aula/obrigado?t=' + tUrl); return; }
       irPasso2();
     });
   }
@@ -431,7 +431,7 @@
       if (j && j.ok) {
         token = j.token; sessaoId = j.sessao.id;
         W.disparar(j.eventos, { sessao_id: sessaoId, origem: 'webinario' });
-        if (!j.completa) {
+        if (!j.completa && !j.cortesia) {
           enviando = false;
           W.mostrar(document.getElementById('w-passou'), false); document.querySelector('.w-prog').removeAttribute('hidden');
           return irPasso2();
@@ -488,7 +488,11 @@
     document.getElementById('w-prog-pct').textContent = pct + '%';
     document.getElementById('w-prog-barra').style.width = pct + '%';
     b2.textContent = W.PAGO ? 'Ir para o pagamento' : 'Confirmar inscrição';
+    if (!enviando) b1.textContent = rotulo1();
+    if (document.getElementById('w-passou').hasAttribute('hidden')) W.mostrar(document.querySelector('.w-prog'), !(W.CORTESIA && n === 1));
   }
+  // uma etapa (Dr. 23/12): com vaga gratuita, os dados do passo 1 já reservam o lugar e as perguntas ficam no obrigado
+  function rotulo1() { return W.CORTESIA ? 'Reservar meu lugar' : 'Continuar'; }
   function irPasso2() {
     W.mostrar(p1, false); W.mostrar(p2, true);
     progresso(2);
@@ -520,7 +524,7 @@
     W.api(Object.assign({ acao: 'inscrever', passo: 1, nome: nome.value.trim(), whatsapp: zap.value, email: email.value.trim(),
       aceite_lgpd: true, website: document.getElementById('f-site').value }, W.ocultos()))
       .then(function (j) {
-        enviando = false; b1.disabled = false; b1.textContent = 'Continuar';
+        enviando = false; b1.disabled = false; b1.textContent = rotulo1();
         if (!j || !j.ok) {
           var c = { nome: nome, whatsapp: zap, email: email, aceite: aceite }[j && j.error];
           return erro(e1, MSG[j && j.error] || 'Não consegui reservar agora. Tente de novo em alguns segundos.', c);
@@ -531,7 +535,8 @@
         // antes do token o event_id usa pv16 (E, seção 4); o resto vem do que o servidor gravou
         W.evento('web_inscricao_inicio', 'web_inscricao_inicio_' + W.pv16 + '_' + sessaoId, { sessao_id: sessaoId });
         W.disparar(j.eventos, { sessao_id: sessaoId, origem: 'webinario' });
-        if (j.ja_completa) { location.href = j.destino || ('/aula/obrigado?t=' + token); return; }
+        // com a vaga gratuita já reservada, vai direto ao obrigado; o tempo curto deixa o pixel sair antes
+        if (j.ja_completa || j.cortesia) { enviando = true; b1.disabled = true; setTimeout(function () { location.href = j.destino || ('/aula/obrigado?t=' + token); }, 250); return; }
         irPasso2();
       });
   }
