@@ -439,7 +439,8 @@
         setTimeout(function () { location.href = j.destino; }, 250); return;
       }
       enviando = false; bp.disabled = false; bp.textContent = 'Quero a próxima data';
-      erro(ep, 'Não consegui confirmar agora. Tente de novo em alguns segundos.');
+      erro(ep, j && j.error === 'ja_inscrito' ? 'Este WhatsApp já está inscrito na nova data. Com o lugar reservado, o link da sala chega no WhatsApp e no e-mail dessa inscrição.'
+        : 'Não consegui confirmar agora. Tente de novo em alguns segundos.');
     });
   });
 
@@ -508,7 +509,8 @@
   var MSG = {
     nome: 'Confira o seu primeiro nome: só letras, sem números.', whatsapp: 'Confira o WhatsApp: DDD e o número, como (62) 99999-9999.',
     email: 'Confira o e-mail: ele precisa ter @ e o domínio, como nome@clinica.com.br.', aceite: 'Para receber o link da sala, marque o aceite.',
-    rate_limit: 'Muitas tentativas seguidas. Tente de novo em alguns minutos.', rede: 'Sem conexão agora. Tente de novo em alguns segundos.'
+    rate_limit: 'Muitas tentativas seguidas. Tente de novo em alguns minutos.', rede: 'Sem conexão agora. Tente de novo em alguns segundos.',
+    ja_inscrito: 'Este WhatsApp já está inscrito para esta data. Se o número estiver certo, o link da sala chega no WhatsApp e no e-mail dessa inscrição. Se você ainda não concluiu, use o mesmo e-mail da primeira vez.'
   };
 
   function enviar1() {
@@ -522,11 +524,11 @@
     erro(e1, '');
     enviando = true; b1.disabled = true; b1.textContent = 'Reservando…';
     W.api(Object.assign({ acao: 'inscrever', passo: 1, nome: nome.value.trim(), whatsapp: zap.value, email: email.value.trim(),
-      aceite_lgpd: true, website: document.getElementById('f-site').value }, W.ocultos()))
+      aceite_lgpd: true, website: document.getElementById('f-site').value, t: token || undefined }, W.ocultos())) // t: quem voltou para corrigir os dados
       .then(function (j) {
         enviando = false; b1.disabled = false; b1.textContent = rotulo1();
         if (!j || !j.ok) {
-          var c = { nome: nome, whatsapp: zap, email: email, aceite: aceite }[j && j.error];
+          var c = { nome: nome, whatsapp: zap, email: email, aceite: aceite, ja_inscrito: zap }[j && j.error];
           return erro(e1, MSG[j && j.error] || 'Não consegui reservar agora. Tente de novo em alguns segundos.', c);
         }
         if (!j.token) return; // honeypot
@@ -561,7 +563,7 @@
       : Promise.resolve(null);
     pedidoTeste.catch(function () { return null; }).then(function () { return W.api(dados); }).then(function (j) {
       enviando = false; b2.disabled = false; b2.textContent = W.PAGO ? 'Ir para o pagamento' : 'Confirmar inscrição';
-      if (!j || !j.ok) return erro(e2, j && j.error === 'rede' ? MSG.rede : 'Não consegui confirmar agora. Tente de novo em alguns segundos.');
+      if (!j || !j.ok) return erro(e2, j && (j.error === 'rede' || j.error === 'ja_inscrito') ? MSG[j.error] : 'Não consegui confirmar agora. Tente de novo em alguns segundos.');
       W.disparar(j.eventos, { sessao_id: sessaoId, origem: 'webinario' });
       setTimeout(function () { location.href = j.destino || ('/aula/obrigado?t=' + token); }, 250);
     });

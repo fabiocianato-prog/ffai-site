@@ -97,7 +97,9 @@
       }
       if (r && r.error === 'token') return so('w-sem');
       enviando = false; $('w-btn').disabled = false; $('w-btn').textContent = 'Quero a próxima data';
-      $('w-erro').textContent = 'Não consegui confirmar agora. Tente de novo em alguns segundos.'; W.mostrar($('w-erro'), true);
+      $('w-erro').textContent = r && r.error === 'ja_inscrito' ? 'Este WhatsApp já está inscrito na nova data. Com o lugar reservado, o link da sala chega no WhatsApp e no e-mail dessa inscrição.'
+        : 'Não consegui confirmar agora. Tente de novo em alguns segundos.';
+      W.mostrar($('w-erro'), true);
     });
   });
 })();
