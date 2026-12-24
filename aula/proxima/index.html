@@ -89,8 +89,9 @@
     W.api({ acao: 'proxima', t: t }).then(function (r) {
       if (r && r.ok) {
         W.disparar(r.eventos, { sessao_id: r.sessao.id, origem: 'webinario' });
-        // com ingresso ligado e sem cortesia, a vaga só vale com pagamento: segue para o checkout
-        if (!r.confirmada || !r.completa) { setTimeout(function () { location.href = r.destino; }, 250); return; }
+        // com ingresso ligado, o lugar só vale com pagamento: segue direto para o checkout, com ou sem as perguntas
+        if (r.confirmada === false) { setTimeout(function () { location.href = '/aula/checkout?t=' + r.token; }, 250); return; }
+        if (!r.completa) { setTimeout(function () { location.href = r.destino; }, 250); return; }
         $('w-feito-t').textContent = (r.primeiro_nome ? r.primeiro_nome + ', seu lugar' : 'Seu lugar') + ' está reservado: ' + quando(r.sessao) + '.';
         $('w-ver').href = '/aula/obrigado?t=' + r.token;
         return so('w-feito');

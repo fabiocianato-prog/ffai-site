@@ -24,17 +24,16 @@
 <main class="w-miolo">
   <p class="w-carregando" id="w-carregando" role="status">Abrindo…</p>
 
-  <!-- ingresso DESLIGADO (padrão): a aula é gratuita -->
-  <section id="w-gratis" hidden aria-labelledby="w-gratis-t">
-    <h1 id="w-gratis-t" tabindex="-1">O webinário é gratuito.</h1>
-    <p class="w-texto">Não há nada a pagar. A inscrição garante o seu lugar.</p>
-    <div class="w-botoes"><a class="web-btn web-btn--dark" id="w-gratis-ir" href="/aula#inscricao">Ir para a inscrição</a></div>
+  <!-- ingresso DESLIGADO na web_config: não há pagamento para abrir -->
+  <section id="w-fechado" hidden aria-labelledby="w-fechado-t">
+    <h1 id="w-fechado-t" tabindex="-1">O pagamento não está aberto agora.</h1>
+    <p class="w-texto">Você pode ver a sua inscrição ou voltar para a página do webinário.</p>
+    <div class="w-botoes"><a class="web-btn web-btn--dark" id="w-fechado-ir" href="/aula#inscricao">Ir para a inscrição</a></div>
   </section>
 
   <!-- ingresso LIGADO pelo Dr. na web_config -->
   <section id="w-pagar" hidden aria-labelledby="w-pagar-t">
     <h1 id="w-pagar-t" tabindex="-1">Falta o ingresso para garantir o seu lugar.</h1>
-    <p class="w-texto" id="w-esgotado" hidden><b>As vagas gratuitas desta rodada já foram preenchidas.</b> A partir de agora, o lugar no webinário é confirmado com o ingresso.</p>
     <div class="w-resumo web-card" aria-label="Resumo do ingresso">
       <div><span class="w-olho">Webinário</span><b>Do WhatsApp à agenda</b></div>
       <div><span class="w-olho">Data</span><b data-web="quando"></b></div>
@@ -66,25 +65,25 @@
   var W = window.WEB, t = W.token();
   var $ = function (id) { return document.getElementById(id); };
   function so(id) {
-    ['w-carregando', 'w-gratis', 'w-pagar', 'w-sem'].forEach(function (x) { W.mostrar($(x), x === id); });
+    ['w-carregando', 'w-fechado', 'w-pagar', 'w-sem'].forEach(function (x) { W.mostrar($(x), x === id); });
     var h = $(id).querySelector('h1'); if (h) h.focus({ preventScroll: true });
   }
   function reais(c) { return (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
 
   W.get(t ? { acao: 'inscricao', t: t } : { acao: 'config' }).then(function (j) {
-    if (!j || !j.ok) return t ? so('w-sem') : so('w-gratis');
+    if (!t || !j || !j.ok) return so('w-sem');
     if (!j.ingresso || !j.ingresso.ativo) {
-      if (t) $('w-gratis-ir').href = '/aula/obrigado?t=' + t, $('w-gratis-ir').textContent = 'Ver a minha inscrição';
-      return so('w-gratis');
+      $('w-fechado-ir').href = '/aula/obrigado?t=' + t; $('w-fechado-ir').textContent = 'Ver a minha inscrição';
+      return so('w-fechado');
     }
-    if (!t) return so('w-sem');
-    if (j.ingresso.pago || j.cortesia) { location.replace('/aula/obrigado?t=' + t); return; } // vaga gratuita também vale
+    if (j.ingresso.pago || j.cortesia) { location.replace('/aula/obrigado?t=' + t); return; } // já tem o lugar
     if (j.sessao_passou) { location.replace('/aula?t=' + t); return; } // aula daquele token já passou: próxima data primeiro
     var s = j.sessao;
     W.preencher(document, { quando: s.dia_semana + ', ' + s.data + ', às ' + s.hora, valor: reais(j.ingresso.valor_centavos), selo_quando: W.selo(s) });
-    W.mostrar($('w-esgotado'), j.cortesia_esgotada === true); // v10: as 50 gratuitas acabaram
     so('w-pagar');
     var enviando = false;
+    // voltar da InfinitePay pelo botão do navegador: o botão fica pronto de novo
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted) { enviando = false; $('w-btn').disabled = false; $('w-btn').textContent = 'Pagar o ingresso'; } });
     $('w-btn').addEventListener('click', function () {
       if (enviando) return; enviando = true; $('w-btn').disabled = true; $('w-btn').textContent = 'Abrindo o pagamento…';
       W.api({ acao: 'checkout', t: t }).then(function (r) {
@@ -94,7 +93,7 @@
           setTimeout(function () { location.href = r.url; }, 200); return;
         }
         enviando = false; $('w-btn').disabled = false; $('w-btn').textContent = 'Pagar o ingresso';
-        if (r && r.error === 'desligado') return so('w-gratis');
+        if (r && r.error === 'desligado') return so('w-fechado');
         if (r && r.error === 'sessao_passou') { location.replace(r.destino); return; }
         $('w-erro').textContent = 'O pagamento não abriu agora. Tente de novo em alguns segundos.'; W.mostrar($('w-erro'), true);
       });

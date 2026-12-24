@@ -229,7 +229,7 @@ html[data-versao="p3"] .w-h1v--p3, html[data-versao="p4"] .w-h1v--p4 { display: 
 .w-miolo .w-resumo b { font-size: 16px; line-height: 1.35 }
 
 /* vídeo no topo do celular (Dr. 21/12 08h54: "vídeo ficar no topo e ser adaptado ao layout do instagram"; preço só depois do vídeo).
-   Ordem no celular: faixa, título, vídeo na largura toda, botão para o formulário, selos (gratuito/preço), subtítulo, autor; depois o formulário.
+   Ordem no celular: faixa, título, vídeo na largura toda, botão para o formulário, selos (preço), subtítulo, autor; depois o formulário.
    Computador não muda (o formulário já fica ao lado). */
 .w-cta-video { display: none }
 @media (max-width: 719px) {
@@ -244,7 +244,4 @@ html[data-versao="p3"] .w-h1v--p3, html[data-versao="p4"] .w-h1v--p4 { display: 
   .w-heroi__copy > .w-heroi__sub { order: 6; margin-top: 16px }
   .w-heroi__copy > .w-autor { order: 7; justify-content: center }
 }
-/* selo da cortesia: gratuito para os primeiros inscritos, com o valor normal de referência e as vagas contadas no banco */
-.w-selos li.w-selo-cortesia { background: rgba(227, 199, 122, .14); border-color: rgba(227, 199, 122, .5); color: #fff }
-.w-selo-cortesia s { opacity: .75 }
 .w-prev-aviso { font-size: 13px; line-height: 1.4; background: #fff4d6; color: #5b4300; border: 1px solid #e3c77a; border-radius: 10px; padding: 10px 12px; margin: 0 0 12px }
