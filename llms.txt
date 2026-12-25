@@ -60,6 +60,7 @@ A implantação é paga e dura 30 dias. São 15 dias para entrar no ar e 15 dias
 
 ## Páginas por pergunta
 
+- Canal do YouTube sobre IA e gestão comercial para clínicas (FF AI para Clínicas, @ff.ai.clinicas): https://ffai.ia.br/videos
 - Automação comercial para médicos: https://ffai.ia.br/automacao-comercial-para-medicos
 - Automação comercial para dentistas: https://ffai.ia.br/automacao-comercial-para-dentistas
 - Automação comercial para hospitais: https://ffai.ia.br/automacao-comercial-para-hospitais
